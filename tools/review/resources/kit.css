@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap");
+/* Review page kit: the one look for every working page this workspace makes for the creator (artifacts and local pages).
+   Source of truth; pages inline it with `python3 studio-plugin/lib/review_page.py build`. Do not copy values into a
+   page by hand. Rules and reasons: DESIGN.md beside this file. Look: "Catalog sleeve", chosen by the creator 2026-10-18 (it
+   replaced the cream paper, Newsreader and Terracotta kit he rejected). Matte black, white type, one signal orange for
+   next, selected and new; Schibsted Grotesk for everything; labels in small tracked caps; square corners; platform
+   colours as square blocks. Token and class names are stable. The working pages are dark; data-theme="light" gives
+   a print-style light version for pages that ask for it. */
+:root {
+  --bg: #0c0c0c; --card: #161616; --ink: #f2f2f2; --quiet: #8f8f8f; --line: #2a2a2a; --line-strong: #444444; --field: #1c1c1c;
+  --accent: #ff5a1f; --accent-ink: #0c0c0c; --accent-soft: #2c1710;
+  --good: #4ccf7f; --good-soft: #10261a; --warn: #f2b33d; --warn-soft: #2a2110; --bad: #ff5d5d; --bad-soft: #2d1414;
+  /* A fourth state ("needs a look"), the highlight behind words that carry an open note, a video screen, and text on a filled colour */
+  --look: #b49cff; --look-soft: #1f1a33; --highlight: #5a3a10; --screen: #000000; --on-color: #0c0c0c;
+  --on-screen: #ffffff; --scrim: rgba(0, 0, 0, .78); /* text and shade over images and phone screens, same in both themes */
+  --shadow: 0 8px 28px rgba(0, 0, 0, .45);   /* only for things that float: drawer, toast, menus */
+  --f-title: "Schibsted Grotesk", -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Schibsted Grotesk", -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Schibsted Grotesk", -apple-system, "Segoe UI", sans-serif;   /* labels, counts, timecodes; no monospace. Tabular figures go on numbers only (.num, td.n): this face's tnum also widens commas and colons */
+  /* Platform colours: square blocks, dots and labels only (never body text) */
+  --p-youtube: #ff3b30; --p-shorts: #ff7a3d; --p-x: #f2f2f2; --p-linkedin: #3d7cff; --p-instagram: #d63aa0; --p-tiktok: #22c3b5; --p-threads: #9a9a9a;
+  /* Square world: nothing rounder than 4px; pills only for the toast */
+  --r-card: 4px; --r-item: 2px; --r-sm: 2px; --r-ctl: 2px; --r-pill: 2px;
+  --t-xs: 11px; --t-sm: 12.5px; --t-base: 14px; --t-md: 16px; --t-lg: 20px; --t-xl: 28px; --t-cat: 34px;
+  --w-page: 1240px; --w-read: 780px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #ffffff; --card: #f5f5f5; --ink: #0c0c0c; --quiet: #5f5f5f; --line: #e2e2e2; --line-strong: #bdbdbd; --field: #f0f0f0;
+  --accent: #d9430f; --accent-ink: #ffffff; --accent-soft: #fde9e1;
+  --good: #137a3e; --good-soft: #e3f3e9; --warn: #8a5a00; --warn-soft: #f8edd6; --bad: #c22b2b; --bad-soft: #fbe3e3;
+  --look: #5b3fb0; --look-soft: #ece6fb; --highlight: #fbe39a; --screen: #0c0c0c; --on-color: #ffffff;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .12); --p-x: #0c0c0c; color-scheme: light }
+
+* { box-sizing: border-box }
+html { background: var(--bg) }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-base)/1.5 var(--f-body); -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+::selection { background: var(--accent); color: var(--accent-ink) }
+* { scrollbar-color: var(--line-strong) transparent }
+.page { max-width: var(--w-page); margin: 0 auto; padding-block: clamp(20px, 4vw, 36px) 80px; display: grid; gap: 28px }
+.page.read { max-width: var(--w-read) }
+
+/* Header: wordmark title, one line of meta. .eyebrow is kept for old pages and now reads as a plain caps label */
+.kit-head { display: grid; gap: 8px; padding-bottom: 18px; border-bottom: 1px solid var(--line) }
+.eyebrow, .caps { font: 600 var(--t-xs)/1.2 var(--f-body); color: var(--quiet); text-transform: uppercase; letter-spacing: .14em }
+h1, .title { font: 800 clamp(26px, 4vw, 34px)/1.05 var(--f-title); letter-spacing: -.02em; margin: 0; text-wrap: balance }
+h2 { font: 700 var(--t-lg)/1.2 var(--f-title); letter-spacing: -.01em; margin: 0; text-wrap: balance }
+.meta, .quiet { color: var(--quiet); font-size: var(--t-sm) }
+.lede { margin: 0; max-width: 64ch; color: var(--quiet); font-size: var(--t-md); line-height: 1.55 }
+
+/* Toolbar: tabs and filters in tracked caps; the active one is white with a signal-orange underline */
+.toolbar { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center }
+.toolbar button, .pillbtn { font: 600 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; padding: 10px 0 8px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--quiet); cursor: pointer;
+  display: inline-flex; gap: 8px; align-items: center; transition: color .15s, border-color .15s }
+.toolbar button:hover, .pillbtn:hover { color: var(--ink) }
+.toolbar button[aria-pressed="true"], .toolbar button.on { color: var(--ink); border-bottom-color: var(--accent) }
+.count { font: 600 var(--t-xs) var(--f-body); color: var(--quiet); font-variant-numeric: tabular-nums; letter-spacing: .04em }
+
+/* Cards and lists: flat surfaces separated by hairlines, no shadows */
+.stack { display: grid; gap: 16px }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: clamp(16px, 2.4vw, 22px);
+  display: grid; gap: 14px; min-width: 0 }
+.card-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-start; justify-content: space-between }
+.card-head h2 { flex: 1 1 300px; min-width: 0 }
+.divider { border-top: 1px solid var(--line); padding-top: 16px }
+.empty { border: 1px dashed var(--line-strong); border-radius: var(--r-card); padding: 28px; color: var(--quiet); text-align: center; font: 500 15px/1.5 var(--f-body) }
+
+/* Tags: small square labels in caps. State tags carry a word as well as a colour */
+.tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
+.tag { font: 600 10.5px/1 var(--f-body); text-transform: uppercase; letter-spacing: .12em; padding: 5px 7px; border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong); color: var(--quiet); background: transparent; white-space: nowrap }
+.tag.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent }
+.tag.good { background: var(--good-soft); color: var(--good); border-color: transparent }
+.tag.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent }
+.tag.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent }
+
+/* Text: evidence lists and quotes */
+.list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--quiet); font-size: 14px; line-height: 1.5 }
+.list li { padding-left: 16px; position: relative }
+.list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; background: var(--line-strong) }
+.quote { margin: 0; padding: 2px 0 2px 14px; border-left: 1px solid var(--accent); color: var(--ink); font: 500 16px/1.5 var(--f-body); max-width: 64ch }
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; word-break: break-word }
+a:hover { color: var(--accent) }
+
+/* Controls */
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.btn { font: 600 12px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; padding: 11px 14px; border-radius: var(--r-ctl);
+  border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; transition: background .15s, color .15s, border-color .15s }
+.btn:hover { border-color: var(--ink) }
+.btn:disabled { opacity: .45; cursor: not-allowed }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg) }
+.btn.good { background: var(--good-soft); border-color: transparent; color: var(--good) }
+.btn.warn { background: var(--warn-soft); border-color: transparent; color: var(--warn) }
+.btn.bad { background: var(--bad-soft); border-color: transparent; color: var(--bad) }
+.btn.good[aria-pressed="true"] { background: var(--good); color: var(--on-color) }
+.btn.warn[aria-pressed="true"] { background: var(--warn); color: var(--on-color) }
+.btn.bad[aria-pressed="true"] { background: var(--bad); color: var(--on-color) }
+textarea, select, input[type="text"], input[type="search"] { font: 14px var(--f-body); color: var(--ink); background: var(--field);
+  border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; transition: border-color .15s }
+/* Select: a quiet caps control with a drawn chevron */
+select { appearance: none; -webkit-appearance: none; cursor: pointer; padding: 8px 32px 8px 12px;
+  font: 600 12px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; background-color: transparent; border-color: var(--line-strong);
+  background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat }
+select:hover { border-color: var(--ink) }
+select option { background: var(--card); color: var(--ink) }
+/* Notes field: borderless until used, so an empty note doesn't read as an empty box */
+textarea { width: 100%; min-height: 40px; resize: vertical; line-height: 1.5; border-color: transparent }
+textarea:hover { border-color: var(--line) }
+:is(textarea, select, input):focus { outline: none; border-color: var(--accent) }
+:is(button, a, summary, [role=button], [tabindex="0"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+::placeholder { color: var(--quiet); opacity: 1 }
+details > summary { cursor: pointer; font: 600 var(--t-xs) var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--quiet); list-style-position: inside }
+details > summary:hover { color: var(--ink) }
+.status { color: var(--quiet); font-size: var(--t-sm); margin: 0 }
+table { width: 100%; border-collapse: collapse; background: transparent; font-size: 14px }
+td.n, th.n { font-variant-numeric: tabular-nums }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font: 600 var(--t-xs) var(--f-body); text-transform: uppercase; letter-spacing: .14em; color: var(--quiet); border-bottom-color: var(--line-strong) }
+.scroll-x { overflow-x: auto }
+.num { font-variant-numeric: tabular-nums }
+/* Item: the one card for a single thing (an idea, a project, a post) wherever it appears; opens on click */
+.item { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-item); padding: 12px; display: grid; gap: 8px; min-width: 0;
+  color: var(--ink); text-align: left; font: inherit; cursor: pointer; transition: border-color .15s ease-out, background .15s ease-out }
+.item:hover { border-color: var(--line-strong); background: var(--field) }
+.item h4 { margin: 0; font: 600 var(--t-md)/1.3 var(--f-title); text-wrap: pretty }
+.item .sub { margin: 0; font-size: var(--t-sm); color: var(--quiet); line-height: 1.45 }
+.item .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--t-sm); color: var(--quiet) }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+
+/* Catalogue number: the big identifier on a catalogue row (VID 01, SHT 05), with a small caps line under it */
+.catno { font: 800 var(--t-cat)/1 var(--f-title); letter-spacing: -.02em; white-space: nowrap }
+.catno small { display: block; margin-top: 6px; font: 600 10.5px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--quiet) }
+/* Strip: one square block per platform; filled = live there, outlined = not there yet, dashed = scheduled */
+.strip { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 22px; gap: 3px; height: 18px }
+.strip i { background: var(--c, var(--quiet)) }
+.strip i.no { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong) }
+.strip i.sched { background: transparent; outline: 1px dashed var(--c, var(--quiet)); outline-offset: -1px }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--t-sm); color: var(--quiet) }
+.legend span { display: inline-flex; gap: 6px; align-items: center }
+.legend i { width: 10px; height: 10px; background: var(--c) }
+/* Signal box: the one thing that's next, outlined in the signal colour */
+.signal { border: 1px solid var(--accent); border-radius: var(--r-sm); padding: 14px 16px; display: grid; gap: 4px }
+.signal .caps { color: var(--accent) }
+.signal b { font: 800 var(--t-lg)/1.2 var(--f-title); letter-spacing: -.01em }
+
+@media (max-width: 760px) { button, .btn, .pick, .chip, .toolbar button, .pillbtn, .iconbtn, .linkbtn, select { min-height: 44px } .catno { font-size: var(--t-xl) } }
+
+/* Toast: a short confirmation that disappears; pages show and hide it with display */
+.toast { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 20; display: none;
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r-sm); font: 600 var(--t-sm) var(--f-body); box-shadow: var(--shadow) }
+.toast.on { display: block }
+kbd { font: 600 11px var(--f-body); background: var(--field); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px }
+
+/* Pick: a small toggle chip for choosing several options at once (formats, platforms); pressed = filled */
+.pick { font: 600 11.5px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong); background: transparent; color: var(--quiet); cursor: pointer; transition: background .15s, color .15s, border-color .15s }
+.pick:hover { border-color: var(--ink); color: var(--ink) }
+.pick[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg) }
+
+/* Meter: a labelled score bar (0 to 100) for ranked signals; the number is always shown beside the bar */
+.meters { display: grid; gap: 8px }
+.meter { display: grid; grid-template-columns: minmax(110px, 160px) 1fr 34px; gap: 10px; align-items: center; font-size: var(--t-sm); color: var(--quiet) }
+.meter .bar { height: 6px; background: var(--line); overflow: hidden }
+.meter .bar > span { display: block; height: 100%; background: var(--ink) }
+.meter .val { font: 600 12px var(--f-body); text-align: right; color: var(--ink); font-variant-numeric: tabular-nums }
+/* Score: a large figure for the one number a card is ranked by */
+.score { font: 800 40px/1 var(--f-title); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums }
+.score small { font: 600 11px var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--quiet); margin-left: 4px }

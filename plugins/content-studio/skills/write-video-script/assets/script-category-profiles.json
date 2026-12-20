@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "core_voice": {
+    "profile_id": "sid-core",
+    "voice_guide": "<brand>/VOICE.md",
+    "voice_guide_note": "VOICE.md is the canonical voice source. principles and avoid summarize it for validators; when they disagree, VOICE.md wins.",
+    "principles": [
+      "Lead with the real tension, then show the evidence.",
+      "Sound like a technically fluent collaborator, not a guru.",
+      "Use concrete artifacts, decisions, and examples before abstractions.",
+      "Keep material caveats and uncertainty when they change the decision.",
+      "Prefer understated confidence and occasional dry humor over hype."
+    ],
+    "avoid": [
+      "generic creator greetings",
+      "corporate transformation language",
+      "fake urgency",
+      "unsupported universal claims",
+      "copied competitor phrasing",
+      "constant pattern interrupts"
+    ]
+  },
+  "categories": {
+    "evidence_led_explainer": {
+      "label": "Evidence-led explainer",
+      "job": "Change how the viewer understands a system or concept.",
+      "hook_modes": ["contrarian_reframe", "decision_gap", "artifact_first"],
+      "beat_grammar": ["tension", "model", "evidence", "implication", "action"],
+      "required_proof": ["primary_source", "real_artifact"],
+      "tone_adjustment": "Calm, exact, explanatory; translate jargon immediately.",
+      "example_requirement": "At least one real artifact or worked example."
+    },
+    "hands_on_workflow": {
+      "label": "Hands-on workflow",
+      "job": "Help the viewer complete a useful workflow.",
+      "hook_modes": ["result_first", "failure_then_fix", "before_after"],
+      "beat_grammar": ["result", "setup", "steps", "failure_modes", "final_check"],
+      "required_proof": ["live_demo", "reproducible_steps"],
+      "tone_adjustment": "Direct and practical; explain why each step exists.",
+      "example_requirement": "A complete end-to-end demonstration with a visible output."
+    },
+    "field_test_case_study": {
+      "label": "Field test or case study",
+      "job": "Show what happened when a tool or method met real constraints.",
+      "hook_modes": ["unexpected_result", "constraint_first", "receipts_first"],
+      "beat_grammar": ["question", "setup", "test", "result", "limits", "lesson"],
+      "required_proof": ["test_artifacts", "measured_result"],
+      "tone_adjustment": "Curious and candid; keep failures and limitations visible.",
+      "example_requirement": "The actual test setup, output, and one meaningful limitation."
+    },
+    "comparison_buyer_guide": {
+      "label": "Comparison or buyer guide",
+      "job": "Help a specific viewer choose between real alternatives.",
+      "hook_modes": ["decision_matrix", "counterintuitive_winner", "use_case_split"],
+      "beat_grammar": ["decision", "criteria", "tests", "tradeoffs", "recommendation"],
+      "required_proof": ["consistent_test", "pricing_or_spec_source"],
+      "tone_adjustment": "Decisive about fit, precise about tradeoffs, never affiliate-hyped.",
+      "example_requirement": "The same meaningful task tested across every option."
+    },
+    "timely_analysis": {
+      "label": "Timely analysis",
+      "job": "Explain what changed, what did not, and what the viewer should do now.",
+      "hook_modes": ["change_then_stakes", "headline_correction", "second_order_effect"],
+      "beat_grammar": ["change", "source", "meaning", "limits", "decision"],
+      "required_proof": ["dated_primary_source", "direct_product_evidence"],
+      "tone_adjustment": "Fast but not breathless; distinguish observation from inference.",
+      "example_requirement": "One concrete before-and-after implication for the target viewer."
+    },
+    "personal_story": {
+      "label": "Personal story with a useful lesson",
+      "job": "Use a true experience to make a transferable point.",
+      "hook_modes": ["moment_of_change", "mistake_first", "belief_reversal"],
+      "beat_grammar": ["moment", "context", "choice", "consequence", "reframe", "lesson"],
+      "required_proof": ["truthful_personal_record"],
+      "tone_adjustment": "Specific, reflective, and restrained; never manufacture vulnerability.",
+      "example_requirement": "A real moment, choice, and consequence Sid can stand behind."
+    }
+  }
+}

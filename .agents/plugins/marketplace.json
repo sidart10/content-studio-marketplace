@@ -1,0 +1,23 @@
+{
+  "name": "content-studio",
+  "owner": {
+    "name": "Content Studio Contributors"
+  },
+  "interface": {
+    "displayName": "Content Studio"
+  },
+  "plugins": [
+    {
+      "name": "content-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/content-studio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-studio.local/schemas/forms/route-map/params.schema.json",
+  "title": "route-map form_params",
+  "description": "Parameters for the route-map recipe (references/forms/route-map.md; builder lib/motion/forms/route_map.py). The spec's variant (local | regional | national) is set on the card, not here. The resolved road is recorded once as inputs[] role 'route' (the cached lib/motion/route.py JSON or the creator's GPX/GeoJSON); these params say how to get it and how to draw it. Times are seconds from the graphic's start.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["route", "labels"],
+  "properties": {
+    "lane": {
+      "enum": ["relief", "vector", "baked-basemap"],
+      "default": "relief",
+      "description": "relief: map_base.py hillshade (AWS Terrain Tiles + Natural Earth) at 2x; vector: flat Natural Earth shapes; baked-basemap: MapLibre bake (bake-basemap.mjs), only with a stated reason"
+    },
+    "direction": {
+      "enum": ["atlas", "topo", "dusk"],
+      "description": "route_map.DIRECTIONS: atlas (paper atlas, ink route), topo (quiet topo, slate route), dusk (low-key dusk, ivory route)."
+    },
+    "tilt_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 40,
+      "default": 0,
+      "description": "tip the map back so the road recedes. Flat unless the creator allows a tilt."
+    },
+    "palette": {
+      "enum": ["muted"],
+      "default": "muted",
+      "description": "map_base.py palette. 'vibrant' is rejected by default."
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "name"],
+      "properties": {
+        "source": {
+          "enum": ["osrm", "gpx", "geojson"],
+          "description": "osrm: lib/motion/route.py driving_route (planned route, OpenStreetMap data); gpx or geojson: a file the creator supplies (raw GPX stays local and git-ignored)"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "cache name, e.g. santa-monica-joshua-tree"
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "description": "route stops in driving order; city or park centres only, never a home or street address",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "lon", "lat"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "lon": {"type": "number", "minimum": -180, "maximum": 180},
+              "lat": {"type": "number", "minimum": -90, "maximum": 90},
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "description": "where lon/lat came from: workspace/4-Resources/geo/places.json#<key> (USGS GNIS or the Wikipedia article's coordinates), written by mmg.py new --stops; mmg.py validate fails a stop without one"
+              }
+            }
+          }
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the GPX or GeoJSON file when source is gpx or geojson"
+        },
+        "simplify_eps_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "default": 0.003,
+          "description": "Douglas-Peucker tolerance in degrees (route.py default)"
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"source": {"const": "osrm"}}}, "then": {"required": ["stops"]}},
+        {"if": {"properties": {"source": {"enum": ["gpx", "geojson"]}}}, "then": {"required": ["path"]}}
+      ]
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "description": "stop labels in screen space at one size while the camera moves; the first is on screen at 0 s, the rest appear just behind the tip",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "lon", "lat"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 28, "description": "creator's spelling"},
+          "lon": {"type": "number", "minimum": -180, "maximum": 180},
+          "lat": {"type": "number", "minimum": -90, "maximum": 90},
+          "dx": {"type": "number", "default": 0, "description": "label offset from its pin, px"},
+          "dy": {"type": "number", "description": "label offset from its pin, px; when absent route_map.py puts the start label below its pin (26) and every later stop above (-26)"},
+          "ax": {"type": "number", "default": -50, "description": "translate anchor, % of the label's width"},
+          "ay": {"type": "number", "description": "translate anchor, % of the label's height; when absent 0 for the start, -100 for later stops"}
+        }
+      }
+    },
+    "draw": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "integer", "minimum": 0},
+      "description": "leg maps: draw from stop i to stop j (indexes into route.stops)"
+    },
+    "done": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "leg maps: legs before this stop are shown as already driven"
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["png", "meta"],
+      "description": "relief base from map_base.py; default workspace/4-Resources/geo/relief/relief-muted-4k-socal.png and its .json",
+      "properties": {
+        "png": {"type": "string", "minLength": 1},
+        "meta": {"type": "string", "minLength": 1, "description": "the .json with size and Mercator bounds"}
+      }
+    },
+    "states": {
+      "type": "string",
+      "minLength": 1,
+      "description": "national variant: Natural Earth admin-1 GeoJSON for state lines (today workspace/4-Resources/geo/natural-earth/us-southwest-states.geojson)"
+    },
+    "route_color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "not": {"enum": ["#C8643C", "#c8643c"]},
+      "description": "overrides the direction's route colour, from the pack's muted set; never the accent #C8643C (N007: 'not a red line'). Not read by route_map.py v1 yet: mmg.py frames and build exit 3 while it is set"
+    },
+    "label_px": {
+      "type": "number",
+      "minimum": 44,
+      "maximum": 72,
+      "description": "N006: labels were 'still maybe... small'; at least 44 px (tokens graphics.type.map_label_px). route_map.py v1 draws 52 px and does not read this yet: mmg.py frames and build exit 3 while it is set"
+    },
+    "title": {"type": "string", "maxLength": 48, "description": "e.g. 'Santa Monica to Joshua Tree'"},
+    "miles_line": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "e.g. '144 miles'; the number must equal the route input's miles (L0 checks it against inputs[])"
+    },
+    "show_title": {"type": "boolean", "default": true},
+    "show_miles": {"type": "boolean", "default": true},
+    "credit": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Route © OpenStreetMap contributors (OSRM) · Terrain: Mapzen/AWS Terrain Tiles · Natural Earth",
+      "description": "drawn on screen with data-role credit, small and low; ODbL needs the OSM credit"
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_zoom": {"type": "number", "minimum": 0.8, "maximum": 2.0, "default": 1.25},
+        "end_fill": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 0.9,
+          "default": 0.62,
+          "description": "share of the frame width the whole route fills at arrival (zoom clamped 0.45 to 1.4)"
+        },
+        "follow_until": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.55,
+          "description": "route progress after which the camera eases from the tip to the whole drive"
+        },
+        "hold_drift": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.06,
+          "default": 0.02,
+          "description": "zoom added over the final hold so it breathes"
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draw_start_s": {"type": "number", "minimum": 0, "maximum": 2, "default": 0.35},
+        "arrive_before_end_s": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "default": 1.55,
+          "description": "the tip reaches the end this long before the graphic ends; the rest is the settle and the breathing hold"
+        },
+        "title_in_s": {"type": "number", "minimum": 0, "maximum": 3, "default": 0.5},
+        "label_fade_s": {"type": "number", "minimum": 0.2, "maximum": 1.0, "default": 0.5}
+      }
+    }
+  }
+}

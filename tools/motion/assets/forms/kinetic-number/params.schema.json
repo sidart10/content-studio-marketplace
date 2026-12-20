@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-studio.local/schemas/forms/kinetic-number/params.schema.json",
+  "title": "kinetic-number form_params",
+  "description": "Parameters for the kinetic-number recipe (references/forms/kinetic-number.md). The spec's variant (count-up | odometer | split-flap) is set on the card. The value's source lives in inputs[] (role 'value', kind number, with source and verified); an unverified number is a quote with its attribution, never a fact. Times are seconds from the graphic's start.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["from", "to", "land_at_s"],
+  "properties": {
+    "from": {
+      "type": "number",
+      "description": "the starting value, on screen at frame 0 on full-frame pieces. Count from near the final value when in-between values could be read as claims (editorial lesson: the value minus 9, not 30)"
+    },
+    "to": {"type": "number", "description": "the final value; must equal the inputs[] value"},
+    "decimals": {"type": "integer", "minimum": 0, "maximum": 3, "default": 0},
+    "grouping": {"type": "boolean", "default": true, "description": "en-US thousands separators (1,950)"},
+    "prefix": {"type": "string", "maxLength": 6, "description": "e.g. '$'"},
+    "suffix": {"type": "string", "maxLength": 12, "description": "e.g. '%', ' mi', 'x'"},
+    "label": {
+      "type": "string",
+      "maxLength": 48,
+      "description": "what the number means, shown after it lands (value first, then meaning)"
+    },
+    "source_line": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "the on-screen source credit (editorial: in the header band or a source line, never floating over content)"
+    },
+    "fact_status": {
+      "enum": ["verified", "quote"],
+      "default": "verified",
+      "description": "verified: checked against its source; quote: someone's words, shown with quotation marks and an attribution"
+    },
+    "attribution": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "who said it, in public text ('my dad'); required for a quote"
+    },
+    "land_at_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "the spoken word's time, converted once at intake to seconds from the graphic's start; the value lands here within 0.1 s"
+    },
+    "count_s": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2.2,
+      "default": 1.2,
+      "description": "length of the count, ending at land_at_s"
+    },
+    "ease": {
+      "enum": ["power1.out", "power2.out", "power3.out", "expo.out", "sine.out", "power1.inOut", "power2.inOut", "sine.inOut"],
+      "default": "power2.out",
+      "description": "decelerating eases only; back, elastic and bounce are refused"
+    },
+    "digits": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "odometer: number of digit wheels (number-wheel component); defaults to the digits of 'to'"
+    },
+    "flap_text": {
+      "type": "string",
+      "maxLength": 24,
+      "description": "split-flap: the final characters when they are not just the number (a date, a place code)"
+    },
+    "hold_push": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.07,
+      "default": 1.04,
+      "description": "full-frame: the slow camera push after the landing (power3.out, about 1 s)"
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"fact_status": {"const": "quote"}}, "required": ["fact_status"]}, "then": {"required": ["attribution"]}}
+  ]
+}

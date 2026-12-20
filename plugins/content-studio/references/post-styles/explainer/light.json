@@ -1,0 +1,11 @@
+{
+  "name": "light",
+  "note": "Trial palette for quadrant charts on an off-white page: black ink and axes, grey labels, one muted terracotta accent.",
+  "bg": "#F7F5F0",
+  "ink": "#141414",
+  "sub": "#3F3C38",
+  "faint": "#8A857C",
+  "rule": "#D6D1C6",
+  "before": "#C9C4BA",
+  "accent": "#B4532A"
+}

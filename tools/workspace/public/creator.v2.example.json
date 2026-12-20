@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "creator": {"id": "creator-a", "name": "Example Creator", "timezone": "Etc/UTC"},
+  "workspace": {"id": "workspace-a", "root": "workspace", "state_root": "workspace/.state", "archive_root": null},
+  "brands": {
+    "brand-a": {
+      "name": "Example Brand",
+      "taste": {"voice": "taste/voice.md"},
+      "targets": "taste/targets.json",
+      "voice": null,
+      "avatar": null,
+      "read_along": null
+    }
+  },
+  "channels": {
+    "channel-a": {
+      "brand_id": "brand-a",
+      "platform": "example",
+      "subject_type": "account",
+      "subject_id": null,
+      "operations": {"publish": "connection-a"}
+    }
+  },
+  "connections": {
+    "connection-a": {
+      "provider": "example",
+      "route": "example-api",
+      "app_id": null,
+      "login_id": null,
+      "credential_ref": {"backend": "example-store", "entry": "example-entry"},
+      "credential_revision": 0
+    }
+  },
+  "capabilities": ["writing"],
+  "storage": {
+    "media_roots": [],
+    "model_roots": [],
+    "review_destinations": {"review": "https://example.test/"}
+  },
+  "policy": {"consent": null, "approvals": null, "budget": null}
+}

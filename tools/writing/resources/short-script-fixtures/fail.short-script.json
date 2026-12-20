@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "project_id": "VID-FIXTURE-bad",
+  "title_working": "Fixture: a Short that breaks the rules on purpose",
+  "source_mode": "original",
+  "lane": "demo",
+  "format": "launch",
+  "target_seconds": 60,
+  "hook_options": [
+    {
+      "id": "H1",
+      "type": "list",
+      "text": "So here are 5 steps to fix your agent memory, which is the most important skill you can learn this year."
+    },
+    {
+      "id": "H2",
+      "type": "callout",
+      "text": "If you're a developer, you need this."
+    },
+    {
+      "id": "H3",
+      "type": "news-break",
+      "text": "Acme just shipped memory."
+    }
+  ],
+  "selected_hook_id": "H1",
+  "beats": [
+    {
+      "id": "B1",
+      "intent": "hook",
+      "visual_intent": "face",
+      "est_seconds": 10,
+      "claims": [],
+      "text": "So here are 5 steps to fix your agent memory, which is the most important skill you can learn this year."
+    },
+    {
+      "id": "B2",
+      "intent": "mechanism",
+      "visual_intent": "face",
+      "est_seconds": 10,
+      "claims": [
+        "C1"
+      ],
+      "text": "Acme Recall is a game-changer that will unlock all the stuff your agent forgets \u2014 every note, every file, every decision you made last week, forever."
+    },
+    {
+      "id": "B4",
+      "intent": "proof",
+      "visual_intent": "screen",
+      "est_seconds": 10,
+      "claims": [],
+      "text": "It works great."
+    },
+    {
+      "id": "B3",
+      "intent": "caveat",
+      "visual_intent": "face",
+      "est_seconds": 5,
+      "claims": [],
+      "text": "Results may vary."
+    },
+    {
+      "id": "B5",
+      "intent": "close",
+      "visual_intent": "face",
+      "est_seconds": 10,
+      "claims": [],
+      "text": "Here are 5 steps to fix your agent memory, which is the most important skill you can learn this year."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Recall never forgets anything.",
+      "source_url": "https://example.com/acme",
+      "tested_by_sid": false,
+      "test_evidence": "",
+      "attribution_in_script": false
+    }
+  ],
+  "cta": {
+    "type": "thesis",
+    "text": "",
+    "long_video": ""
+  },
+  "status": "draft",
+  "approvals": {
+    "hook": {
+      "status": "pending",
+      "selected": "",
+      "at": ""
+    },
+    "script_lock": {
+      "status": "pending",
+      "approved_by": "",
+      "at": "",
+      "script_sha256": ""
+    }
+  }
+}

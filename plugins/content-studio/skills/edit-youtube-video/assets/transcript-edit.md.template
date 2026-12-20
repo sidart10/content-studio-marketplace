@@ -1,0 +1,16 @@
+# Transcript edit
+
+Project: `VID-YYYY-MM-video-slug`
+Source inventory: `edit/source-inventory.json`
+Transcript source: `edit/transcripts/source/<source-id>.json`
+Status: `draft`
+
+## Instructions
+
+Preserve word IDs and timecodes. Change only the decision marker or add a visual-slot note.
+
+## Edit
+
+| Decision | Source time | Word IDs | Spoken text | Visual owner | Asset ID | Note |
+|---|---:|---|---|---|---|---|
+| KEEP | 00:00.000 | w000001-w000010 | Example sentence. | A-roll |  |  |

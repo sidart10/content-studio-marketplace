@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "about": "Default budgets the spend gate (tools/shared/spend_gate.py) applies when an approval entry gives a bucket the budget \"default\". Buckets are named by job (ADR 0002, 2026-12-17); the numbers are the ones Sid set in spec #36 / ticket #41 (2026-11-19), unchanged. Per Short; long-form (a format without 'short') gets long_form_multiplier times as much. Changing a number here is a guardrail change: Sid approves it.",
+  "long_form_multiplier": 3,
+  "legacy_names": {"elevenlabs": "voice", "heygen": "twin", "images": "image", "video_gen": "video"},
+  "legacy_note": "The names buckets had before 2026-12-17. Approvals, spend rows and commands that still use one are read as the new name, for good: the ledgers are append-only and the Studio app writes approvals under the old names.",
+  "providers": {
+    "voice": {"unit": "characters", "needs_approval": true, "per_short": "subscription",
+              "note": "Narration in Sid's voice (ElevenLabs clone). Within his ElevenLabs subscription: logged, never capped. ElevenLabs music takes rides the same subscription and is logged here too."},
+    "twin": {"unit": "credits", "needs_approval": true, "per_short": 15,
+             "note": "Twin renders (HeyGen), and HeyGen speech if it is ever unblocked. Credits from the Creator plan or the API wallet."},
+    "image": {"unit": "usd", "needs_approval": true, "per_short": 5,
+              "note": "Image generation and edits (the provider layer, the thumbnail tools, treg image routes)."},
+    "video": {"unit": "usd", "needs_approval": true, "per_short": 10,
+              "note": "Video generation (the provider layer, treg video routes)."},
+    "music": {"unit": "usd", "needs_approval": true, "per_short": null,
+              "note": "Paid music beds (fal ACE-Step). No default: each approval names its budget."},
+    "transcription": {"unit": "seconds", "needs_approval": false, "per_short": "subscription",
+                      "note": "Speech-to-text (ElevenLabs, within the subscription). Logged only, as before; the tool's own --approve-paid-api flag is the OK."},
+    "analysis": {"unit": "usd", "needs_approval": true, "per_short": null,
+                 "note": "Billed model analysis (Gemini reference breakdowns). No default: each approval names its budget."},
+    "treg": {"unit": "usd", "needs_approval": false, "per_short": null, "monthly_cap_from": "studio-plugin/references/treg-budget.json",
+             "note": "Data calls inside Sid's standing treg budget ($25/month), which tools/shared/treg_client.py enforces. Logged here against video and run."}
+  }
+}

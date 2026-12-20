@@ -1,0 +1,81 @@
+schema_version: 1
+templates:
+  - id: face-contradiction
+    best_for: opinion, myth-busting, surprising result
+    ingredients: [portrait, one proof object, short contradiction]
+    max_text_words: 4
+  - id: artifact-hero
+    best_for: workflows, documents, prompts, files, physical tools
+    ingredients: [one enlarged artifact, optional portrait, one annotation]
+    max_text_words: 5
+  - id: before-after
+    best_for: transformations with visible evidence
+    ingredients: [two clearly different states, one directional cue]
+    max_text_words: 3
+  - id: mechanism-reveal
+    best_for: systems explanations and hidden processes
+    ingredients: [simplified mechanism, active path, optional portrait]
+    max_text_words: 5
+  - id: screen-proof
+    best_for: product demonstrations and feature evidence
+    ingredients: [authentic interface crop, one highlighted proof, portrait]
+    max_text_words: 4
+  - id: cinematic-metaphor
+    best_for: conceptual essays and invisible systems
+    ingredients: [one grounded metaphor scene, one human focal point]
+    max_text_words: 4
+  # Idea-led structures proven on the AI memory pilot (2026-10-12)
+  - id: prop-with-logo
+    best_for: explaining what an AI product does or stores
+    ingredients: [one generated prop with no text, a real product logo from the kit placed on it, large approved Sid, 2-4 word claim]
+    example: "A clear glass bottle held up to the lens, filled in layers with paper notes, the context the model sees: IT ONLY SEES THIS (never a filing cabinet or drawer: Sid rejected it 2026-11-11)"
+    max_text_words: 5
+  - id: honest-fake-ui
+    best_for: a behaviour viewers recognise from using the product
+    ingredients: [HTML chat or settings UI mapped onto a prop screen, a reaction pose, no headline needed]
+    example: "Laptop chat: 'Hey, it's Sid again!' then 'Sorry... who are you?', with Sid hands-on-head"
+    max_text_words: 0
+    rule: The depicted behaviour must be true of the product; label it generically if unsure.
+  - id: crowd-metaphor
+    best_for: claims that you are one of many, or that everyone gets the same thing
+    ingredients: [a generated crowd or clone army, Sid large in front, short provocative claim plus a softening tag]
+    example: "Army of identical robots: YOU'RE NOT SPECIAL (to your AI)"
+    max_text_words: 4
+  - id: character-prop
+    best_for: personifying the AI
+    ingredients: [cute 3D robot whose face is a real logo, a tiny handwritten prop, Sid in a corner]
+    example: "Robot with the ChatGPT logo for a face reading a sticky note that says 'Sid?'"
+    max_text_words: 4
+  # Faceless structures (2026-11-18, references/faceless-concepts.md; studied from ant / Antioch Creative)
+  - id: document-set
+    faceless: true
+    best_for: a study, paper, memo, filing or announcement the video is about
+    ingredients: [the real document rebuilt big and exact, the institution's name as the one word, one visual question (a tear, a peek, a circled line, a stamp)]
+    example: "HARVARD across a research paper, a face peeking through a tear (ant, 78.6x outlier)"
+    max_text_words: 2
+  - id: object-hero
+    faceless: true
+    best_for: a product, chip, device or artefact the story turns on
+    ingredients: [the object huge and perfectly lit, one tag or label that raises the question, colour pair]
+    example: "The RIVA 128 chip on an empty test bench with a NOT TESTED tag"
+    max_text_words: 2
+  - id: public-figure-safe
+    faceless: true
+    best_for: stories about a real public figure
+    ingredients: [the person from behind, as a silhouette, a detail, or a credited press photo; their setting; the hero object]
+    rule: Never a generated photoreal face of a living person.
+    max_text_words: 2
+  - id: censored-group
+    faceless: true
+    best_for: accountability stories where the video proves who is responsible
+    ingredients: [a row of real people from credited photos, bars over the eyes, one face clear, a short lowercase line]
+    example: "it's their fault (ant, 554K views)"
+    rule: Needs a claim the video proves and Sid's honesty_signoff.
+    max_text_words: 3
+  - id: reaction-card
+    faceless: true
+    best_for: a public reaction that is itself the story
+    ingredients: [a real post, review or headline card, the object it reacts to, colour pair]
+    example: "A 1-star review card beside the product"
+    rule: The card reproduces a real post or review, credited; never an invented quote.
+    max_text_words: 0

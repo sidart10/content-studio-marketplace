@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_date": "YYYY-MM-DD",
+  "candidates": [
+    {
+      "id": "T1",
+      "topic": "",
+      "why_now": "",
+      "source_type": "launch",
+      "age_hours": null,
+      "sources": [{"kind": "official", "url": "", "note": ""}],
+      "one_idea": "",
+      "result": "",
+      "hook_idea": "",
+      "proof": {"status": "none", "evidence": "", "needed": ""},
+      "result_in_3s": "none",
+      "stakes": {"kinds": [], "line": ""},
+      "official_footage": false,
+      "taste_fit": "other",
+      "sid_covered_this_week": 0,
+      "creators_covered_this_week": 0,
+      "sponsored": false,
+      "lane": "",
+      "format": ""
+    }
+  ],
+  "_field_notes": {
+    "source_type": "launch | creator-watch | saved-reel | own-work (where the candidate came from)",
+    "age_hours": "hours since the launch or post that makes it timely; null when unknown",
+    "sources.kind": "official | docs | demo-video | creator | saved-reel | community | press | own-work. url must be http(s), except own-work, which takes a repo-relative path or commit hash",
+    "one_idea / result": "map to write-short-script angle_card.one_idea and angle_card.result",
+    "hook_idea": "one result-first line, 12 words or fewer; write-short-script writes the real three hooks",
+    "proof.status": "tried (Sid ran it; evidence names where he said or showed it) | within_hour (he can try it in under an hour) | needs_setup (longer) | none. Never set tried from inference",
+    "proof.needed": "what Sid would have to run to get first-person proof",
+    "result_in_3s": "shown (a visible result can open the Short) | told (only said) | none",
+    "stakes.kinds": "any of time, money, risk, free, open-source, price. stakes.line is the plain viewer consequence",
+    "official_footage": "true when the maker published a demo video, screenshots or docs usable as B-roll (gather-broll checks rights)",
+    "taste_fit": "tool-reveal | build-log | tutorial | concept-explainer | opinion | story | news-only | other (shorts-pattern-analysis.md section 10)",
+    "sid_covered_this_week": "Sid's own Shorts on this topic in the last 7 days. 2 gets a penalty, 3 excludes (rule 15)",
+    "creators_covered_this_week": "watched creators who posted it in the last 7 days. 3+ gets a small saturation penalty",
+    "sponsored": "true for a sponsor read or course promo topic: excluded",
+    "lane / format": "optional overrides. lane demo | story; format launch | demo | opinion | story | cutdown. Left blank, the scorer suggests them"
+  }
+}

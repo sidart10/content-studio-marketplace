@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-studio.local/schemas/forms/place-stamp/params.schema.json",
+  "title": "place-stamp form_params",
+  "description": "Parameters for the place-stamp recipe (references/forms/place-stamp.md). Today's builder is edit-vlog/scripts/graphics.py kind place_stamp (place, sub, mile_from, mile_to, on_paper map one to one). The spec's variant (plain | mileage | odometer | date) is set on the card; mileage and odometer need mile_to and mile_source (mmg.py validate checks the pairing). Times are seconds from the graphic's start.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["place"],
+  "properties": {
+    "place": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "the place name in Sid's spelling; rendered in Inter caps"
+    },
+    "sub": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "the date or region line, e.g. 'SATURDAY, 25 MAY' (date from the clip's EXIF)"
+    },
+    "mile_from": {"type": "integer", "minimum": 0, "default": 0, "description": "counter start"},
+    "mile_to": {"type": "integer", "minimum": 0, "description": "counter end: verified miles only"},
+    "mile_source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "where mile_to comes from: 'lib/motion/route.py OSRM legs (cumulative)' or 'car trip log'. Never edit/v05/facts-mileage.json, which is an unmeasured estimate"
+    },
+    "mile_label": {"type": "string", "maxLength": 12, "default": "MILE", "description": "the word before the number"},
+    "count_start_s": {"type": "number", "minimum": 0, "maximum": 2, "default": 0.5},
+    "count_s": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 2.2,
+      "description": "length of the count; graphics.py uses min(2.2, duration - 1.2) when unset"
+    },
+    "count_ease": {
+      "enum": ["power1.inOut", "power2.out", "power3.out", "sine.inOut"],
+      "default": "power1.inOut",
+      "description": "no back, elastic or bounce: numbers never overshoot"
+    },
+    "land_at_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "optional cue: the counter settles on this time (a spoken word), seconds from the graphic's start"
+    },
+    "digits": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "odometer variant: number of digit wheels (number-wheel component)"
+    },
+    "date_text": {
+      "type": "string",
+      "maxLength": 16,
+      "description": "date variant: the stamped date, e.g. '25 05 2024'"
+    },
+    "on_paper": {
+      "type": "boolean",
+      "default": false,
+      "description": "over the paper margin beside a print: ink, no scrim, no shadow (v10s-b: a scrim on paper read as a smudge)"
+    },
+    "position": {"enum": ["lower-left", "top-left"], "default": "lower-left"},
+    "over_footage_shadow": {
+      "enum": ["soft-dark", "none"],
+      "default": "soft-dark",
+      "description": "over footage only: graphics.py draws a soft dark scrim and shadow for legibility; whether it stays after N007 is Sid's call. Light halos and strokes are never allowed"
+    }
+  },
+  "dependentRequired": {
+    "mile_to": ["mile_source"],
+    "mile_from": ["mile_to"],
+    "land_at_s": ["mile_to"]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "project_id": "VID-2026-10-fixture",
+  "title_working": "",
+  "source_mode": "original",
+  "lane": "demo",
+  "format": "launch",
+  "target_seconds": 30,
+  "angle_card": {
+    "path": "angle-brief.md",
+    "one_idea": "",
+    "result": "",
+    "proof": "",
+    "stakes": ""
+  },
+  "launch": {
+    "announced_at": "",
+    "source_sweep": [],
+    "sid_has_tried": false
+  },
+  "hook_options": [
+    {
+      "id": "H1",
+      "type": "news-break",
+      "text": ""
+    },
+    {
+      "id": "H2",
+      "type": "i-built",
+      "text": ""
+    },
+    {
+      "id": "H3",
+      "type": "show-this",
+      "text": ""
+    }
+  ],
+  "selected_hook_id": "",
+  "beats": [
+    {
+      "id": "B1",
+      "text": "",
+      "intent": "hook",
+      "visual_intent": "screen",
+      "est_seconds": 3,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B2",
+      "text": "",
+      "intent": "proof",
+      "visual_intent": "screen",
+      "est_seconds": 3,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B3",
+      "text": "",
+      "intent": "mechanism",
+      "visual_intent": "graphic",
+      "est_seconds": 4,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B4",
+      "text": "",
+      "intent": "proof",
+      "visual_intent": "screen",
+      "est_seconds": 4,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B5",
+      "text": "",
+      "intent": "stakes",
+      "visual_intent": "graphic",
+      "est_seconds": 3,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B6",
+      "text": "",
+      "intent": "proof",
+      "visual_intent": "broll",
+      "est_seconds": 4,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B7",
+      "text": "",
+      "intent": "turn",
+      "visual_intent": "face",
+      "est_seconds": 3,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B8",
+      "text": "",
+      "intent": "caveat",
+      "visual_intent": "screen",
+      "est_seconds": 3,
+      "claims": [],
+      "source": null
+    },
+    {
+      "id": "B9",
+      "text": "",
+      "intent": "close",
+      "visual_intent": "face",
+      "est_seconds": 3,
+      "claims": [],
+      "source": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "",
+      "source_url": "",
+      "tested_by_sid": false,
+      "test_evidence": "",
+      "attribution_in_script": false
+    }
+  ],
+  "cta": {
+    "type": "thesis",
+    "text": "",
+    "long_video": ""
+  },
+  "offered_options": [],
+  "voice_read": {
+    "method": "",
+    "preset": "",
+    "path": "",
+    "measured_seconds": null,
+    "notes": ""
+  },
+  "sid_edits": [],
+  "status": "locked",
+  "approvals": {
+    "hook": {
+      "status": "pending",
+      "selected": "",
+      "at": ""
+    },
+    "script_lock": {
+      "status": "approved",
+      "approved_by": "Sid",
+      "at": "2026-10-12",
+      "script_sha256": ""
+    }
+  },
+  "_fixture_note": "Fixture built from write-short-script/assets/short-script.template.json (2026-10-12)."
+}

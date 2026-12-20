@@ -1,0 +1,13 @@
+{
+  "cadence": {
+    "shorts_per_week": 3,
+    "longform_per_month": 2,
+    "social_posts_per_week": 4
+  },
+  "pillars": [
+    "core-explainers",
+    "behind-the-build",
+    "industry-analysis"
+  ],
+  "notes": "Customize your publishing targets and content pillars during /setup."
+}

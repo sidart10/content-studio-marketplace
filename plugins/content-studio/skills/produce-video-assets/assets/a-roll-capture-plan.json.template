@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project": "VID-YYYY-MM-topic",
+  "brand_asset_id": "AV-001",
+  "preset_source": "workspace/1-Projects/PROJ-2026-07-youtube-content-system/assets/core-video-kit/a-roll-capture/capture-preset.json",
+  "camera": {"make": null, "model": null, "lens": null, "picture_profile": null},
+  "audio": {"microphone": null, "recorder": null, "sample_rate_hz": 48000, "bit_depth": 24},
+  "room": {"location": null, "lighting_notes": null, "noise_notes": null},
+  "planned_takes": [],
+  "test_clip": {"path": null, "sha256": null, "review_state": "pending"},
+  "approval": {"capture_setup": "pending", "camera_transform": "pending", "sid_visual_approval": "pending"}
+}

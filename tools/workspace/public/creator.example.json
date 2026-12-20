@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "creator": {"name": "Example Creator", "timezone": "UTC"},
+  "paths": {"workspace": "workspace", "brand": "workspace/brand", "archive": "workspace/archive"},
+  "accounts": {"youtube": null, "instagram": null, "tiktok": null, "linkedin": null, "x": null},
+  "presenter": {"provider": null, "voice_id": null, "avatar_id": null},
+  "models": {"speech": {"provider": null, "model": null, "path": null}, "vision": {"provider": null, "model": null, "path": null}},
+  "providers": {}
+}

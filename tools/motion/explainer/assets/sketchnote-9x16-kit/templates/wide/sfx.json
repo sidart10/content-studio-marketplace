@@ -1,0 +1,8 @@
+{
+ "narration": "REPLACE: this beat's narration file (absolute, relative to the page, or relative to the VID's assets/audio)",
+ "duration_s": 3.0,
+ "events": [
+  {"sfx": "pop.mp3", "trim": 0.2, "level_db": -12, "t": 1.1, "why": "key word lands"},
+  {"sfx": "stamp.wav", "trim": 0.5, "level_db": -9, "t": 2.1, "why": "verdict stamp lands"}
+ ]
+}

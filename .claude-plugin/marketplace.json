@@ -1,0 +1,28 @@
+{
+  "name": "content-studio",
+  "description": "Flagship Content Studio plugin marketplace for AI coding agents.",
+  "owner": {
+    "name": "Content Studio Contributors"
+  },
+  "plugins": [
+    {
+      "name": "content-studio",
+      "version": "0.1.0",
+      "description": "Cross-harness AI content production studio: 52 skills and 7 critic/writer agents for research, scripting, HyperFrames motion graphics, FFmpeg editing, thumbnails, social posts, BYOK generation & publishing, and optional Cloudflare companions.",
+      "source": "./plugins/content-studio",
+      "category": "productivity",
+      "keywords": [
+        "content",
+        "youtube",
+        "shorts",
+        "writing",
+        "scripts",
+        "motion",
+        "hyperframes",
+        "ffmpeg",
+        "social",
+        "editorial"
+      ]
+    }
+  ]
+}

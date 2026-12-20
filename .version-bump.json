@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": "package.json",
+      "field": "version"
+    },
+    {
+      "path": ".hermes-plugin/plugin.yaml",
+      "field": "version"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "field": "plugins.0.version"
+    },
+    {
+      "path": ".muse-plugin/marketplace.json",
+      "field": "plugins.0.version"
+    },
+    {
+      "path": ".antigravity-plugin/marketplace.json",
+      "field": "plugins.0.version"
+    },
+    {
+      "path": ".cursor-plugin/marketplace.json",
+      "field": "plugins.0.version"
+    },
+    {
+      "path": "plugins/content-studio/.claude-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": "plugins/content-studio/.codex-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": "plugins/content-studio/.cursor-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": "plugins/content-studio/.antigravity-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": "plugins/content-studio/.muse-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": "plugins/content-studio/.devin-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": "plugins/content-studio/.kimi-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": "plugins/content-studio/gemini-extension.json",
+      "field": "version"
+    }
+  ],
+  "audit": {
+    "exclude": [
+      "export-manifest.json",
+      ".version-bump.json",
+      ".git",
+      "node_modules",
+      "assets"
+    ]
+  }
+}

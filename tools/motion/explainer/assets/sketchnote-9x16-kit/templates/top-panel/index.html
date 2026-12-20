@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=960" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/tape.js"></script>
+    <script src="cues.js"></script>
+    <style>html, body, #root, #cam { width: 1080px; height: 960px; }</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="960">
+      <div id="page" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0">
+        <div id="cam" data-layout-allow-overflow="camera sheet: paper larger than the frame for the push-in" data-layout-allow-overlap="objects, stamps and ink layered on one sketchnote sheet">
+          <div id="sheet"></div>
+          <div id="items"></div>
+          <svg id="ink" class="ink" viewBox="0 0 1080 960" width="1080" height="960"></svg>
+        </div>
+      </div>
+    </div>
+    <script src="assets/handwriting-glyphs.js"></script>
+    <script src="assets/handwriting.js"></script>
+    <script>window.SK_WRITE_DEFAULT = { mode: "strokes", wobble: true, fps: 30 };</script>
+    <script src="assets/sk.js"></script>
+    <script>
+      // Sketchnote 9:16 v1 top panel (1080x960), stacked over the face twin (a native 1080x960 crop at x 420, y 120 of the landscape twin). Grammar: design-explainer-motion/references/sketchnote-9x16-v1.md.
+      // Starter pattern from the approved voice-clone Short: the hero object is on screen at frame 0, the key word punches
+      // up on its spoken word, a stamp slams the verdict, and a small camera push lands the payoff.
+      // Replace: the line below, the labels, the hero, cues.json (whisper word times) and sfx.json (one hit per action).
+      // Line: "__LINE__"
+      // Layout: critical content in x 96-984, y 220-900; y 900-960 is the caption seam (captions sit at y 880 of the stacked frame).
+      // Labels at least 64 px. Never put code after a line comment on the same line.
+      document.head.insertAdjacentHTML("beforeend", "<style>" + TAPE_CSS + "</style>");
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.CUES, { $, add, camAt, lbl, stamp } = SK;
+      const cam = (s, cx, cy) => camAt(s, cx, cy, 540, 480);
+
+      // Frame 0: headline in pencil grey on the left, the hero on the right (420 px wide, the biggest thing in the panel).
+      lbl("head", "the setup", { x: 110, y: 240, fs: 72, color: "var(--pencil)" });
+      add(tapeHTML("hero", 420, { x: 520, y: 380, rot: 2, text: "hero", fsPx: 72 }));
+      lbl("key", `<span class="hl">key</span>`, { x: 110, y: 420, fs: 120, op: 0 });
+      stamp("verdict", "NO", { x: 760, y: 700, fs: 150, kind: "red" });
+
+      SK.setStamp(tl, "#verdict", -9);
+      tl.set("#cam", cam(1.0, 540, 480), 0);
+      // Hook: the hero nudges as the line starts, so the frame is alive from the first word.
+      tl.fromTo("#hero", { scale: 0.96 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, K.hook);
+      // Scale contrast: the key word punches up from 0.37 to full size (2.7x, expo.out 0.34 s) while the headline recedes.
+      SK.punch(tl, "#key", K.key, 0.37, 0.34);
+      tl.to("#head", { opacity: 0.45, duration: 0.3, ease: "power3.out" }, K.key);
+      // Verdict: stamp slams on its word with a small hit on the hero, then the camera pushes 1.0 to 1.07.
+      SK.slam(tl, "#verdict", K.verdict, 1.6, 0.12);
+      SK.hit(tl, "#hero", K.verdict);
+      tl.to("#cam", Object.assign(cam(1.05, 540, 480), { duration: 1.0, ease: "power3.out" }), K.verdict + 0.05);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-10-12",
+  "_note": "Self-test fixture. Topics and URLs are placeholders, not research.",
+  "_expected": {
+    "order": ["T2", "T1", "T8", "T5", "T3"],
+    "excluded": ["T6"],
+    "invalid": ["T7"],
+    "below_cut": ["T4"],
+    "fast_track": ["T1", "T8"]
+  },
+  "candidates": [
+    {
+      "id": "T1", "topic": "Example lab ships a free local coding agent", "why_now": "Announced 6 hours ago on the official blog",
+      "source_type": "launch", "age_hours": 6,
+      "sources": [{"kind": "official", "url": "https://example.com/blog/launch"}, {"kind": "demo-video", "url": "https://example.com/demo"}],
+      "one_idea": "A free agent now does the job a paid one did", "result": "The agent fixing a failing test on screen",
+      "hook_idea": "This agent just fixed my test for free",
+      "proof": {"status": "within_hour", "evidence": "", "needed": "Sid runs it on one repo"},
+      "result_in_3s": "shown", "stakes": {"kinds": ["free"], "line": "Free, where the paid tier costs $20 a month"},
+      "official_footage": true, "taste_fit": "tool-reveal", "sid_covered_this_week": 0, "creators_covered_this_week": 1
+    },
+    {
+      "id": "T2", "topic": "I built a system that writes my Shorts", "why_now": "Sid built and tested it this week",
+      "source_type": "own-work", "age_hours": 48,
+      "sources": [{"kind": "own-work", "url": "studio-plugin/skills/write-short-script/SKILL.md"}],
+      "one_idea": "One idea per Short, checked by a validator", "result": "A validated script appearing in seconds",
+      "hook_idea": "My AI twin wrote and checked this Short",
+      "proof": {"status": "tried", "evidence": "git log: write-short-script validator self-test passing", "needed": ""},
+      "result_in_3s": "shown", "stakes": {"kinds": ["open-source", "time"], "line": "Open source, saves an hour per Short"},
+      "official_footage": false, "taste_fit": "build-log", "sid_covered_this_week": 0, "creators_covered_this_week": 0
+    },
+    {
+      "id": "T3", "topic": "A saved-reel trick for cheaper image edits", "why_now": "Sid saved three reels on it",
+      "source_type": "saved-reel",
+      "sources": [{"kind": "saved-reel", "url": "https://www.instagram.com/reel/EXAMPLE1/"}],
+      "one_idea": "Edit one photo instead of generating from scratch", "result": "Before and after of one edit",
+      "hook_idea": "Stop generating, edit the photo you already have",
+      "proof": {"status": "needs_setup", "evidence": "", "needed": "A test on one of Sid's photos"},
+      "result_in_3s": "told", "stakes": {"kinds": ["price"], "line": "Cents per edit instead of dollars"},
+      "official_footage": false, "taste_fit": "tutorial", "sid_covered_this_week": 0, "creators_covered_this_week": 0
+    },
+    {
+      "id": "T4", "topic": "Benchmark jump for a new model", "why_now": "Four creators posted it this week",
+      "source_type": "creator-watch", "age_hours": 72,
+      "sources": [{"kind": "creator", "url": "https://www.youtube.com/shorts/EXAMPLE2"}],
+      "one_idea": "A model scored higher", "result": "A score went up",
+      "hook_idea": "This model just jumped 20 points",
+      "proof": {"status": "none", "evidence": "", "needed": "A real task test"},
+      "result_in_3s": "told", "stakes": {"kinds": [], "line": ""},
+      "official_footage": true, "taste_fit": "news-only", "sid_covered_this_week": 0, "creators_covered_this_week": 4
+    },
+    {
+      "id": "T5", "topic": "Why I stopped trusting agent memory", "why_now": "Follows Sid's memory video",
+      "source_type": "own-work", "age_hours": 100,
+      "sources": [{"kind": "own-work", "url": "workspace/1-Projects/VID-2026-07-claude-memory-video/memory.md"}],
+      "one_idea": "Memory without a check drifts", "result": "The rule the agent dropped, read out",
+      "hook_idea": "My agent forgot the one rule that mattered",
+      "proof": {"status": "tried", "evidence": "memory.md entry on the wiped Notion page", "needed": ""},
+      "result_in_3s": "told", "stakes": {"kinds": ["risk"], "line": "You lose work you thought was saved"},
+      "official_footage": false, "taste_fit": "opinion", "sid_covered_this_week": 2, "creators_covered_this_week": 0
+    },
+    {
+      "id": "T6", "topic": "Third memory Short this week", "why_now": "Same topic again",
+      "source_type": "own-work", "age_hours": 10,
+      "sources": [{"kind": "own-work", "url": "workspace/1-Projects/VID-2026-07-claude-memory-video/memory.md"}],
+      "one_idea": "Memory again", "result": "Same demo", "hook_idea": "Memory, part three",
+      "proof": {"status": "tried", "evidence": "same receipts", "needed": ""},
+      "result_in_3s": "shown", "stakes": {"kinds": ["time"], "line": "Time"},
+      "official_footage": false, "taste_fit": "build-log", "sid_covered_this_week": 3, "creators_covered_this_week": 0
+    },
+    {
+      "id": "T7", "topic": "Invalid candidate", "why_now": "Missing hook and a bad URL",
+      "source_type": "launch", "age_hours": 2,
+      "sources": [{"kind": "official", "url": "example.com/no-scheme"}],
+      "one_idea": "x", "result": "y",
+      "proof": {"status": "none"}, "result_in_3s": "none"
+    },
+    {
+      "id": "T8", "topic": "Rumored price cut for an API", "why_now": "Trending on Hacker News for 20 hours",
+      "source_type": "launch", "age_hours": 20,
+      "sources": [{"kind": "community", "url": "https://news.ycombinator.com/item?id=0"}],
+      "one_idea": "The same calls now cost less", "result": "Old bill against new bill",
+      "hook_idea": "My API bill just got cheaper",
+      "proof": {"status": "within_hour", "evidence": "", "needed": "Sid checks his usage page"},
+      "result_in_3s": "told", "stakes": {"kinds": ["money"], "line": "Lower monthly bill"},
+      "official_footage": false, "taste_fit": "news-only", "sid_covered_this_week": 0, "creators_covered_this_week": 0
+    }
+  ]
+}

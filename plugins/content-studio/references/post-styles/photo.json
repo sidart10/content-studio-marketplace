@@ -1,0 +1,30 @@
+{
+  "_note": "Real-photo quote card: a licensed photo full-bleed behind the line, dark scrim, white bold sans, one blue key word (#5B8CFF). The photo itself comes from card.json, never from this file.",
+  "name": "photo",
+  "default": false,
+  "status": "trial (first used on POST-2026-10-a-great-harness-beats-a-great-model)",
+  "paper": "#0b0b0c",
+  "dots": null,
+  "ink": "#ffffff",
+  "muted": "#d9d9de",
+  "accent": "#5B8CFF",
+  "highlight": "#5B8CFF",
+  "blocked": "#ff6b6b",
+  "uppercase": false,
+  "font_path": "../../../tools/motion/runtime/fonts/Inter-Variable.ttf",
+  "object_dirs": {},
+  "byline": "",
+  "sizes": {
+    "cover": 96,
+    "title": 76,
+    "line": 44,
+    "example": 38,
+    "close": 72,
+    "card": 78
+  },
+  "example_box": {
+    "fill": "#1b1b1f",
+    "rotate": 0
+  },
+  "css": ".cardphoto{position:absolute;left:0;top:0;width:100%;height:64%;object-fit:cover;object-position:30% 50%;z-index:0}.scrim{position:absolute;left:0;right:0;top:44%;height:21%;z-index:1;background:linear-gradient(180deg,rgba(11,11,12,0) 0%,#0b0b0c 100%)}.cardslide.photo .body{z-index:2;justify-content:flex-start;top:880px;bottom:150px}.cardslide.photo .foot,.cardslide.photo .photocredit{z-index:2}.cardslide.photo .card-text{font-weight:800;letter-spacing:-0.02em;line-height:1.08}.cardslide.photo .hl{background:none;color:#5B8CFF;padding:0;margin:0;box-shadow:none}.photocredit{position:absolute;right:40px;top:810px;font-size:18px;color:rgba(255,255,255,.6)}"
+}

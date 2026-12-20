@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "license": "AGPL-3.0-only",
+  "policy": "Human labels only. Each criterion is binary and checks one observed failure mode; no aggregate 1-5 quality score.",
+  "rubrics": {
+    "motion-proof": [
+      {
+        "id": "motion-causal",
+        "pass": "The viewer can identify the causal transformation without reading narration copied onto the screen.",
+        "fail": "The scene is primarily boxes, labels, or narration text."
+      },
+      {
+        "id": "motion-reading-order",
+        "pass": "Attention has one clear entry, transformation, peak, and landing.",
+        "fail": "Multiple elements compete or motion obscures reading order."
+      },
+      {
+        "id": "motion-brand",
+        "pass": "Typography, material, color, spacing, and compositing follow the active workspace brand system (brand/DESIGN.md).",
+        "fail": "The scene could belong to a generic template channel."
+      }
+    ],
+    "thumbnail": [
+      {
+        "id": "thumb-promise",
+        "pass": "The visual promise matches the video's actual argument.",
+        "fail": "The thumbnail implies a different or exaggerated story."
+      },
+      {
+        "id": "thumb-phone",
+        "pass": "The subject and hierarchy remain legible at phone size.",
+        "fail": "Critical meaning depends on small text or detail."
+      },
+      {
+        "id": "thumb-identity",
+        "pass": "The presenter's likeness is faithful and explicitly approved when used.",
+        "fail": "Identity, expression, hands, or facial geometry is visibly wrong."
+      }
+    ],
+    "presenter-avatar": [
+      {
+        "id": "avatar-copy",
+        "pass": "Spoken copy matches the approved scene script exactly.",
+        "fail": "The provider rewrote, omitted, or added words."
+      },
+      {
+        "id": "avatar-identity",
+        "pass": "The approved presenter face and voice remain faithful, natural, and explicitly consented.",
+        "fail": "Identity drifts, consent is missing, or the voice sounds materially wrong."
+      },
+      {
+        "id": "avatar-motion",
+        "pass": "Lip sync, body motion, crop, and transparent edges hold up in the intended composite.",
+        "fail": "Motion distracts, framing fails, or alpha edges halo."
+      },
+      {
+        "id": "avatar-boundary",
+        "pass": "The plate contains only the presenter; workspace brand graphics are applied by the local motion renderer.",
+        "fail": "The avatar tool baked in branding, captions, generic graphics, or a final scene layout."
+      }
+    ],
+    "integration-pass": [
+      {
+        "id": "integration-dialogue",
+        "pass": "Representative real or scratch dialogue is present and synchronized.",
+        "fail": "Dialogue is absent, placeholder-only, or visibly out of sync."
+      },
+      {
+        "id": "integration-evidence",
+        "pass": "Authentic evidence is legible and truthfully framed.",
+        "fail": "Evidence is missing, simulated without disclosure, or unreadable."
+      },
+      {
+        "id": "integration-motion",
+        "pass": "Selected motion supports the spoken mechanism without competing with it.",
+        "fail": "Motion is absent where required, misleading, or distracts from the explanation."
+      },
+      {
+        "id": "integration-captions",
+        "pass": "Caption treatment is readable, restrained, and synchronized.",
+        "fail": "Captions are missing, mistimed, or fail the approved treatment."
+      },
+      {
+        "id": "integration-transitions",
+        "pass": "Scene and layout transitions preserve comprehension and continuity.",
+        "fail": "Transitions cause discontinuity, collision, or unclear handoffs."
+      },
+      {
+        "id": "integration-sound",
+        "pass": "Dialogue, room tone, music, and effects form an intelligible provisional mix.",
+        "fail": "The provisional mix masks dialogue, clips, or omits a required sound layer."
+      },
+      {
+        "id": "integration-grammar",
+        "pass": "The sequence proves the repeatable editing grammar at representative complexity.",
+        "fail": "The sequence is an isolated proof and does not demonstrate the intended edit grammar."
+      }
+    ],
+    "rough-cut": [
+      {
+        "id": "cut-proof",
+        "pass": "Factual beats use authentic evidence, mechanism, example, or cited context.",
+        "fail": "Decorative B-roll substitutes for proof."
+      },
+      {
+        "id": "cut-screen-safe",
+        "pass": "Presenter face, captions, and annotations never obscure active UI or evidence.",
+        "fail": "Any important interface or citation is covered."
+      },
+      {
+        "id": "cut-brand",
+        "pass": "Titles, transitions, diagrams, and B-roll treatments feel like one channel system.",
+        "fail": "Components appear to come from unrelated templates."
+      },
+      {
+        "id": "cut-audio",
+        "pass": "Speech is intelligible and music or B-roll audio supports rather than masks it.",
+        "fail": "Levels, joins, or competing sound reduce comprehension."
+      },
+      {
+        "id": "cut-audio-naturalness",
+        "pass": "The creator listened to the treated dialogue and explicitly accepted its clarity, naturalness, and fatigue; picture-locked revisions retain their exact video and timing receipts.",
+        "fail": "Dialogue is muffled, metallic, harsh, fatiguing, or lacks creator listening approval or exact picture and timing evidence."
+      }
+    ],
+    "script": [
+      {
+        "id": "script-claim",
+        "pass": "Every material claim is supported, qualified, or explicitly framed as opinion.",
+        "fail": "A material claim is unsupported or overstated."
+      },
+      {
+        "id": "script-visualizable",
+        "pass": "Each technical beat names evidence, mechanism, or an intentional A-roll hold.",
+        "fail": "The script forces generic text boards or decorative coverage."
+      },
+      {
+        "id": "script-category",
+        "pass": "The proof, examples, pacing, and beat grammar satisfy the selected video category.",
+        "fail": "The category is only a label or its proof obligation is missing."
+      },
+      {
+        "id": "script-voice",
+        "pass": "The script is direct, concrete, evidence-led, conversational, and sounds natural in the creator's voice (brand/VOICE.md).",
+        "fail": "The script sounds like generic creator copy, corporate prose, or a competitor imitation."
+      },
+      {
+        "id": "script-hook-integrity",
+        "pass": "The opening uses an abstract hook pattern with original wording and the creator's own mechanism or proof.",
+        "fail": "The opening copies a source's wording, title logic, anecdote, or distinctive sequence."
+      },
+      {
+        "id": "script-promise-integrity",
+        "pass": "The title territory, thumbnail promise, opening, body proof, and ending resolve one honest viewer promise.",
+        "fail": "Packaging, opening, proof, or ending promises materially different outcomes."
+      },
+      {
+        "id": "script-table-read",
+        "pass": "The creator can speak the approved wording naturally; stumbles and spontaneous rewrites are captured before lock.",
+        "fail": "The script is locked without a completed table-read or preserves wording the creator would not naturally say."
+      },
+      {
+        "id": "script-feedback-provenance",
+        "pass": "Voice changes cite accepted creator feedback, approved scripts, table reads, or final spoken transcripts.",
+        "fail": "The system claims the creator's voice from generic style advice or unlabeled model preference."
+      }
+    ]
+  }
+}

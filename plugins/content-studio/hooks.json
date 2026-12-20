@@ -1,0 +1,11 @@
+{
+  "content-studio-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "sh ./hooks/session-start --antigravity",
+        "timeout": 10
+      }
+    ]
+  }
+}

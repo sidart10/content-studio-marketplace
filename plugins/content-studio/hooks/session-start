@@ -1,0 +1,121 @@
+#!/bin/sh
+# Keep standard startup independent of PATH and external utilities.
+set -eu
+
+emit_json() {
+  trap '' PIPE
+  printf '%s\n' "$1" || :
+} 2>/dev/null
+
+if [ "${1:-}" = "--antigravity" ]; then
+  # The hook can run from the plugin directory. Use the advertised roots too.
+  if ! python3 -I -c '
+import json, os, sys
+from pathlib import Path
+
+try:
+    payload = json.load(sys.stdin)
+except (ValueError, RecursionError):
+    payload = {}
+roots = [os.environ.get("CONTENT_STUDIO_WORKSPACE"), str(Path.cwd())]
+if isinstance(payload, dict):
+    roots.append(payload.get("cwd"))
+    paths = payload.get("workspacePaths")
+    if isinstance(paths, list):
+        roots.extend(paths)
+for root in roots:
+    if isinstance(root, str) and root:
+        try:
+            if (Path(root) / "creator.json").is_file():
+                sys.exit(0)
+        except (ValueError, OSError):
+            continue
+sys.exit(1)
+' 2>/dev/null; then
+    emit_json '{}'
+    exit 0
+  fi
+elif [ ! -f ./creator.json ]; then
+  [ -n "${CONTENT_STUDIO_WORKSPACE:-}" ] && [ -f "$CONTENT_STUDIO_WORKSPACE/creator.json" ] || exit 0
+fi
+
+case "$0" in
+  */*|*\\*) PLUGIN_ROOT="${0%[/\\]*}/.." ;;
+  *) PLUGIN_ROOT=.. ;;
+esac
+skill="$PLUGIN_ROOT/skills/using-content-studio/SKILL.md"
+nl='
+'
+tab='	'
+body=''
+if [ -f "$skill" ] && [ -r "$skill" ]; then
+  if [ -n "${BASH_VERSION:-}" ]; then
+    # shellcheck disable=SC3045
+    IFS= read -r -d '' body < "$skill" || :
+  else
+    while IFS= read -r line || [ -n "$line" ]; do
+      body="$body$line$nl"
+    done < "$skill"
+  fi
+  while [ "${body%"$nl"}" != "$body" ]; do body=${body%"$nl"}; done
+fi
+
+detected="Content Studio workspace detected (\`creator.json\`)."
+reminder="Read \`DIRECTOR.md\` and \`brand/VOICE.md\` before drafting; run \`cs doctor\` to check unlocked tiers."
+if [ -n "$body" ]; then
+  loaded="The \`using-content-studio\` bootstrap is loaded below — follow it now; do not reload \`using-content-studio\` again."
+  context="$detected $loaded $reminder$nl$nl$body"
+else
+  context="$detected $reminder"
+fi
+
+if [ -n "${BASH_VERSION:-}" ]; then
+  # shellcheck disable=SC3045
+  printf -v cr '\r'
+else
+  cr=$(printf '\r')
+fi
+
+# Keep the result in a shell variable. Bash 3 can be slow on multibyte text.
+case "${BASH_VERSION:-}" in
+  [4-9].*|[1-9][0-9].*)
+    # shellcheck disable=SC3060
+    escape_for_json() {
+      escaped=${1//\\/\\\\}
+      escaped=${escaped//\"/\\\"}
+      escaped=${escaped//"$cr"/\\r}
+      escaped=${escaped//"$nl"/\\n}
+      escaped=${escaped//"$tab"/\\t}
+    }
+    ;;
+  *)
+    replace_all() {
+      remaining=$escaped
+      escaped=''
+      while [ "${remaining#*"$1"}" != "$remaining" ]; do
+        escaped="$escaped${remaining%%"$1"*}$2"
+        remaining=${remaining#*"$1"}
+      done
+      escaped="$escaped$remaining"
+    }
+    escape_for_json() {
+      escaped=$1
+      replace_all "\\" "\\\\"
+      replace_all '"' '\"'
+      replace_all "$cr" '\r'
+      replace_all "$nl" '\n'
+      replace_all "$tab" '\t'
+    }
+    ;;
+esac
+
+escape_for_json "$context"
+if [ "${1:-}" = "--antigravity" ]; then
+  emit_json '{"injectSteps":[{"systemMessage":{"systemMessage":"'"$escaped"'"}}]}'
+elif [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+  emit_json '{"additional_context":"'"$escaped"'"}'
+elif [ -n "${MUSE_PLUGIN_ROOT:-}" ] || { [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; }; then
+  emit_json '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"'"$escaped"'"}}'
+else
+  emit_json '{"additionalContext":"'"$escaped"'"}'
+fi

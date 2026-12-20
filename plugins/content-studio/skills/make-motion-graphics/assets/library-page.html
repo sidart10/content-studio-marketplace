@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphics library</title>
+<style>
+/* @kit */
+.lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px }
+.tile { display: grid; gap: 6px; min-width: 0 }
+.tile img, .card img.poster { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--screen); border: 1px solid var(--line); border-radius: var(--r-item) }
+.tile .sub { margin: 0; font-size: var(--t-sm); color: var(--quiet); line-height: 1.4 }
+.pitches { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: start }
+.pitch { display: grid; gap: 10px }
+.posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.pitch textarea { width: 100%; min-height: 64px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 8px; font: 400 var(--t-base)/1.45 var(--f-body) }
+.save { font-size: var(--t-sm) }
+.save.ok { color: var(--good) } .save.bad { color: var(--bad) } .save.busy { color: var(--warn) }
+section { margin-top: 28px }
+[hidden] { display: none !important }
+.lib .empty { grid-column: 1 / -1 }
+details summary { cursor: pointer }
+</style></head>
+<body><main class="page">
+<header class="kit-head">
+  <p class="caps">Graphics library</p>
+  <h1>Library and pitches</h1>
+  <p class="lede">The numbered templates every video can reuse, and the ideas waiting on you. Nothing gets built until you approve it.</p>
+  <p class="status" id="progress">Loading…</p>
+</header>
+<div class="signal" id="unsaved" hidden>
+  <p><strong>Some picks are not saved.</strong> They are kept in this browser.</p>
+  <div class="row"><button class="btn primary" id="retry">Retry unsaved</button><button class="btn" id="copy">Copy my picks</button></div>
+  <textarea id="copyout" hidden readonly></textarea>
+</div>
+<section><h2>Library</h2><div class="lib" id="library"></div></section>
+<section><h2>Library candidates</h2><p class="meta">Pieces we keep rebuilding. Approve one and it gets the next number.</p><div class="pitches" id="audit"></div></section>
+<section><h2>Pitches from your cuts</h2><p class="meta">Moments where a new graphic would explain it better than anything in the library.</p><div class="pitches" id="gap"></div></section>
+<section><details><summary class="caps">Decided</summary><div class="pitches" id="decided"></div></details></section>
+</main>
+<script>
+const KEY = "graphics-library-picks-v1";
+const local = JSON.parse(localStorage.getItem(KEY) || "{}");   // pitch -> {verdict, note, rev, state, error}
+let data = {templates: [], pitches: []};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const keep = () => localStorage.setItem(KEY, JSON.stringify(local));
+const t = s => { const m = Math.floor(s / 60); return m + ":" + (s % 60).toFixed(1).padStart(4, "0"); };
+
+function poster(key) { return key ? `<img class="poster" loading="lazy" src="/poster/${encodeURIComponent(key)}" alt="">` : ""; }
+
+function render() {
+  const lib = data.templates.filter(x => x.status === "active");
+  document.getElementById("library").innerHTML = lib.length ? lib.map(x => `
+    <div class="tile"><img loading="lazy" src="/poster/${encodeURIComponent(x.poster || "")}" alt="">
+      <div class="row"><span class="catno">${esc(x.template)}</span><strong>${esc(x.name)}</strong></div>
+      <p class="sub">${esc(x.use_for)}</p><p class="sub">${x.uses.length} use${x.uses.length === 1 ? "" : "s"}</p></div>`).join("")
+    : `<div class="empty">Empty so far. Approve a candidate below and it becomes G01.</div>`;
+  const open = data.pitches.filter(p => p.status === "pitched");
+  const fill = (id, list) => document.getElementById(id).innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Nothing waiting.</div>`;
+  fill("audit", open.filter(p => p.kind === "audit"));
+  fill("gap", open.filter(p => p.kind !== "audit"));
+  fill("decided", data.pitches.filter(p => p.status !== "pitched"));
+  const mine = open.map(p => local[p.pitch]).filter(Boolean);
+  const saved = mine.filter(x => x.state === "saved").length, bad = mine.filter(x => x.state === "error").length;
+  document.getElementById("progress").textContent = `${open.length} waiting · ${saved} saved this visit` + (bad ? ` · ${bad} not saved` : "");
+  document.getElementById("unsaved").hidden = !Object.values(local).some(x => x.state === "error" || x.state === "saving");
+}
+
+function card(p) {
+  const l = local[p.pitch] || {};
+  const state = l.state === "saved" ? `<span class="save ok">Saved: ${esc(l.verdict)}</span>` : l.state === "saving" ? `<span class="save busy">Saving…</span>`
+    : l.state === "error" ? `<span class="save bad">Not saved: ${esc(l.error)}</span>` : "";
+  const decided = p.status !== "pitched" ? `<span class="tag ${p.status.startsWith("passed") ? "" : "good"}">${esc(p.status)}</span>` : "";
+  const said = p.decisions && p.decisions.length ? `<p class="quote">${esc(p.decisions[p.decisions.length - 1].sid_said)}</p>` : "";
+  const src = p.kind === "audit"
+    ? `<details><summary class="meta">Made from ${p.from_items.length} piece${p.from_items.length === 1 ? "" : "s"} in ${new Set(p.from_items.map(x => x.split("/")[0])).size} video${new Set(p.from_items.map(x => x.split("/")[0])).size === 1 ? "" : "s"}</summary><ul class="list">${p.from_items.map(x => `<li>${esc(x.split("/")[0].replace(/^VID-\d{4}-\d{2}-/, ""))}: ${esc(x.split("/")[1])}</li>`).join("")}</ul></details>`
+    : `<p class="meta">${esc(p.video)} ${esc(p.cut || "")} · ${t(p.line_at)}</p><p class="quote">${esc(p.line)}</p>`;
+  const closest = p.kind === "audit" ? "" : `<details><summary class="caps">Closest in the library</summary><ul class="list">${
+    (p.closest || []).map(c => `<li><strong>${esc(c.template)}</strong>: ${esc(c.falls_short)}</li>`).join("") || "<li>The library was empty.</li>"}</ul></details>`;
+  const buttons = p.status === "pitched" ? `
+    <textarea id="note-${p.pitch}" placeholder="Add a note (optional; saved in your words)">${esc(l.note || "")}</textarea>
+    <div class="row"><button class="btn good" onclick="decide('${p.pitch}','approve')">Approve</button>
+      <button class="btn bad" onclick="decide('${p.pitch}','pass')">Pass</button>
+      <button class="btn" onclick="decide('${p.pitch}','note')">Save note</button>${state}</div>` : "";
+  return `<article class="card pitch"><div class="card-head"><h3><span class="catno">${esc(p.pitch)}</span> ${esc(p.name)}</h3>${decided}</div>
+    <div class="posters">${(p.posters || []).slice(0, 3).map(poster).join("")}</div>
+    <p>${esc(p.idea)}</p>${src}
+    <p class="meta"><strong>Reuse:</strong> ${esc(p.reuse)}</p>
+    <details><summary class="caps">Why it's new</summary><p>${esc(p.why_new)}</p></details>${closest}${said}${buttons}</article>`;
+}
+
+async function send(pitch) {
+  const l = local[pitch];
+  l.state = "saving"; l.error = ""; keep(); render();
+  try {
+    const r = await fetch("/decide", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({pitch, verdict: l.verdict, note: l.note, rev: l.rev})});
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok || !body.ok) throw new Error(body.error || `HTTP ${r.status}`);
+    l.state = "saved"; keep(); await load(); return true;
+  } catch (e) { l.state = "error"; l.error = e.message; keep(); render(); return false; }
+}
+
+function decide(pitch, verdict) {
+  const p = data.pitches.find(x => x.pitch === pitch);
+  const note = (document.getElementById("note-" + pitch) || {}).value || "";
+  if (verdict === "note" && !note.trim()) { alert("Write the note first."); return; }
+  local[pitch] = {verdict, note: note.trim(), rev: p.rev, state: "saving"};
+  keep(); send(pitch);
+}
+
+document.getElementById("retry").onclick = async () => { for (const k of Object.keys(local)) if (local[k].state !== "saved") await send(k); };
+document.getElementById("copy").onclick = () => {
+  const text = Object.entries(local).filter(([, v]) => v.state !== "saved").map(([k, v]) => `${k}: ${v.verdict}${v.note ? ": " + v.note : ""}`).join("\n");
+  const box = document.getElementById("copyout");
+  navigator.clipboard.writeText(text).catch(() => { box.hidden = false; box.value = text; box.select(); });
+};
+
+async function load() {
+  try { data = await (await fetch("/data")).json(); render(); }
+  catch (e) { document.getElementById("progress").textContent = "Could not load the bank: " + e.message; }
+}
+load();
+</script></body></html>

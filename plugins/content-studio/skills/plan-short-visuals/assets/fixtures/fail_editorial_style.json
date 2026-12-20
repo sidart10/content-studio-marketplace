@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "project": "VID-2026-10-fixture",
+  "short_id": "fail-editorial-style",
+  "script_ref": {
+    "path": "short-script.sample.json",
+    "locked_version": "v1",
+    "sha256": ""
+  },
+  "visual_style": "watercolor",
+  "lane": "demo",
+  "lane_override_note": "",
+  "target_coverage_pct": 70,
+  "runtime_s": 30,
+  "timing_source": "estimate",
+  "max_static_s": 4.0,
+  "hook_on_screen_reason": "Hook is the official launch footage already playing",
+  "close_on_screen_reason": "",
+  "approval": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": "",
+    "note": ""
+  },
+  "generation_budget": {
+    "items": [
+      {
+        "asset_id": "gen-vid-01",
+        "model": "fixture-video-model",
+        "est_usd": 1.2
+      },
+      {
+        "asset_id": "gen-img-01",
+        "model": "fixture-image-model",
+        "est_usd": 0.3
+      }
+    ],
+    "total_usd": 1.5,
+    "approved_by": "Sid",
+    "approved_at": "2026-10-13"
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "start_s": 0,
+      "end_s": 3,
+      "layout": "broll-full-bleed",
+      "scene_job": "show",
+      "source_owner": "gather-broll",
+      "asset_id": "off-01",
+      "description": "Official launch footage, the result already playing",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        1.5
+      ]
+    },
+    {
+      "beat_id": "B2",
+      "visual_idea": {"picture_sentence": "Camera pushes into the rebuilt announcement post; measured highlight lands on the claim", "verb": "shows", "device": "visual anchor", "sound_off_read": "Camera pushes into the rebuilt announcement post; measured highlight lands on the claim", "candidates": []},
+      "start_s": 3,
+      "end_s": 7,
+      "layout": "full-graphic-page",
+      "scene_job": "source",
+      "source_owner": "compose-editorial-short",
+      "asset_id": "ed-src-01",
+      "description": "Camera pushes into the rebuilt announcement post; measured highlight lands on the claim",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": "band",
+      "visual_changes_s": [
+        5
+      ]
+    },
+    {
+      "beat_id": "B3",
+      "visual_idea": {"picture_sentence": "Benchmark bars side by side, real numbers from the post", "verb": "shows", "device": "visual anchor", "sound_off_read": "Benchmark bars side by side, real numbers from the post", "candidates": []},
+      "start_s": 7,
+      "end_s": 11,
+      "layout": "full-graphic-page",
+      "scene_job": "compare",
+      "source_owner": "compose-editorial-short",
+      "asset_id": "ed-cmp-01",
+      "description": "Benchmark bars side by side, real numbers from the post",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": "band",
+      "visual_changes_s": [
+        9
+      ]
+    },
+    {
+      "beat_id": "B4",
+      "visual_idea": {"picture_sentence": "Twin on top, three cards build below the seam", "verb": "shows", "device": "visual anchor", "sound_off_read": "Twin on top, three cards build below the seam", "candidates": []},
+      "start_s": 11,
+      "end_s": 14,
+      "layout": "split-graphic-face",
+      "scene_job": "structure",
+      "source_owner": "compose-editorial-short",
+      "asset_id": "ed-str-01",
+      "description": "Twin on top, three cards build below the seam",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        12.5
+      ]
+    },
+    {
+      "beat_id": "B5",
+      "start_s": 14,
+      "end_s": 17,
+      "layout": "full-face",
+      "scene_job": "presenter",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "The but turn on the twin",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        15.5
+      ]
+    },
+    {
+      "beat_id": "B6",
+      "visual_idea": {"picture_sentence": "Generated atmosphere: a desk at night, labelled as an illustration", "verb": "shows", "device": "visual anchor", "sound_off_read": "Generated atmosphere: a desk at night, labelled as an illustration", "candidates": []},
+      "start_s": 17,
+      "end_s": 21,
+      "layout": "broll-full-bleed",
+      "scene_job": "show",
+      "source_owner": "produce-video-assets",
+      "asset_id": "gen-vid-01",
+      "description": "Generated atmosphere: a desk at night, labelled as an illustration",
+      "on_screen_text": "Illustration (AI generated)",
+      "text_box": [
+        96,
+        240,
+        700,
+        320
+      ],
+      "captions": null,
+      "visual_changes_s": [
+        19
+      ]
+    },
+    {
+      "beat_id": "B7",
+      "visual_idea": {"picture_sentence": "Was 3 hours, now 4 minutes: strike-through on the old number", "verb": "shows", "device": "visual anchor", "sound_off_read": "Was 3 hours, now 4 minutes: strike-through on the old number", "candidates": []},
+      "start_s": 21,
+      "end_s": 25,
+      "layout": "full-graphic-page",
+      "scene_job": "change",
+      "source_owner": "compose-editorial-short",
+      "asset_id": "ed-chg-01",
+      "description": "Was 3 hours, now 4 minutes: strike-through on the old number",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": "band",
+      "visual_changes_s": [
+        23
+      ]
+    },
+    {
+      "beat_id": "B8",
+      "visual_idea": {"picture_sentence": "Generated still for the idea of a long queue, slow push, labelled", "verb": "shows", "device": "visual anchor", "sound_off_read": "Generated still for the idea of a long queue, slow push, labelled", "candidates": []},
+      "start_s": 25,
+      "end_s": 27,
+      "layout": "broll-full-bleed",
+      "scene_job": "show",
+      "source_owner": "produce-video-assets",
+      "asset_id": "gen-img-01",
+      "description": "Generated still for the idea of a long queue, slow push, labelled",
+      "on_screen_text": "Illustration (AI generated)",
+      "text_box": [
+        96,
+        240,
+        700,
+        320
+      ],
+      "captions": null,
+      "visual_changes_s": []
+    },
+    {
+      "beat_id": "B9",
+      "start_s": 27,
+      "end_s": 30,
+      "layout": "full-face",
+      "scene_job": "presenter",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Thesis close on the twin",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        28.5
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "av-01",
+      "kind": "avatar",
+      "owner_skill": "make-avatar-video",
+      "brief": "Primary landscape twin cropped 9:16",
+      "status": "planned"
+    },
+    {
+      "asset_id": "off-01",
+      "kind": "official_footage",
+      "owner_skill": "gather-broll",
+      "brief": "Official launch video, vertical crop, with credit line",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ed-src-01",
+      "kind": "editorial_scene",
+      "owner_skill": "compose-editorial-short",
+      "brief": "Rebuilt announcement post from the live page, measured highlight on the quoted line",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ed-cmp-01",
+      "kind": "editorial_scene",
+      "owner_skill": "compose-editorial-short",
+      "brief": "Ranked bars from the published benchmark table, numbers as printed",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ed-str-01",
+      "kind": "editorial_scene",
+      "owner_skill": "compose-editorial-short",
+      "brief": "Three cards: what shipped, who gets it, what it costs",
+      "status": "planned"
+    },
+    {
+      "asset_id": "ed-chg-01",
+      "kind": "editorial_scene",
+      "owner_skill": "compose-editorial-short",
+      "brief": "Was X, now Y with strike-through, Sid's own timing",
+      "status": "planned"
+    },
+    {
+      "asset_id": "gen-vid-01",
+      "kind": "generated_video",
+      "owner_skill": "produce-video-assets",
+      "brief": "Atmosphere only: a dim desk at night; no UI, no people, labelled",
+      "status": "planned"
+    },
+    {
+      "asset_id": "gen-img-01",
+      "kind": "generated_image",
+      "owner_skill": "produce-video-assets",
+      "brief": "Idea image: a long queue of paper tickets; no text, labelled",
+      "status": "planned"
+    }
+  ]
+}

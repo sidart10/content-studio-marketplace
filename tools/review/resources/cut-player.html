@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cut player · __TITLE__</title>
+<style>
+/* @kit */
+  body { font-size:14px; line-height:1.45; padding:0; }
+  header { display:flex; align-items:baseline; gap:14px; padding:14px 22px 6px; flex-wrap:wrap; }
+  header h1 { margin:0; } header span { color:var(--quiet); font-size:13px; }
+  .warn { margin:6px 22px; padding:8px 12px; background:var(--warn-soft); color:var(--warn); border-radius:8px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; padding:8px 22px 22px; }
+  @media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
+  main > .card { padding:0; display:block; }
+  video { width:100%; max-height:58vh; background:var(--screen); border-radius:var(--r-card) var(--r-card) 0 0; display:block; }
+  .bar { display:flex; align-items:center; gap:12px; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .bar b { font-variant-numeric:tabular-nums; } .bar .grow { flex:1; } .bar label { color:var(--quiet); font-size:12px; }
+  .bar button, .form button, #copyBtn { font:13px/1 var(--f-body); padding:6px 12px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  #save { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  #tl { position:relative; overflow-x:auto; overflow-y:hidden; user-select:none; }
+  #inner { position:relative; height:206px; }
+  .ruler { position:absolute; top:0; height:20px; left:0; right:0; border-bottom:1px solid var(--line); }
+  .tick { position:absolute; top:0; height:20px; border-left:1px solid var(--line); font-size:10.5px; color:var(--quiet); padding-left:3px; }
+  .lane { position:absolute; left:0; right:0; height:40px; border-bottom:1px solid var(--line); }
+  .lname { position:sticky; left:0; z-index:3; display:inline-block; font-size:10px; line-height:13px; color:var(--quiet); background:var(--card); padding:0 6px; border-radius:0 0 6px 0; }
+  .seg { position:absolute; top:15px; height:22px; border-radius:4px; font-size:10px; overflow:hidden; white-space:nowrap; padding:4px 4px; color:var(--ink); }
+  .seg.a { background:var(--line); } .seg.b { background:color-mix(in srgb, var(--line) 60%, var(--quiet)); }
+  .word { position:absolute; top:18px; font-size:11px; white-space:nowrap; color:var(--ink); }
+  .layer { position:absolute; top:15px; height:22px; border-radius:4px; background:var(--accent-soft); color:var(--ink); font-size:10px; overflow:hidden; white-space:nowrap; padding:4px; }
+  .nmark { position:absolute; top:10px; height:28px; min-width:6px; border-radius:4px; cursor:pointer; opacity:.85; }
+  /* note states: open, fixed, verified / won't fix, needs a look */
+  .open { background:var(--bad); } .fixed { background:var(--warn); } .verified, .wontfix { background:var(--good); } .needs-look { background:var(--look); }
+  #play { position:absolute; top:0; bottom:0; width:2px; background:var(--accent); z-index:4; pointer-events:none; }
+  #selbox { position:absolute; top:20px; bottom:0; background:color-mix(in srgb, var(--accent) 16%, transparent); border:1px solid var(--accent); z-index:2; display:none; pointer-events:none; }
+  .form { display:none; padding:10px 12px; gap:8px; align-items:flex-start; border-top:1px solid var(--line); }
+  .form.on { display:flex; } .form textarea { flex:1; height:58px; min-height:58px; border-radius:10px; }
+  .form select { padding:5px 8px; } .form .when { font-variant-numeric:tabular-nums; color:var(--quiet); min-width:110px; padding-top:6px; }
+  aside.card { display:block; padding:12px 14px; max-height:calc(100vh - 90px); overflow:auto; }
+  aside h2 { font-size:16px; margin:0 0 8px; } .note { padding:8px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+  .note .meta { font-size:12px; color:var(--quiet); } .pill { display:inline-block; font-size:11px; color:var(--on-color); padding:0 7px; border-radius:9px; margin-right:6px; }
+  .help { color:var(--quiet); font-size:12px; margin-top:12px; }
+</style>
+</head>
+<body>
+<header><h1>Cut player</h1><span id="sub" class="meta">__TITLE__</span></header>
+<div class="warn" id="warn" style="display:none"></div>
+<main>
+  <section class="card">
+    <video id="v" controls preload="metadata" playsinline></video>
+    <div id="pick" style="display:none;padding:10px 12px;border-bottom:1px solid var(--line)">
+      <label style="font-weight:600">Choose the cut to watch: <input id="file" type="file" accept="video/*"></label>
+      <span id="expect" style="color:var(--quiet);font-size:12px"></span>
+      <div style="color:var(--quiet);font-size:12px">It plays from your device and is never uploaded.</div></div>
+    <div class="bar">
+      <b id="clock">0:00.00</b><span id="dur" style="color:var(--quiet)"></span>
+      <span class="grow"></span>
+      <label>Zoom <input id="zoom" type="range" min="2" max="80" value="14"></label>
+      <button id="markBtn" title="M">Note here</button>
+    </div>
+    <div id="tl"><div id="inner">
+      <div class="ruler" id="ruler"></div>
+      <div class="lane" style="top:20px"  id="lane-cut"><span class="lname">Cut</span></div>
+      <div class="lane" style="top:60px"  id="lane-words"><span class="lname">Words</span></div>
+      <div class="lane" style="top:100px" id="lane-layers"><span class="lname">Graphics · captions</span></div>
+      <div class="lane" style="top:140px;height:66px" id="lane-notes"><span class="lname">Notes</span></div>
+      <div id="selbox"></div><div id="play"></div>
+    </div></div>
+    <div class="form" id="form">
+      <div class="when" id="when"></div>
+      <textarea id="said" placeholder="What's wrong here, in your words"></textarea>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <select id="kind"></select>
+        <button id="save">Save note</button>
+        <button id="cancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+  <aside class="card">
+    <h2 style="display:flex;align-items:center;gap:8px">Notes <span style="flex:1"></span><button id="copyBtn">Copy open notes for Claude</button></h2>
+    <div id="notes"></div>
+    <p class="help" id="help"><kbd>Space</kbd> play/pause · <kbd>J</kbd>/<kbd>L</kbd> back/forward 5 s · <kbd>K</kbd> pause ·
+      <kbd>,</kbd>/<kbd>.</kbd> one frame · <kbd>M</kbd> note at the playhead · drag across the timeline to note a stretch ·
+      click a note to jump to it. Notes save to the project's notes ledger; Claude works them from there.</p>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const v = $('v'); let D = null, pps = 14, sel = null, drag = null;
+const fmt = t => { if (t == null || isNaN(t)) return '–'; const m = Math.floor(t / 60), s = t - 60 * m; return `${m}:${s.toFixed(2).padStart(5, '0')}`; };
+const toast = msg => { const e = $('toast'); e.textContent = msg; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 2600); };
+const el = (cls, css, text) => { const e = document.createElement('div'); e.className = cls; Object.assign(e.style, css || {}); if (text != null) e.textContent = text; return e; };
+const reviewToken = () => document.querySelector('meta[name="review-token"]')?.content || '';
+const postHeaders = () => { const h = {'Content-Type': 'application/json'}; const t = reviewToken(); if (t) h['X-Review-Token'] = t; return h; };
+
+const EMBED = window.__EMBED__ || null;   // artifact mode: the timeline is built in, the video is picked from the device
+let local = 0;
+if (EMBED) document.addEventListener('DOMContentLoaded', () => { const h = $('help'); if (h) h.innerHTML = h.innerHTML.replace(/Notes save to the project's notes ledger; Claude works them from there\./, "Your notes stay on this page until you tap <b>Copy open notes for Claude</b> and paste them into the chat, or comment on this page and <b>Send to Claude</b>."); });
+async function load() {
+  if (EMBED) {
+    if (!D) { D = JSON.parse(JSON.stringify(EMBED)); $('pick').style.display = 'block'; $('expect').textContent = D.render ? `(${D.render.split('/').pop()})` : '';
+              $('file').onchange = e => { const f = e.target.files[0]; if (f) { v.src = URL.createObjectURL(f); toast('Playing ' + f.name); } }; }
+  } else {
+    D = await (await fetch('/data')).json();
+    if (!v.src) v.src = '/video';
+  }
+  if (D.warning) { $('warn').textContent = D.warning; $('warn').style.display = 'block'; }
+  if (!D.render) { $('warn').textContent = 'No review render found for this version.'; $('warn').style.display = 'block'; }
+  $('kind').innerHTML = ''; D.kinds.forEach(k => { const o = document.createElement('option'); o.value = o.textContent = k; $('kind').appendChild(o); });
+  draw();
+}
+const total = () => D.duration || v.duration || 60;
+
+function draw() {
+  const W = Math.ceil(total() * pps) + 80; $('inner').style.width = W + 'px';
+  const ruler = $('ruler'); ruler.innerHTML = '';
+  const step = pps > 40 ? 1 : pps > 14 ? 5 : pps > 5 ? 10 : 30;
+  for (let t = 0; t <= total(); t += step) ruler.appendChild(el('tick', {left: t * pps + 'px'}, fmt(t).replace(/\.00$/, '')));
+  const lane = (id) => { const l = $(id); [...l.querySelectorAll(':scope > :not(.lname)')].forEach(x => x.remove()); return l; };
+  const cut = lane('lane-cut');
+  D.segments.forEach((s, i) => { const e = el('seg ' + (i % 2 ? 'b' : 'a'), {left: s.t0 * pps + 'px', width: Math.max(1, (s.t1 - s.t0) * pps - 1) + 'px'}, s.source.replace(/\.[^.]+$/, ''));
+    e.title = `${s.id} · ${s.source} ${s.a.toFixed(2)}–${s.b.toFixed(2)} s`; cut.appendChild(e); });
+  const words = lane('lane-words'); let lastEnd = -1;
+  D.words.forEach(w => { const x = w.t0 * pps; if (x < lastEnd + 2) return; const e = el('word', {left: x + 'px'}, w.w); words.appendChild(e); lastEnd = x + w.w.length * 6.2; });
+  const layers = lane('lane-layers');
+  D.layers.forEach(L => layers.appendChild(Object.assign(el('layer', {left: L.t0 * pps + 'px', width: Math.max(4, (L.t1 - L.t0) * pps) + 'px'}, L.label), {title: L.lane + ': ' + L.label})));
+  const notes = lane('lane-notes');
+  D.notes.forEach((n, i) => { if (n.t == null) return;
+    const e = el('nmark ' + n.status, {left: n.t * pps + 'px', width: Math.max(6, ((n.t_end || n.t) - n.t) * pps) + 'px', top: (15 + (i % 2) * 25) + 'px', height: '22px'});
+    e.title = `${n.id} ${n.version} ${n.at} · ${n.status}\n${n.creator_said || n.sid_said}`; e.onclick = ev => { ev.stopPropagation(); v.currentTime = n.t; }; notes.appendChild(e); });
+  const list = $('notes'); list.innerHTML = '';
+  if (!D.notes.length) list.textContent = 'No notes yet.';
+  [...D.notes].reverse().forEach(n => { const row = el('note');
+    const meta = el('meta'); const pill = el('pill ' + n.status, {}, n.status); meta.appendChild(pill);
+    meta.appendChild(document.createTextNode(`${n.id} · ${n.version} ${n.at}${n.mapped ? (n.t == null ? ' · not in this cut' : ` → ${fmt(n.t)}${n.removed ? ' (cut out)' : ''}`) : ''} · ${n.kind}`));
+    row.appendChild(meta); row.appendChild(el('', {}, n.creator_said || n.sid_said));
+    row.onclick = () => { if (n.t != null) v.currentTime = n.t; }; list.appendChild(row); });
+  showSel(); tick();
+}
+
+const tAt = ev => { const r = $('inner').getBoundingClientRect(); return Math.max(0, Math.min(total(), (ev.clientX - r.left) / pps)); };
+$('inner').addEventListener('mousedown', ev => { if (ev.button !== 0) return; drag = {t0: tAt(ev), moved: false}; });
+window.addEventListener('mousemove', ev => { if (!drag) return; const t = tAt(ev); if (Math.abs(t - drag.t0) * pps > 4) { drag.moved = true; sel = {t: Math.min(drag.t0, t), t_end: Math.max(drag.t0, t)}; showSel(); } });
+window.addEventListener('mouseup', ev => { if (!drag) return; if (drag.moved) { openForm(); v.currentTime = sel.t; } else { v.currentTime = drag.t0; } drag = null; });
+
+function showSel() { const b = $('selbox'); if (!sel) { b.style.display = 'none'; return; }
+  b.style.display = 'block'; b.style.left = sel.t * pps + 'px'; b.style.width = Math.max(2, ((sel.t_end || sel.t) - sel.t) * pps) + 'px'; }
+function openForm() { if (!sel) sel = {t: v.currentTime, t_end: null}; v.pause();
+  $('when').textContent = sel.t_end ? `${fmt(sel.t)} – ${fmt(sel.t_end)}` : `at ${fmt(sel.t)}`;
+  $('form').classList.add('on'); showSel(); $('said').focus(); }
+function closeForm() { $('form').classList.remove('on'); $('said').value = ''; sel = null; showSel(); }
+
+$('markBtn').onclick = () => { sel = {t: v.currentTime, t_end: null}; openForm(); };
+$('cancel').onclick = closeForm;
+$('save').onclick = async () => {
+  const said = $('said').value.trim(); if (!said) { $('said').focus(); return; }
+  if (EMBED) {   // no server: keep the note on the page; "Copy notes for Claude" carries it back
+    const id = `new-${++local}`;
+    D.notes.push({id, version: D.version, at: fmt(sel.t), t: sel.t, t_end: sel.t_end, kind: $('kind').value, creator_said: said, sid_said: said, status: 'open', mapped: false});
+    toast(`Noted at ${fmt(sel.t)}. Copy notes for Claude when you're done.`); closeForm(); draw(); return;
+  }
+  const r = await fetch('/note', {method: 'POST', headers: postHeaders(),
+    body: JSON.stringify({t: sel.t, t_end: sel.t_end, said, kind: $('kind').value, render_stamp: D.render_stamp})});
+  if (!r.ok) { toast('Not saved: ' + await r.text()); return; }
+  const n = await r.json(); toast(`${n.id} saved at ${n.at}${n.at_end ? '–' + n.at_end : ''}`); closeForm(); load();
+};
+$('zoom').oninput = e => { const keep = v.currentTime; pps = +e.target.value; draw(); follow(keep, true); };
+
+function follow(t, force) { const tl = $('tl'), x = t * pps; if (force || x < tl.scrollLeft + 40 || x > tl.scrollLeft + tl.clientWidth - 60) tl.scrollLeft = Math.max(0, x - tl.clientWidth / 3); }
+function tick() { $('play').style.left = v.currentTime * pps + 'px'; $('clock').textContent = fmt(v.currentTime); $('dur').textContent = ' / ' + fmt(total()); if (!v.paused) follow(v.currentTime); }
+v.addEventListener('timeupdate', tick); v.addEventListener('seeked', () => { tick(); follow(v.currentTime); }); v.addEventListener('loadedmetadata', () => { if (!D.duration) draw(); });
+setInterval(() => { if (!v.paused) tick(); }, 50);
+
+document.addEventListener('keydown', ev => {
+  if (ev.target.tagName === 'TEXTAREA') { if (ev.key === 'Escape') closeForm(); if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) $('save').click(); return; }
+  const k = ev.key.toLowerCase();
+  if (k === ' ') { ev.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === 'j') v.currentTime = Math.max(0, v.currentTime - 5);
+  else if (k === 'l') v.currentTime = Math.min(total(), v.currentTime + 5);
+  else if (k === 'k') v.pause();
+  else if (k === ',') { v.pause(); v.currentTime = Math.max(0, v.currentTime - 1 / 29.97); }
+  else if (k === '.') { v.pause(); v.currentTime += 1 / 29.97; }
+  else if (k === 'm') { ev.preventDefault(); sel = {t: v.currentTime, t_end: null}; openForm(); }
+  else if (k === 'escape') closeForm();
+});
+$('copyBtn').onclick = async () => {   // one message with every open note, to paste into the chat
+  const open = D.notes.filter(n => !['verified', 'wontfix'].includes(n.status));
+  if (!open.length) { toast('No open notes'); return; }
+  const text = `Cut notes on ${D.project} ${D.version} ${EMBED ? '(from the cut player artifact: record the new ones with notes_ledger.py add)' : '(saved in edit/notes-ledger.json)'}:\n` + open.map(n =>
+    `- ${n.id} ${n.version} ${n.at}${n.t_end != null && n.version === D.version ? '–' + fmt(n.t_end) : ''} (${n.kind}): ${n.creator_said || n.sid_said}`).join('\n') + '\nPlease work through these.';
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast(`Copied ${open.length} note(s). Paste them into the chat.`);
+};
+load();
+</script>
+</body>
+</html>

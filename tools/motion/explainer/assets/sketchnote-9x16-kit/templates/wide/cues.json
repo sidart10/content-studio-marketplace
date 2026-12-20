@@ -1,0 +1,13 @@
+{
+ "window": {
+  "timeline": "REPLACE with the beat's locked line",
+  "source": "placeholder cue times; write real ones with assets/tools/cues_from_whisper.py from whisper word times",
+  "line": "REPLACE",
+  "duration_s": 3.0
+ },
+ "cues": [
+  {"id": "hook", "t": 0.1, "words": "(first word)", "source": "placeholder"},
+  {"id": "key", "t": 1.1, "words": "(key word)", "source": "placeholder"},
+  {"id": "verdict", "t": 2.1, "words": "(verdict word)", "source": "placeholder"}
+ ]
+}

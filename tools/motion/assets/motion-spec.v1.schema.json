@@ -1,0 +1,2635 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://content-studio.local/schemas/motion-spec.v1.schema.json",
+ "title": "motion-spec.v1",
+ "description": "One motion graphic's spec card (<VID>/assets/motion/<spec-id>/spec.json). Every time is seconds from the graphic's own start; frames appear only at render. Human guide: references/spec-card.md. Checked by scripts/mmg.py validate (L0), which adds what a schema cannot: sources for on-screen numbers, the style pack and its pin, rejected looks, eases, times inside duration_s and the form's params schema. Keys starting with x- are free for experiments.",
+ "type": "object",
+ "additionalProperties": false,
+ "patternProperties": {
+  "^x-": {}
+ },
+ "required": [
+  "id",
+  "caller",
+  "request",
+  "status",
+  "viewer_job",
+  "form",
+  "variant",
+  "form_params",
+  "placement",
+  "canvas",
+  "duration_s",
+  "style",
+  "inputs",
+  "copy",
+  "build",
+  "export",
+  "assertions",
+  "styleframes",
+  "budget",
+  "lineage"
+ ],
+ "properties": {
+  "schema": {
+   "const": "motion-spec.v1",
+   "description": "the card format and version"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 90,
+   "description": "lowercase kebab, form first; same as the folder name"
+  },
+  "project": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+   "description": "the VID project folder name"
+  },
+  "created": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"
+  },
+  "caller": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "edit-vlog, compose-editorial-short, design-explainer-motion, edit-vertical-short, social-derivatives, plan-short-visuals, plan-video-visuals, or sid"
+  },
+  "request": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Sid's words, verbatim"
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "spec_ok",
+    "frames",
+    "picked",
+    "built",
+    "verified",
+    "sid_review",
+    "approved",
+    "rejected"
+   ]
+  },
+  "viewer_job": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sentence",
+    "emotion"
+   ],
+   "properties": {
+    "sentence": {
+     "type": "string",
+     "minLength": 1,
+     "description": "what the viewer should take away, in one sentence"
+    },
+    "emotion": {
+     "type": "string",
+     "minLength": 1,
+     "description": "surprise, clarity, scale, warmth, trust, tension or relief"
+    }
+   }
+  },
+  "form": {
+   "enum": [
+    "route-map",
+    "place-stamp",
+    "kinetic-number",
+    "title-card",
+    "photo-moment",
+    "chart",
+    "callout",
+    "post-card",
+    "ui-recreation",
+    "lower-third",
+    "transition",
+    "logo-reveal",
+    "canvas"
+   ]
+  },
+  "variant": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "form_params": {
+   "type": "object",
+   "description": "the recipe's parameters; validated against assets/forms/<form>/params.schema.json when it exists"
+  },
+  "placement": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "overlay",
+      "full-frame",
+      "sub-composition"
+     ]
+    },
+    "sits_over": {
+     "enum": [
+      "footage",
+      "paper",
+      "presenter",
+      ""
+     ],
+     "description": "empty for an opaque full-frame piece"
+    },
+    "neighbours": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "what plays just before and after"
+    },
+    "captions": {
+     "enum": [
+      "band",
+      "none",
+      ""
+     ],
+     "description": "9:16: whether a caption band runs under it"
+    },
+    "cue": {
+     "$ref": "#/$defs/cue"
+    }
+   }
+  },
+  "canvas": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "aspect",
+    "w",
+    "h",
+    "fps"
+   ],
+   "properties": {
+    "aspect": {
+     "type": "string",
+     "pattern": "^[0-9]+:[0-9]+$"
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 16,
+     "maximum": 8192
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 16,
+     "maximum": 8192
+    },
+    "fps": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 120
+    }
+   }
+  },
+  "duration_s": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "maximum": 600,
+   "description": "the graphic's length, holds included; handles are extra"
+  },
+  "handles": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "head": {
+     "type": "number",
+     "minimum": 0
+    },
+    "tail": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "description": "extra seconds rendered before and after so the editor can dissolve; a dissolve needs a tail"
+  },
+  "loop": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "length_s"
+   ],
+   "description": "a seamless loop (Sid 2026-10-22): the piece is one cycle whose last frame flows into its first. duration_s equals length_s, no handles; every repeating motion's period divides length_s (craft-canon §4.5). Checked by probe.py (loop-seam-*) and at L4 by lib/motion/seam.py; mmg.py export-loop makes feed mp4s, GIFs and holds",
+   "properties": {
+    "length_s": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "kind": {
+     "enum": [
+      "ambient",
+      "cycle"
+     ],
+     "description": "ambient: every layer periodic; cycle: settled, out, build, settled (frame 0 is the finished figure)"
+    },
+    "periods_s": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "description": "each repeating motion's period; each must divide length_s"
+    },
+    "feeds": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "x",
+       "linkedin",
+       "instagram",
+       "article"
+      ]
+     },
+     "description": "default feeds for mmg.py export-loop"
+    },
+    "gif": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "fps": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "width": {
+       "type": "integer",
+       "minimum": 120
+      },
+      "colors": {
+       "type": "integer",
+       "minimum": 16,
+       "maximum": 256
+      }
+     }
+    }
+   }
+  },
+  "style": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "pack"
+   ],
+   "properties": {
+    "pack": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]*$",
+     "description": "a folder under <brand>/styles/"
+    },
+    "pack_sha": {
+     "type": "string",
+     "pattern": "^([0-9a-f]{64})?$",
+     "description": "sha256 of the pack's tokens.json when the card was validated"
+    },
+    "overrides": {
+     "type": "object",
+     "description": "dotted token paths to values; allow-listed tokens only"
+    }
+   }
+  },
+  "mood_words": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "Sid's adjectives, as he said them"
+  },
+  "inputs": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/input"
+   }
+  },
+  "copy": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/copyItem"
+   }
+  },
+  "layers": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/layer"
+   }
+  },
+  "beats": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/beat"
+   }
+  },
+  "camera": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/cameraMove"
+   }
+  },
+  "sound": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/soundHit"
+   }
+  },
+  "build": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "renderer"
+   ],
+   "properties": {
+    "renderer": {
+     "enum": [
+      "hyperframes",
+      "remotion-kit",
+      "resolve"
+     ]
+    },
+    "blocks": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "registry blocks by their real catalog names, or the recipe module (lib/motion/forms/route_map.py)"
+    },
+    "customize": {
+     "type": "string",
+     "description": "what changes from the block's defaults"
+    },
+    "builder": {
+     "type": "string",
+     "minLength": 1,
+     "description": "the hand-build route: a file inside the spec folder with from_spec(spec, params, ctx), the contract of lib/motion/forms/*.py, for a form with no mmg.py builder"
+    }
+   }
+  },
+  "export": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "quality"
+   ],
+   "properties": {
+    "format": {
+     "enum": [
+      "mov-4444-alpha",
+      "mp4",
+      "webm-alpha"
+     ]
+    },
+    "quality": {
+     "enum": [
+      "draft",
+      "looks",
+      "delivery"
+     ]
+    },
+    "motionBlur": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "subframes"
+     ],
+     "description": "opt-in whole-frame motion blur: the render runs at subframes x fps and that many frames blend into each output frame (about subframes x render time); mp4 only (craft-canon §4.4)",
+     "properties": {
+      "subframes": {
+       "type": "integer",
+       "minimum": 2,
+       "maximum": 4
+      }
+     }
+    }
+   }
+  },
+  "assertions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/assertion"
+   }
+  },
+  "references": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "approved": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ref"
+     }
+    },
+    "rejects": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ref"
+     }
+    },
+    "swipes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ref"
+     }
+    },
+    "styleframe_approvals": {
+     "type": "array",
+     "description": "bank items Sid approved as styleframes or a still (a board image), not as an animated piece: a direction he liked, never a comparator or an approved example (motion-system review 2026-10-18)",
+     "items": {
+      "$ref": "#/$defs/ref"
+     }
+    },
+    "reject_waivers": {
+     "type": "array",
+     "description": "a rejected look Sid asked for again, in his words",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "phrase",
+       "sid_said"
+      ],
+      "properties": {
+       "phrase": {
+        "type": "string",
+        "minLength": 1
+       },
+       "sid_said": {
+        "type": "string",
+        "minLength": 1
+       },
+       "at": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "styleframes": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "moments",
+    "variants",
+    "pick"
+   ],
+   "properties": {
+    "moments": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "description": "seconds shown on the board: opening, signature move, landing"
+    },
+    "variants": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "$ref": "#/$defs/variant"
+     }
+    },
+    "board": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "frames/board.html, relative to the spec folder"
+    },
+    "pick": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/pick"
+      }
+     ]
+    },
+    "agent_pick_allowed": {
+     "description": "the caller's permission for the agent to pick while Sid is away (mmg.py new --agent-may-pick); without it log --agent-reason is refused",
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "by",
+        "said"
+       ],
+       "properties": {
+        "by": {
+         "type": "string",
+         "minLength": 1,
+         "description": "the calling skill, or sid"
+        },
+        "said": {
+         "type": "string",
+         "minLength": 1,
+         "description": "the caller's words allowing it"
+        },
+        "at": {
+         "type": "string"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "knobs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "value"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "path": {
+      "type": "string",
+      "description": "dotted path in the spec, e.g. form_params.direction"
+     },
+     "value": {},
+     "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "number"
+      }
+     },
+     "values": {
+      "type": "array",
+      "minItems": 1
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   },
+   "description": "the few parameters Sid may tweak late without a new board"
+  },
+  "budget": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tier",
+    "agents_est",
+    "paid"
+   ],
+   "properties": {
+    "tier": {
+     "enum": [
+      "lean",
+      "full"
+     ]
+    },
+    "agents_est": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "paid": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "what",
+       "usd",
+       "approved_by"
+      ],
+      "properties": {
+       "what": {
+        "type": "string",
+        "minLength": 1
+       },
+       "usd": {
+        "type": "number",
+        "minimum": 0
+       },
+       "approved_by": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "binding": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "optional, long-form: carried over from design-explainer-motion/assets/motion-scene.schema.json",
+   "properties": {
+    "design_profile": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "profile_id",
+      "release",
+      "source",
+      "sha256"
+     ],
+     "properties": {
+      "profile_id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "release": {
+       "type": "string",
+       "minLength": 1
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    },
+    "script_binding": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "status",
+      "source",
+      "start_line",
+      "end_line",
+      "text_sha256"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "proof-unbound",
+        "bound"
+       ]
+      },
+      "source": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "start_line": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 1
+      },
+      "end_line": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 1
+      },
+      "text_sha256": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    },
+    "evidence": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "classification",
+      "disclosures"
+     ],
+     "properties": {
+      "classification": {
+       "enum": [
+        "authentic",
+        "reconstruction",
+        "illustrative-metaphor",
+        "mixed"
+       ]
+      },
+      "disclosures": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    "min_px": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "utility": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "microcopy": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "critical_disclosure": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    }
+   }
+  },
+  "lineage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "parent",
+    "version",
+    "recipe_version",
+    "hf_version"
+   ],
+   "properties": {
+    "parent": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "the spec or version this came from"
+    },
+    "version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "recipe_version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "hf_version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "content_hash": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "sha256 of the build inputs; render names use it"
+    },
+    "pitch": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^P\\d{3,}$",
+     "description": "the gap-scan pitch Sid approved that this graphic builds (graphics bank pitch id); ideas only until he approves"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "written by mmg.py; paths relative to the spec folder",
+   "properties": {
+    "build": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "renders": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "path",
+       "quality",
+       "format",
+       "content_hash"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "minLength": 1
+       },
+       "variant": {
+        "type": "string"
+       },
+       "quality": {
+        "type": "string"
+       },
+       "format": {
+        "type": "string"
+       },
+       "content_hash": {
+        "type": "string",
+        "minLength": 1
+       },
+       "seconds": {
+        "type": "number"
+       },
+       "at": {
+        "type": "string"
+       },
+       "motion_blur_subframes": {
+        "type": "integer",
+        "minimum": 2,
+        "description": "sub-frames blended into each frame (export.motionBlur)"
+       }
+      }
+     }
+    },
+    "sheets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at",
+       "report",
+       "passed"
+      ],
+      "properties": {
+       "at": {
+        "type": "string"
+       },
+       "report": {
+        "type": "string"
+       },
+       "passed": {
+        "type": "boolean"
+       },
+       "failed_layer": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "content_hash": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "the build checked; mmg.py check counts repair passes by it"
+       }
+      }
+     }
+    },
+    "loops": {
+     "type": "array",
+     "description": "mmg.py export-loop outputs",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "passed"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "mp4",
+         "gif",
+         "hold",
+         "source"
+        ]
+       },
+       "path": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "feeds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "bytes": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "passed": {
+        "type": "boolean"
+       },
+       "content_hash": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "at": {
+        "type": "string"
+       },
+       "error": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "decisions": {
+   "type": "array",
+   "description": "Sid's recorded decisions on how a number in the request is shown (mmg.py new or log --decided): quote = someone's attributed words, measured = a verified total. The router reads them on every card of the project, so a choice made once is not asked again",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "about",
+     "decided",
+     "sid_said"
+    ],
+    "properties": {
+     "about": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the number as the request writes it, e.g. 3,000"
+     },
+     "decided": {
+      "enum": [
+       "quote",
+       "measured"
+      ]
+     },
+     "said_by": {
+      "type": "string",
+      "description": "whose words, when decided is quote and the speaker is confirmed"
+     },
+     "sid_said": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Sid's words, as he said them"
+     },
+     "at": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "$defs": {
+  "token": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "token"
+   ],
+   "description": "a number read from the pack's tokens.json at this dotted path (list indexes are path parts); default is used when the path is missing",
+   "properties": {
+    "token": {
+     "type": "string",
+     "minLength": 1
+    },
+    "default": {
+     "type": "number"
+    }
+   }
+  },
+  "num": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "$ref": "#/$defs/token"
+    }
+   ]
+  },
+  "time": {
+   "description": "seconds from the graphic's start; or \"end\" (= duration_s), \"end-1.5\", \"param:<key>\", \"param:<key>+0.2\"; or a token",
+   "anyOf": [
+    {
+     "type": "number",
+     "minimum": 0
+    },
+    {
+     "type": "string",
+     "pattern": "^(end|param:[A-Za-z_][A-Za-z0-9_.]*)([+-][0-9]+(\\.[0-9]+)?)?$"
+    },
+    {
+     "$ref": "#/$defs/token"
+    }
+   ]
+  },
+  "value": {
+   "description": "a number, a \"param:<key>\" reference into form_params, or a token",
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "string",
+     "pattern": "^param:[A-Za-z_][A-Za-z0-9_.]*$"
+    },
+    {
+     "$ref": "#/$defs/token"
+    }
+   ]
+  },
+  "cue": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind"
+   ],
+   "description": "what a beat lands on: a spoken word (ref: {word, t_master, file}), a music beat, or a plain time",
+   "properties": {
+    "kind": {
+     "enum": [
+      "word",
+      "beat",
+      "time"
+     ]
+    },
+    "ref": {}
+   }
+  },
+  "input": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "kind",
+    "source",
+    "verified"
+   ],
+   "description": "one piece of data or media the graphic uses; every on-screen number, date, route and name traces to one of these",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "role": {
+     "type": "string",
+     "minLength": 1,
+     "description": "what it is for: route, stop, total-miles, photo, capture, timing ..."
+    },
+    "kind": {
+     "enum": [
+      "geojson",
+      "gpx",
+      "number",
+      "text",
+      "image",
+      "video",
+      "capture",
+      "logo",
+      "audio"
+     ]
+    },
+    "path": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "workspace-relative (workspace/..., studio-plugin/...), absolute, or relative to the spec folder"
+    },
+    "value": {
+     "description": "the literal value when there is no file"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string",
+     "minLength": 1,
+     "description": "where it came from: a tool, a file, a URL, a person"
+    },
+    "rights": {
+     "type": "string",
+     "description": "ODbL, credit on screen; own footage; analysis-only ..."
+    },
+    "verified": {
+     "type": "boolean",
+     "description": "true only when checked against the source; an unverified number is shown only as quoted words"
+    },
+    "said_by": {
+     "type": "string",
+     "description": "for a quote: who said it"
+    },
+    "shoot": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9._-]+$",
+     "description": "the footage-bank shoot an image or clip comes from; frames, critic-prep and sheet need its recorded agent_vision consent"
+    },
+    "note": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "for a motion recipe (role \"motion recipe\"): the file's sha256 when the card was pinned (mmg.py validate --repin); validate warns when the study changed it"
+    }
+   }
+  },
+  "copyItem": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "text"
+   ],
+   "description": "one exact on-screen string; the build may not change a character",
+   "properties": {
+    "role": {
+     "enum": [
+      "title",
+      "label",
+      "number",
+      "sub",
+      "credit",
+      "caption",
+      "quote"
+     ]
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "input": {
+     "type": "string",
+     "minLength": 1,
+     "description": "the inputs[] id or role this string's facts come from"
+    },
+    "said_by": {
+     "type": "string",
+     "description": "for a quote: who said it"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "layer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "kind",
+    "depth_plane"
+   ],
+   "description": "back to front; at least three depth planes reads as designed",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "data_role": {
+     "type": "string",
+     "description": "the data-role the probe reads (title, label, number, sub, credit, caption) or a non-text role (route, base, pin)"
+    },
+    "kind": {
+     "enum": [
+      "basemap",
+      "svg-path",
+      "text",
+      "image",
+      "video",
+      "block"
+     ]
+    },
+    "depth_plane": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "beat": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "t",
+    "targets",
+    "action",
+    "dur",
+    "ease"
+   ],
+   "properties": {
+    "t": {
+     "type": "number",
+     "minimum": 0
+    },
+    "targets": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "action": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a plain verb: draw, reveal, land, count, travel, settle, drift"
+    },
+    "dur": {
+     "type": "number",
+     "minimum": 0
+    },
+    "ease": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a GSAP ease name from the craft canon; back, elastic and bounce are refused by mmg.py validate"
+    },
+    "cue": {
+     "$ref": "#/$defs/cue"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "cameraMove": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "t0",
+    "t1",
+    "from",
+    "to",
+    "ease"
+   ],
+   "properties": {
+    "t0": {
+     "type": "number",
+     "minimum": 0
+    },
+    "t1": {
+     "type": "number",
+     "minimum": 0
+    },
+    "from": {
+     "type": "object",
+     "description": "centre and zoom, plus tilt where the recipe allows it"
+    },
+    "to": {
+     "type": "object"
+    },
+    "ease": {
+     "type": "string",
+     "minLength": 1
+    },
+    "continuous": {
+     "type": "boolean",
+     "description": "hands off to the next move without a stop"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "soundHit": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "t",
+    "sfx",
+    "db_under_voice"
+   ],
+   "description": "no sound on writing or strokes; hits only on big moments, about one every 6 s at most (craft-canon §8)",
+   "properties": {
+    "t": {
+     "type": "number",
+     "minimum": 0
+    },
+    "sfx": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a path in the kit SFX"
+    },
+    "db_under_voice": {
+     "type": "number",
+     "minimum": 9,
+     "maximum": 14
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "ref": {
+   "description": "a bank key (<VID>/<item>, swipe/<ref>) or an object with Sid's words",
+   "anyOf": [
+    {
+     "type": "string",
+     "minLength": 1
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "path": {
+       "type": "string"
+      },
+      "sid_said": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "when": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "the assertion applies only if every listed condition holds",
+   "properties": {
+    "variant": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "placement": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "sits_over": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "aspect": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "pack": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "has_param": {
+     "type": "string",
+     "minLength": 1
+    },
+    "param": {
+     "type": "object"
+    }
+   }
+  },
+  "assertion_appearsBy": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "selector",
+    "bySec"
+   ],
+   "description": "visible (opacity at least 0.5) by bySec; bySec 0 is the full-frame-at-0-s check (HyperFrames check)",
+   "properties": {
+    "kind": {
+     "const": "appearsBy"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "bySec": {
+     "$ref": "#/$defs/time"
+    }
+   }
+  },
+  "assertion_before": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "a",
+    "b"
+   ],
+   "description": "a first appears strictly before b (HyperFrames check)",
+   "properties": {
+    "kind": {
+     "const": "before"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "a": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "b": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    }
+   }
+  },
+  "assertion_staysInFrame": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "selector"
+   ],
+   "description": "once visible, its box stays on the canvas (HyperFrames check; marginPx in probe)",
+   "properties": {
+    "kind": {
+     "const": "staysInFrame"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "marginPx": {
+     "$ref": "#/$defs/num"
+    }
+   }
+  },
+  "assertion_keepsMoving": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind"
+   ],
+   "description": "no fully static window longer than maxStaticSec (HyperFrames check)",
+   "properties": {
+    "kind": {
+     "const": "keepsMoving"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "withinSelector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "maxStaticSec": {
+     "$ref": "#/$defs/num"
+    }
+   }
+  },
+  "assertion_reaches": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "selector",
+    "bySec"
+   ],
+   "description": "by bySec the element's centre is within tolerancePx of target's centre, or its number equals value, and stays (probe)",
+   "properties": {
+    "kind": {
+     "const": "reaches"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "bySec": {
+     "$ref": "#/$defs/time"
+    },
+    "target": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "tolerancePx": {
+     "$ref": "#/$defs/num"
+    },
+    "value": {
+     "$ref": "#/$defs/value"
+    }
+   }
+  },
+  "assertion_followsGeometry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "selector",
+    "geometry"
+   ],
+   "description": "every sampled point of the drawn path lies within tolerancePx of the projected input geometry (probe)",
+   "properties": {
+    "kind": {
+     "const": "followsGeometry"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "geometry": {
+     "type": "string",
+     "minLength": 1,
+     "description": "an inputs[] role"
+    },
+    "samples": {
+     "type": "integer",
+     "minimum": 2
+    },
+    "tolerancePx": {
+     "$ref": "#/$defs/num"
+    }
+   }
+  },
+  "assertion_labelTrailsTip": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "labels",
+    "anchors",
+    "tip"
+   ],
+   "description": "each label appears between minLagSec and maxLagSec after the tip passes its anchor (probe)",
+   "properties": {
+    "kind": {
+     "const": "labelTrailsTip"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "labels": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "anchors": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "tip": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "minLagSec": {
+     "$ref": "#/$defs/num"
+    },
+    "maxLagSec": {
+     "$ref": "#/$defs/num"
+    }
+   }
+  },
+  "assertion_landsOnCue": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "selector",
+    "at"
+   ],
+   "description": "appears or settles within toleranceSec of at (probe)",
+   "properties": {
+    "kind": {
+     "const": "landsOnCue"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "at": {
+     "$ref": "#/$defs/time"
+    },
+    "toleranceSec": {
+     "$ref": "#/$defs/num"
+    },
+    "event": {
+     "enum": [
+      "appear",
+      "settle"
+     ]
+    }
+   }
+  },
+  "assertion_noOvershoot": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "selector",
+    "value"
+   ],
+   "description": "the displayed number never passes value in its direction of travel; scale never exceeds scaleMax (probe)",
+   "properties": {
+    "kind": {
+     "const": "noOvershoot"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "value": {
+     "$ref": "#/$defs/value"
+    },
+    "scaleMax": {
+     "$ref": "#/$defs/num"
+    }
+   }
+  },
+  "assertion_monotonic": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "selector"
+   ],
+   "description": "the displayed number never reverses (probe)",
+   "properties": {
+    "kind": {
+     "const": "monotonic"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "direction": {
+     "enum": [
+      "up",
+      "down",
+      "auto"
+     ]
+    }
+   }
+  },
+  "assertion_finalHoldBreathes": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind"
+   ],
+   "description": "from fromSec to the end something keeps moving at least minPx, nothing more than maxPx (probe)",
+   "properties": {
+    "kind": {
+     "const": "finalHoldBreathes"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "withinSelector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "fromSec": {
+     "$ref": "#/$defs/time"
+    },
+    "minPx": {
+     "$ref": "#/$defs/num"
+    },
+    "maxPx": {
+     "$ref": "#/$defs/num"
+    }
+   }
+  },
+  "assertion_minTextPx": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "roles",
+    "px"
+   ],
+   "description": "visible text with those roles renders at least px composition pixels (probe)",
+   "properties": {
+    "kind": {
+     "const": "minTextPx"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "roles": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "px": {
+     "$ref": "#/$defs/num"
+    }
+   }
+  },
+  "assertion_maxTextPct": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "roles",
+    "pct"
+   ],
+   "description": "font size (or glyph height) over canvas height stays at or under pct percent (probe)",
+   "properties": {
+    "kind": {
+     "const": "maxTextPct"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "roles": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "pct": {
+     "$ref": "#/$defs/num"
+    },
+    "measure": {
+     "enum": [
+      "font-size",
+      "ink"
+     ]
+    }
+   }
+  },
+  "assertion_noHalo": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "roles"
+   ],
+   "description": "nothing in forbid is drawn around the glyphs (probe); Sid 2026-10-18, N007",
+   "properties": {
+    "kind": {
+     "const": "noHalo"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "roles": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "forbid": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "text-stroke",
+       "svg-stroke",
+       "light-shadow",
+       "glow"
+      ]
+     }
+    },
+    "allowDarkShadow": {
+     "type": "boolean"
+    }
+   }
+  },
+  "assertionOff": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "off",
+    "reason"
+   ],
+   "description": "drops a pack or form default by its id; the reason goes in the check report and Sid sees it",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "off": {
+     "const": true
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    }
+   }
+  },
+  "assertionPatch": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id"
+   ],
+   "not": {
+    "required": [
+     "kind"
+    ]
+   },
+   "description": "changes fields of a pack or form default with the same id (no kind: the default's kind stays)",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "unique; a piece's entry with a default's id overrides it"
+    },
+    "level": {
+     "enum": [
+      "L2",
+      "L3"
+     ]
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warn"
+     ]
+    },
+    "when": {
+     "$ref": "#/$defs/when"
+    },
+    "why": {
+     "type": "string"
+    },
+    "from": {
+     "enum": [
+      "pack",
+      "form",
+      "piece"
+     ],
+     "description": "where the entry came from when the card was written"
+    },
+    "selector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "bySec": {
+     "$ref": "#/$defs/time"
+    },
+    "a": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "b": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "marginPx": {
+     "$ref": "#/$defs/num"
+    },
+    "withinSelector": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "maxStaticSec": {
+     "$ref": "#/$defs/num"
+    },
+    "target": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "tolerancePx": {
+     "$ref": "#/$defs/num"
+    },
+    "value": {
+     "$ref": "#/$defs/value"
+    },
+    "geometry": {
+     "type": "string",
+     "minLength": 1,
+     "description": "an inputs[] role"
+    },
+    "samples": {
+     "type": "integer",
+     "minimum": 2
+    },
+    "labels": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "anchors": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "tip": {
+     "type": "string",
+     "minLength": 1,
+     "description": "a CSS selector the recipe's builder writes"
+    },
+    "minLagSec": {
+     "$ref": "#/$defs/num"
+    },
+    "maxLagSec": {
+     "$ref": "#/$defs/num"
+    },
+    "at": {
+     "$ref": "#/$defs/time"
+    },
+    "toleranceSec": {
+     "$ref": "#/$defs/num"
+    },
+    "event": {
+     "enum": [
+      "appear",
+      "settle"
+     ]
+    },
+    "scaleMax": {
+     "$ref": "#/$defs/num"
+    },
+    "direction": {
+     "enum": [
+      "up",
+      "down",
+      "auto"
+     ]
+    },
+    "fromSec": {
+     "$ref": "#/$defs/time"
+    },
+    "minPx": {
+     "$ref": "#/$defs/num"
+    },
+    "maxPx": {
+     "$ref": "#/$defs/num"
+    },
+    "roles": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "px": {
+     "$ref": "#/$defs/num"
+    },
+    "pct": {
+     "$ref": "#/$defs/num"
+    },
+    "measure": {
+     "enum": [
+      "font-size",
+      "ink"
+     ]
+    },
+    "forbid": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "text-stroke",
+       "svg-stroke",
+       "light-shadow",
+       "glow"
+      ]
+     }
+    },
+    "allowDarkShadow": {
+     "type": "boolean"
+    }
+   }
+  },
+  "assertion": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/assertionOff"
+    },
+    {
+     "$ref": "#/$defs/assertionPatch"
+    },
+    {
+     "$ref": "#/$defs/assertion_appearsBy"
+    },
+    {
+     "$ref": "#/$defs/assertion_before"
+    },
+    {
+     "$ref": "#/$defs/assertion_staysInFrame"
+    },
+    {
+     "$ref": "#/$defs/assertion_keepsMoving"
+    },
+    {
+     "$ref": "#/$defs/assertion_reaches"
+    },
+    {
+     "$ref": "#/$defs/assertion_followsGeometry"
+    },
+    {
+     "$ref": "#/$defs/assertion_labelTrailsTip"
+    },
+    {
+     "$ref": "#/$defs/assertion_landsOnCue"
+    },
+    {
+     "$ref": "#/$defs/assertion_noOvershoot"
+    },
+    {
+     "$ref": "#/$defs/assertion_monotonic"
+    },
+    {
+     "$ref": "#/$defs/assertion_finalHoldBreathes"
+    },
+    {
+     "$ref": "#/$defs/assertion_minTextPx"
+    },
+    {
+     "$ref": "#/$defs/assertion_maxTextPct"
+    },
+    {
+     "$ref": "#/$defs/assertion_noHalo"
+    }
+   ],
+   "description": "kind plus its fields (see $defs/assertion_<kind>), an override patch by id, or an off entry"
+  },
+  "variant": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "letter",
+    "name"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "description": "descriptive, e.g. sf-dusk; also used in critic.jsonl sid_pick lines"
+    },
+    "letter": {
+     "type": "string",
+     "pattern": "^[A-Z]$",
+     "description": "the board letter Sid sees"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "differs": {
+     "type": "string",
+     "description": "what differs from the other rows"
+    },
+    "params": {
+     "type": "object",
+     "description": "form_params overrides for this direction"
+    },
+    "stills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "still paths, relative to the spec folder, one per moment"
+    },
+    "note": {
+     "type": "string",
+     "description": "the short plain note on the board row, rough edges included"
+    },
+    "probe": {
+     "type": "object",
+     "description": "written by mmg.py frames: this row's probe report and its blocking flags, which the board note shows",
+     "properties": {
+      "report": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "blocks": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "error": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "pick": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "by",
+    "sid_said"
+   ],
+   "properties": {
+    "id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "the chosen variant id, or null for a mix"
+    },
+    "mix": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "variant ids combined, e.g. C's colours with A's labels"
+    },
+    "by": {
+     "enum": [
+      "sid",
+      "agent"
+     ]
+    },
+    "reason": {
+     "type": "string"
+    },
+    "sid_said": {
+     "type": "string",
+     "description": "his exact words; empty only when the agent picked"
+    },
+    "at": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

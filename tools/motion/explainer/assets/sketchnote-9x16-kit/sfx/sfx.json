@@ -1,0 +1,55 @@
+{
+  "kit": "sketchnote-starter-v1",
+  "mix_rule": "soft hits only where an element lands, each 9 to 14 dB under narration peak; no continuous noise on strokes",
+  "files": {
+    "stamp.wav": {
+      "duration_s": 0.28,
+      "source": "First-party procedural synthesis via FFmpeg aevalsrc (0.55*sin(2*PI*(115*exp(-18*t)+48)*t)*exp(-14*t)+0.16*sin(2*PI*240*t)*exp(-38*t))",
+      "licence": "CC0-1.0 (first-party procedural synthesis)",
+      "use": "Soft low thud when a stamp or heavy verdict lands.",
+      "sha256": "e3f448ba9ee1fab69731e7a6826dc7cc5c4125240aa1bdd78bb7c552450c534b"
+    },
+    "pop.wav": {
+      "duration_s": 0.16,
+      "source": "First-party procedural synthesis via FFmpeg aevalsrc (0.48*sin(2*PI*(240+420*exp(-24*t))*t)*exp(-22*t))",
+      "licence": "CC0-1.0 (first-party procedural synthesis)",
+      "use": "Soft rounded pop when a card, label, or note enters.",
+      "sha256": "2291605a4174c797cab4bc77b42e1adb38353df4f23e3204bb6656f4c826d59b"
+    },
+    "click.wav": {
+      "duration_s": 0.08,
+      "source": "First-party procedural synthesis via FFmpeg aevalsrc (0.42*sin(2*PI*1450*t)*exp(-95*t)+0.22*sin(2*PI*620*t)*exp(-65*t))",
+      "licence": "CC0-1.0 (first-party procedural synthesis)",
+      "use": "Crisp neutral UI click for toggles, buttons, and playheads.",
+      "sha256": "3199d4c9d45946ddcdf16d604cbd9ed28ac201153d3cf38e393c1122998b0ffb"
+    },
+    "click-soft.wav": {
+      "duration_s": 0.07,
+      "source": "First-party procedural synthesis via FFmpeg aevalsrc (0.26*sin(2*PI*980*t)*exp(-85*t)+0.14*sin(2*PI*420*t)*exp(-60*t))",
+      "licence": "CC0-1.0 (first-party procedural synthesis)",
+      "use": "Subtle muted tick for small nudges and micro-transitions.",
+      "sha256": "4d75a8e9623a374444d1123e261921d62591f082de76cd91df9c6e6cea7325a7"
+    },
+    "key-press.wav": {
+      "duration_s": 0.09,
+      "source": "First-party procedural synthesis via FFmpeg aevalsrc (0.32*sin(2*PI*1900*t)*exp(-110*t)+0.18*sin(2*PI*340*t)*exp(-50*t))",
+      "licence": "CC0-1.0 (first-party procedural synthesis)",
+      "use": "Short tactile key tap for step-by-step text or counter ticks.",
+      "sha256": "41c7a7ec1e81fe5be271bc6dabaa1cb560d475788280289ef23f9a346a62681d"
+    },
+    "ping.wav": {
+      "duration_s": 0.42,
+      "source": "First-party procedural synthesis via FFmpeg aevalsrc (0.30*sin(2*PI*880*t)*exp(-8*t)+0.15*sin(2*PI*1320*t)*exp(-11*t))",
+      "licence": "CC0-1.0 (first-party procedural synthesis)",
+      "use": "Gentle two-harmonic ping for highlights or completed checks.",
+      "sha256": "d6867a562f458ef2875bfd2d4283a1c45d79baa33a4bf67444f2a73bd020efd7"
+    },
+    "chime.wav": {
+      "duration_s": 0.78,
+      "source": "First-party procedural synthesis via FFmpeg aevalsrc (0.24*sin(2*PI*523.25*t)*exp(-4.5*t)+0.20*sin(2*PI*659.25*(t-0.07))*gte(t,0.07)*exp(-4.2*(t-0.07))+0.18*sin(2*PI*783.99*(t-0.14))*gte(t,0.14)*exp(-3.8*(t-0.14)))",
+      "licence": "CC0-1.0 (first-party procedural synthesis)",
+      "use": "Neutral major triad chime for clear completion beats.",
+      "sha256": "9dbc0831024b12108469be74cfb514af097897f76a1124361fd4ea2d751fbaa8"
+    }
+  }
+}

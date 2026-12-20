@@ -1,0 +1,164 @@
+schema_version: 6
+project: {{PROJECT_SLUG_YAML}}
+working_title: {{TITLE_YAML}}
+format: {{FORMAT_YAML}}
+target_duration: {{TARGET_DURATION_YAML}}
+created: {{DATE_YAML}}
+
+phase: research
+production_profile: standard
+brand_profile: {{DESIGN_SYSTEM_PROFILE_YAML}}
+brand_version: {{DESIGN_SYSTEM_RELEASE_YAML}}
+brand_source: manifest-design-system-pointer
+
+design_system:
+  schema_version: 1
+  profile_id: {{DESIGN_SYSTEM_PROFILE_YAML}}
+  release: {{DESIGN_SYSTEM_RELEASE_YAML}}
+  source: {{DESIGN_SYSTEM_SOURCE_YAML}}
+  sha256: {{DESIGN_SYSTEM_SHA256_YAML}}
+  overrides: {}
+
+brand_runtime:
+  schema_version: 1
+  runtime: remotion-core-video-kit
+  runtime_version: design-profile-v0_2
+  required_components: [episode-title, chapter-transition, lower-third, captions, end-screen]
+  receipt_path: edit/verification/brand-runtime.json
+  status: retired
+  reason: "Remotion Core Video Kit retired 2026-10-18; the live looks are the sketchnote and editorial styles, rendered in HyperFrames"
+  verified_script_sha256: null
+
+# Audience pillar (1-4) and funnel stage (tofu, mofu, bofu) from <brand>/audience-profile.md.
+# Optional; the content calendar reads it when the video has no idea-bank link. Agent-set values carry their reason.
+strategy:
+  pillar: null
+  stage: null
+  reason: null
+
+editorial_intelligence:
+  status: {{EDITORIAL_STATUS}}
+  handoff_path: {{EDITORIAL_HANDOFF_PATH_YAML}}
+  idea_id: {{EDITORIAL_IDEA_ID_YAML}}
+  video_category: {{EDITORIAL_CATEGORY_YAML}}
+
+script:
+  path: null
+  packet_path: null
+  preview_path: null
+  sha256: null
+  status: not_started
+  locked: false
+
+timing_authority: null
+# Owned by narrate-and-integrate: Sid's scratch read of the locked script, verified word timing, and hashes.
+
+integration_pass: null
+# Owned by narrate-and-integrate: one representative render, Sid's integration-pass receipt, and hashes.
+
+dependencies: []
+# Lineage edges (script -> narration -> integration render <- assets); narrate-and-integrate lineage reports drift.
+
+# No visual_production_sheet: the per-video Google Sheet was retired on 2026-10-18. visual-plan.md (or
+# short-visual-plan.json) plus this manifest's scenes and assets are the plan.
+
+media_library:
+  schema_version: 1
+  library_root: {{MEDIA_LIBRARY_ROOT_YAML}}
+  search:
+    status: not_started
+    searched_at: null
+    queries: []
+    matched_asset_ids: []
+    selection_notes: null
+  promotion_review:
+    status: not_started
+    reviewed_at: null
+    candidate_asset_ids: []
+    promoted_asset_ids: []
+    rejected_asset_ids: []
+
+asset_ontology:
+  schema_version: 1
+  contract: episode-asset-v1
+  archive_root: _archive
+  active_surface: current-production-only
+  duplicate_policy: alias-or-receipt
+  deletion_policy: explicit-human-approval
+
+approvals:
+  topic_and_angle: pending
+  script: pending
+  visual_direction: pending
+  transcript_edit: pending
+  integration_pass: pending
+  reference_editing_profile: pending
+  rough_cut: pending
+  packaging: pending
+  publish: pending
+
+human_review_receipts: []
+# Each entry points to one validated receipt and records its rubric, exact artifact SHA-256,
+# current rubric SHA-256, named human reviewer, decision, and review timestamp.
+
+scenes: []
+# Motion/diagram scene entries add motion_scene_spec, motion_scene_sha256, and script_span.
+# The referenced file must pass design-explainer-motion/scripts/validate_motion_scene.py --production before final rendering.
+assets: []
+render_outputs: []
+
+production_adapters: []
+
+editing:
+  status: not_started
+  reference_profile:
+    path: null
+    status: not_started
+  source_inventory: null
+  sync_map: null
+  transcription_plan: null
+  transcription_ledger: null
+  transcript_edit:
+    path: null
+    status: not_started
+  edit_plan:
+    path: null
+    validation_report: null
+    status: not_started
+  review_render: null
+  verification_report: null
+  final_master_transcript: null
+
+packaging:
+  title: pending
+  thumbnail: pending
+  description: pending
+  derivatives: pending
+  # social-derivatives: one entry per piece (id, platform, format, path, sha256, status). Drafts only.
+  social: []
+
+publish:
+  status: blocked
+  requires_explicit_send_it: true
+  # Canonical keys (legacy published_url / youtube_url / youtube_video_id still read, with a warning).
+  # Every post per platform is a row in releases.yaml (publish-video releases.py).
+  url: null
+  published_at: null
+  video_id: null
+
+analytics:
+  status: not_available
+  youtube_video_id: null
+  locked_script_sha256: null
+  hook_id: null
+  video_category: {{EDITORIAL_CATEGORY_YAML}}
+  checkpoints: []
+  performance_record_ids: []
+  learning_ids: []
+  next_checkpoint_due_at: null
+
+# Content graph: file names of the topic, person and company notes in `<content-area>/`
+# (one to three topics). Set when the project is created; python3 -m tools.workspace.graph find "<words>" lists them.
+topics: {{TOPICS_YAML}}
+people: {{PEOPLE_YAML}}
+companies: {{COMPANIES_YAML}}

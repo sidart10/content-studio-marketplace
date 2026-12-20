@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "project": "VID-2026-11-fixture",
+  "short_id": "warn-visual-ideas",
+  "script_ref": {
+    "path": "short-script.sample.json",
+    "locked_version": "v1",
+    "sha256": ""
+  },
+  "visual_style": "documentary",
+  "lane": "demo",
+  "lane_override_note": "",
+  "target_coverage_pct": 70,
+  "runtime_s": 13.5,
+  "timing_source": "narration",
+  "max_static_s": 4.0,
+  "cut_ready": false,
+  "hook_on_screen_reason": "",
+  "close_on_screen_reason": "",
+  "approval": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": "",
+    "note": ""
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "start_s": 0,
+      "end_s": 2,
+      "layout": "full-face",
+      "scene_job": null,
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Hook on face",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": []
+    },
+    {
+      "beat_id": "B2",
+      "start_s": 2,
+      "end_s": 9,
+      "layout": "full-graphic-page",
+      "scene_job": null,
+      "source_owner": "make-motion-graphics",
+      "asset_id": "m-a",
+      "description": "Three tool groups",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        4,
+        6.5
+      ],
+      "visual_idea": {
+        "picture_sentence": "Three tape labels appear one after another",
+        "verb": "lists",
+        "device": "label",
+        "sound_off_read": "Tools come in three groups",
+        "candidates": [
+          "Pegboard of tools"
+        ],
+        "state_changes_s": [],
+        "hero": true
+      }
+    },
+    {
+      "beat_id": "B3",
+      "start_s": 9,
+      "end_s": 12,
+      "layout": "full-graphic-page",
+      "scene_job": null,
+      "source_owner": "make-motion-graphics",
+      "asset_id": "m-b",
+      "description": "A hand takes a tool",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        10.5
+      ],
+      "visual_idea": {
+        "picture_sentence": "A cut-out hand lifts the magnifier off the pegboard",
+        "verb": "picks",
+        "device": "the narrator's hand (21)",
+        "sound_off_read": "Someone picks the right tool",
+        "candidates": [],
+        "state_changes_s": []
+      }
+    },
+    {
+      "beat_id": "B4",
+      "start_s": 12,
+      "end_s": 13.5,
+      "layout": "full-face",
+      "scene_job": null,
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Close on face",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": []
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "av-01",
+      "kind": "avatar",
+      "owner_skill": "make-avatar-video",
+      "brief": "Sid twin, portrait framing",
+      "status": "ready"
+    },
+    {
+      "asset_id": "m-a",
+      "kind": "motion",
+      "owner_skill": "make-motion-graphics",
+      "brief": "Tool groups",
+      "status": "ready"
+    },
+    {
+      "asset_id": "m-b",
+      "kind": "motion",
+      "owner_skill": "make-motion-graphics",
+      "brief": "Hand and pegboard",
+      "status": "ready"
+    }
+  ]
+}

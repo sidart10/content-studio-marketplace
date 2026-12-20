@@ -1,0 +1,16 @@
+{
+  "name": "content-studio",
+  "displayName": "Content Studio",
+  "owner": {
+    "name": "Content Studio Contributors"
+  },
+  "plugins": [
+    {
+      "name": "content-studio",
+      "version": "0.1.0",
+      "description": "Flagship Content Studio plugin: 52 skills for planning, scripting, HyperFrames motion, FFmpeg editing, thumbnails, social posts, and BYOK publishing.",
+      "source": "./plugins/content-studio",
+      "category": "Productivity"
+    }
+  ]
+}

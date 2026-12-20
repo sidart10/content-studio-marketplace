@@ -1,0 +1,40 @@
+# What post.yaml looks like once the writer has filled it (standalone_post.py new writes the skeleton).
+id: POST-2026-10-a-great-harness-beats-a-great-model
+idea: a-great-harness-beats-a-great-model
+title: A great harness beats a great model
+angle: Why the app around the model matters more than the model
+sid_said: "[ideas page] make"
+created: '2026-10-18'
+pillar: '4'
+stage: mofu
+point: The app around the model decides more of the result than which model you pick.
+slot: null
+resource: null            # BOFU only: the real resource (path or URL)
+claims:
+  - id: C1
+    text: Sid's X post explaining 'harness' did 1.6x his usual
+    source: https://x.com/i/web/status/2110551234386006247
+    kind: own-post
+  - id: C2
+    text: "A decent model with a great harness consistently beats a great model with a bad harness (Addy Osmani)"
+    source: https://www.linkedin.com/feed/update/urn:li:activity:7517071955964129280/
+    kind: idea-evidence
+platforms:
+  x:
+    format: x-long-post
+    draft: x.md
+    status: draft
+    ask: thesis
+    hook_options:
+      - {theme: belief, line: "The model matters less than the app around it.", curiosity: "why the app wins", identification: "people shopping for the best model"}
+      - {theme: result, line: "I swapped the model under my agent and nothing broke.", curiosity: "what held it together", identification: "anyone who fears switching models"}
+      - {theme: problem, line: "Your agent forgets the same thing every week.", curiosity: "the fix isn't a smarter model", identification: "the weekly re-explaining"}
+    hook: 1
+    reply: https://youtu.be/YDau0U_ohtQ   # X: the link goes in a self-reply
+    route: treg
+    # article_type: guide | build-report | essay   (x-article only; guide turns on the x-article-guide.md checks)
+    body: publish/social/POST-2026-10-a-great-harness-beats-a-great-model/post-2026-10-a-great-harness-beats-a-great-model-x.txt
+    body_sha256: '...'
+spin_offs:                # proposals only (SKILL.md "What this piece can feed"); type is a month_plan.py OWNERS name
+  - {type: quote-card, line_or_angle: "The model matters less than the app around it.", why: "one line people keep"}
+  - {type: ig-story, line_or_angle: "poll: which matters more, the model or the app?", why: "points to the post the day it goes out"}

@@ -1,0 +1,32 @@
+{
+  "_note": "Post and carousel look: sketchnote kit (paper, dots, Architects Daughter, one blue-tint key word #c9d9ff). Paths are relative to this file. Keys follow social_kit.py style.json plus post-styles/README.md.",
+  "name": "sketchnote",
+  "default": true,
+  "status": "default",
+  "paper": "#fbf8f1",
+  "dots": "#cfc8ba",
+  "ink": "#1d1b18",
+  "muted": "#3a3732",
+  "accent": "#0e7c88",
+  "highlight": "#c9d9ff",
+  "blocked": "#b42318",
+  "uppercase": true,
+  "font_path": "../../../tools/motion/explainer/assets/sketchnote-9x16-kit/page-assets/vendor/ArchitectsDaughter.woff2",
+  "object_dirs": {
+    "sketch": "../../../tools/motion/explainer/assets/sketchnote-9x16-kit/objects"
+  },
+  "byline": "",
+  "sizes": {
+    "cover": 96,
+    "title": 76,
+    "line": 44,
+    "example": 38,
+    "close": 72,
+    "card": 84
+  },
+  "example_box": {
+    "fill": "#fff3b0",
+    "rotate": -1.5
+  },
+  "css": ""
+}

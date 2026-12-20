@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "project": "VID-YYYY-MM-slug",
+  "project_root": "/abs/path/to/workspace/1-Projects/VID-YYYY-MM-slug",
+  "slug": "slug",
+  "status": "draft",
+  "script_ref": {"path": "short-script.json", "sha256": "", "status": "locked"},
+  "visual_plan_ref": {"path": "short-visual-plan.json", "sha256": ""},
+  "canvas": {"width": 1080, "height": 1920, "fps": 30},
+  "audio": {"lufs": -14, "true_peak": -1.5, "lra": 11},
+  "captions": {
+    "enabled": true,
+    "low_bottom_px": 352,
+    "seam_top_px": 880,
+    "linger_s": 0.25,
+    "max_cue_s": 2.6,
+    "max_line_chars": 20
+  },
+  "disclosure": {
+    "synthetic_voice": true,
+    "synthetic_avatar": true,
+    "note": "Synthetic voice and AI twin: set the platform AI-content label at upload (YouTube altered or synthetic content, TikTok AI-generated, Instagram AI info)."
+  },
+  "beats": [
+    {
+      "id": "B1",
+      "text": "Locked beat text from short-script.json.",
+      "layout": "full",
+      "picture": "assets/motion/v4/b1/renders/b1-picture.mp4",
+      "sfx": "assets/motion/v4/b1/renders/b1-sfx.wav",
+      "audio": [{"kind": "narration", "path": "assets/audio/narration-v4/b1.mp3", "text": "Locked beat text from short-script.json."}],
+      "caption": "none",
+      "caption_reason": "page carries its own labels in the caption band"
+    },
+    {
+      "id": "B3",
+      "text": "Here's my real voice. And here's the best quick clone. Close, but that's not me.",
+      "layout": "compare",
+      "picture": "assets/motion/v4/b3/renders/b3-picture.mp4",
+      "sfx": "assets/motion/v4/b3/renders/b3-sfx.wav",
+      "audio": [
+        {"kind": "narration", "path": "assets/audio/narration/003-calm-steady.mp3", "start": 0.0, "end": 1.15, "text": "Here's my real voice."},
+        {"kind": "sample", "path": "../PROJ-.../12-REAL-you-v2.wav", "start": 0.25, "end": 2.85, "label": "REAL ME", "text": "You open a brand new chat and your AI agent"},
+        {"kind": "narration", "path": "assets/audio/narration/003-calm-steady.mp3", "start": 1.15, "end": null, "text": "And here's the best quick clone. Close, but that's not me."}
+      ],
+      "caption": "low"
+    },
+    {
+      "id": "B6",
+      "text": "Locked beat text.",
+      "layout": "split",
+      "picture": "assets/motion/v4/b6/renders/b6-picture.mp4",
+      "sfx": "assets/motion/v4/b6/renders/b6-sfx.wav",
+      "twin": ["assets/presenter/twin-face-beats-v4/line001.mp4"],
+      "twin_crop": "1080:960:420:120",
+      "audio": [{"kind": "twin"}],
+      "caption": "seam"
+    }
+  ],
+  "problems": [],
+  "_field_notes": {
+    "layout": "full = 1080x1920 graphic page + SFX, narration mixed here | compare = full page with played-sample inserts between narration slices | split = graphic 1080x960 on top, twin crop 1080:960:420:120 of the 1920x1080 landscape twin below, twin audio + SFX | face = twin crop 608:1080:656:0 scaled to 1080x1920 | custom = a finished 9:16 clip with its own audio (layouts the pilot did not prove)",
+    "picture": "graphic render without narration (design-explainer-motion 9:16: <beat>-picture.mp4); padded by holding its last frame, trimmed to the audio",
+    "sfx": "the page's SFX bus (<beat>-sfx.wav); optional; narration is mixed at assembly, never baked into the page (v2 lost narration on full pages that way)",
+    "audio": "parts played back to back: narration (whole file or a start/end slice, text = its exact words) and sample (a played recording, label shown above the captions, text = its real words); split and face beats use the twin's own audio",
+    "inserts": "build_short_edit_plan.py overrides only: [{after_text, path, start, end, label, text}] splits the narration after after_text using local whisper word timing",
+    "caption": "low = box bottom 352 px above the frame bottom (the tilted box ends by y 1580) | seam = box top at y 880 on splits | none = the page carries its own labels or art sits in the caption band",
+    "disclosure": "synthetic voice or avatar requires a note; qa_short_cut.py fails without it",
+    "problems": "written by build_short_edit_plan.py; assemble_short.py refuses a plan with open problems"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project_id": "VID-FIXTURE-acme-recall",
+  "title_working": "Fixture: a fictional launch Short (Acme Recall is not a real product)",
+  "source_mode": "original",
+  "lane": "demo",
+  "format": "launch",
+  "visual_style": "editorial",
+  "target_seconds": 40,
+  "angle_card": {
+    "path": "angle-brief.md",
+    "one_idea": "The agent remembers because the app writes notes, not because the model learns.",
+    "result": "A new chat already knew the project after the old one was closed.",
+    "proof": "Sid's overnight test on his thumbnail repo.",
+    "stakes": "You can see and fix what it remembers."
+  },
+  "launch": {
+    "announced_at": "2026-10-12",
+    "source_sweep": ["https://example.com/acme-recall-launch"],
+    "sid_has_tried": true
+  },
+  "hook_options": [
+    {"id": "H1", "type": "i-built", "text": "Acme's new agent remembered my whole project after I closed the chat."},
+    {"id": "H2", "type": "news-break", "text": "Acme just shipped memory for its agent, and it survives a closed chat."},
+    {"id": "H3", "type": "show-this", "text": "This is a brand new chat that already knows what I'm working on."}
+  ],
+  "selected_hook_id": "H1",
+  "beats": [
+    {"id": "B1", "intent": "hook", "visual_intent": "screen", "est_seconds": 4, "claims": ["C1"], "source": null,
+     "text": "Acme's new agent remembered my whole project after I closed the chat."},
+    {"id": "B2", "intent": "mechanism", "visual_intent": "graphic", "est_seconds": 7, "claims": ["C3"], "source": null,
+     "text": "It's called Recall. Acme's docs say it saves short notes about your work to a file and loads them into the next chat."},
+    {"id": "B3", "intent": "proof", "visual_intent": "screen", "est_seconds": 8, "claims": ["C1"], "source": null,
+     "text": "I tested it last night on my thumbnail repo. I closed the chat, opened a new one, and it already knew which script I was fixing."},
+    {"id": "B4", "intent": "turn", "visual_intent": "split", "est_seconds": 6, "claims": [], "source": null,
+     "text": "But here's the catch. It only remembers what it decided was worth saving, and you don't see that list by default."},
+    {"id": "B5", "intent": "stakes", "visual_intent": "screen", "est_seconds": 5, "claims": ["C2"], "source": null,
+     "text": "Acme says the notes stay on your machine and cost nothing extra on the free plan."},
+    {"id": "B6", "intent": "caveat", "visual_intent": "split", "est_seconds": 5, "claims": [], "source": null,
+     "text": "I haven't checked the free plan limits yet, so treat that part as their claim for now."},
+    {"id": "B7", "intent": "close", "visual_intent": "face", "est_seconds": 5, "claims": [], "source": null,
+     "text": "Memory isn't the model getting smarter. It's the app writing things down."}
+  ],
+  "claims": [
+    {"id": "C1", "text": "A new chat recalled the project after the previous chat was closed.", "source_url": "",
+     "tested_by_sid": true, "test_evidence": "fixture: Sid's test note", "attribution_in_script": false},
+    {"id": "C2", "text": "Notes stay local and cost nothing extra on the free plan.", "source_url": "https://example.com/acme-recall-launch",
+     "tested_by_sid": false, "test_evidence": "", "attribution_in_script": true},
+    {"id": "C3", "text": "Recall saves notes to a file and loads them into the next chat.", "source_url": "https://example.com/acme-recall-docs",
+     "tested_by_sid": false, "test_evidence": "", "attribution_in_script": true}
+  ],
+  "cta": {"type": "thesis", "text": "Memory isn't the model getting smarter. It's the app writing things down.", "long_video": ""},
+  "offered_options": [],
+  "voice_read": {"method": "", "preset": "", "path": "", "measured_seconds": null, "notes": ""},
+  "sid_edits": [],
+  "status": "draft",
+  "approvals": {
+    "hook": {"status": "approved", "selected": "H1", "at": "2026-10-12"},
+    "script_lock": {"status": "pending", "approved_by": "", "at": "", "script_sha256": ""}
+  }
+}

@@ -1,0 +1,47 @@
+---
+type: brief
+title: {{TITLE_YAML}}
+description: {{DESCRIPTION_YAML}}
+status: draft
+---
+
+# {{TITLE}}
+
+## Project
+
+- Project: `{{PROJECT_SLUG}}`
+- Format: `{{FORMAT}}`
+- Target duration: {{TARGET_DURATION}}
+- Created: {{DATE}}
+
+## Audience
+
+Who is this specifically for?
+
+## Problem or desire
+
+What does the viewer want, fear, misunderstand, or struggle to do?
+
+## Promise
+
+What will the viewer understand or be able to do after watching?
+
+## Fresh angle
+
+Why should this video exist instead of another generic treatment of the topic?
+
+## Evidence
+
+List required sources, demonstrations, personal proof, and claims that need verification.
+
+## Competitive context
+
+Record the relevant YouTube patterns, gaps, and packaging hypotheses after research.
+
+## Success criteria
+
+Define the audience, editorial, production, and performance signals that would make this video successful.
+
+## Open questions
+
+- Topic and angle approval pending.

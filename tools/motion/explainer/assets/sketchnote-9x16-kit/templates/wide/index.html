@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="cues.js"></script>
+    <style>html, body, #root, #cam { width: 1920px; height: 1080px; }</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1920" data-height="1080">
+      <div id="page" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0">
+        <div id="cam" data-layout-allow-overflow="camera sheet: paper larger than the frame for the push-in" data-layout-allow-overlap="objects, stamps and ink layered on one sketchnote sheet">
+          <div id="sheet"></div>
+          <div id="items"></div>
+          <svg id="ink" class="ink" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+        </div>
+      </div>
+    </div>
+    <script src="assets/handwriting-glyphs.js"></script>
+    <script src="assets/handwriting.js"></script>
+    <script>window.SK_WRITE_DEFAULT = { mode: "strokes", wobble: true, fps: 30 };</script>
+    <script src="assets/sk.js"></script>
+    <script>
+      // Sketchnote explainer page, 16:9 (1920x1080). Grammar: design-explainer-motion/references/sketchnote-explainer-v1.md.
+      // Line: "__LINE__"
+      // Safe box: x 96-1824, y 54-1026. Labels at least 56 px. Text is handwritten with SK.write, shapes drawn with SK.draw/drawSeq.
+      // Never put code after a line comment on the same line.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.CUES, { $, add, obj, lbl, ink, stamp, camAt } = SK;
+
+      // Frame 0: the hero is on screen from the first frame (never blank paper); secondary objects can SK.ghost in.
+      obj("hero", "obj/robot.png", { x: 760, y: 220, w: 400 });
+      lbl("head", "THE SETUP LINE", { x: 140, y: 90, fs: 84 });
+      ink("u1", "M140 190 C 420 205, 700 182, 980 196", { w: 8 });
+      stamp("verdict", "NO", { x: 1500, y: 560, fs: 160, kind: "red" });
+
+      tl.set("#cam", camAt(1.0, 960, 540, 960, 540), 0);
+      SK.hit(tl, "#hero", K.hook);
+      SK.write(tl, "#head", K.hook);
+      SK.draw(tl, "#u1", K.hook + 0.6, 0.3);
+      SK.setStamp(tl, "#verdict", -9);
+      SK.slam(tl, "#verdict", K.verdict, 1.6, 0.12);
+      tl.to("#cam", Object.assign(camAt(1.04, 960, 540, 960, 540), { duration: 1.0, ease: "power3.out" }), K.verdict + 0.05);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

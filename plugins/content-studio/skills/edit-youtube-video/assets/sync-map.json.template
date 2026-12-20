@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "project": "VID-YYYY-MM-video-slug",
+  "sessions": [
+    {
+      "session_id": "session-01",
+      "reference_source_id": "camera-session-01-00000000",
+      "primary_audio_source_id": "microphone-session-01-00000000",
+      "sources": [
+        {
+          "source_id": "camera-session-01-00000000",
+          "timeline_offset_s": 0.0,
+          "drift_ppm": 0.0,
+          "method": "clap",
+          "confidence": "confirmed"
+        }
+      ],
+      "proof_path": "edit/proxies/session-01-sync-proof.mp4",
+      "status": "pending_review"
+    }
+  ]
+}

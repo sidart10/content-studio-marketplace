@@ -1,0 +1,36 @@
+{
+  "name": "content-studio",
+  "displayName": "Content Studio",
+  "version": "0.1.0",
+  "description": "Flagship Content Studio plugin: 52 skills for planning, scripting, HyperFrames motion, FFmpeg editing, thumbnails, social posts, and BYOK publishing.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Set up Content Studio in this folder and show what runs locally vs. with BYO API keys.",
+    "Run studio-doctor and show which local tools and optional keys are ready.",
+    "Start a Short project, draft a 45-second script in my voice, and plan 9:16 beats."
+  ],
+  "category": "Productivity",
+  "keywords": [
+    "content",
+    "youtube",
+    "shorts",
+    "writing",
+    "scripts",
+    "motion",
+    "hyperframes",
+    "ffmpeg",
+    "social",
+    "editorial"
+  ],
+  "author": {
+    "name": "Content Studio Contributors",
+    "url": "https://github.com/sidart10/content-studio-marketplace"
+  },
+  "homepage": "https://github.com/sidart10/content-studio-marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sidart10/content-studio-marketplace"
+  },
+  "license": "AGPL-3.0-only",
+  "skills": "./skills/"
+}

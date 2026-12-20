@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://youtube-content-studio.local/schemas/motion-scene.schema.json",
+  "title": "YouTube Content Studio Motion Scene",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scene_id", "template_id", "component_family", "status", "design_system", "script_binding", "narrative", "render", "inputs", "timeline", "evidence", "responsive"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "scene_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "template_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "component_family": {"type": "string", "minLength": 1},
+    "status": {"enum": ["proof", "script-bound", "approved-for-render", "locked"]},
+    "design_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile_id", "release", "source", "sha256"],
+      "properties": {
+        "profile_id": {"type": "string", "minLength": 1},
+        "release": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "script_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "source", "start_line", "end_line", "text_sha256"],
+      "properties": {
+        "status": {"enum": ["proof-unbound", "bound"]},
+        "source": {"type": ["string", "null"]},
+        "start_line": {"type": ["integer", "null"], "minimum": 1},
+        "end_line": {"type": ["integer", "null"], "minimum": 1},
+        "text_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["viewer_takeaway", "visual_invariant", "changing_variable", "causal_transformation", "result"],
+      "properties": {
+        "viewer_takeaway": {"type": "string", "minLength": 1},
+        "visual_invariant": {"type": "string", "minLength": 1},
+        "changing_variable": {"type": "string", "minLength": 1},
+        "causal_transformation": {"type": "string", "minLength": 1},
+        "result": {"type": "string", "minLength": 1}
+      }
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fps", "duration_frames", "stage_mode", "format_targets", "reduced_motion"],
+      "properties": {
+        "fps": {"type": "integer", "minimum": 1},
+        "duration_frames": {"type": "integer", "minimum": 1},
+        "stage_mode": {"type": "string", "minLength": 1},
+        "format_targets": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["landscape", "portrait"]}},
+        "reduced_motion": {"type": "boolean"}
+      }
+    },
+    "inputs": {"type": "object", "minProperties": 1, "additionalProperties": true},
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events", "stable_landing_start_frame"],
+      "properties": {
+        "events": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/event"}},
+        "stable_landing_start_frame": {"type": "integer", "minimum": 0}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "disclosures"],
+      "properties": {
+        "classification": {"enum": ["authentic", "reconstruction", "illustrative-metaphor", "mixed"]},
+        "disclosures": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "responsive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["landscape", "portrait"],
+      "properties": {
+        "landscape": {"$ref": "#/$defs/responsiveTarget"},
+        "portrait": {"$ref": "#/$defs/responsiveTarget"}
+      }
+    }
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "primitive", "start_frame", "duration_frames", "target", "narrative_job"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "primitive": {"enum": ["uncover", "mount", "trace", "focus", "page"]},
+        "start_frame": {"type": "integer", "minimum": 0},
+        "duration_frames": {"type": "integer", "minimum": 1},
+        "target": {"type": "string", "minLength": 1},
+        "narrative_job": {"type": "string", "minLength": 1}
+      }
+    },
+    "responsiveTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout_strategy", "min_utility_px", "min_microcopy_px", "min_critical_disclosure_px"],
+      "properties": {
+        "layout_strategy": {"enum": ["horizontal-causal-chain", "vertical-causal-stack", "component-owned"]},
+        "min_utility_px": {"type": "integer", "minimum": 1},
+        "min_microcopy_px": {"type": "integer", "minimum": 1},
+        "min_critical_disclosure_px": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

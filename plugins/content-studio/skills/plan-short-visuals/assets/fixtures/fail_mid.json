@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "project": "VID-2026-10-fixture",
+  "short_id": "fail-mid",
+  "script_ref": {
+    "path": "short-script.sample.json",
+    "locked_version": "v1",
+    "sha256": ""
+  },
+  "lane": "story",
+  "lane_override_note": "",
+  "target_coverage_pct": 30,
+  "runtime_s": 30,
+  "timing_source": "estimate",
+  "max_static_s": 4.0,
+  "hook_on_screen_reason": "",
+  "close_on_screen_reason": "",
+  "approval": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": "",
+    "note": ""
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "start_s": 0,
+      "end_s": 4,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Hook",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        2
+      ]
+    },
+    {
+      "beat_id": "B2",
+      "visual_idea": {"picture_sentence": "Demo", "verb": "shows", "device": "visual anchor", "sound_off_read": "Demo", "candidates": []},
+      "start_s": 4,
+      "end_s": 10,
+      "layout": "full-screen",
+      "source_owner": "gather-broll",
+      "asset_id": "scr-01",
+      "description": "Demo",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        6,
+        8
+      ]
+    },
+    {
+      "beat_id": "B3",
+      "start_s": 10,
+      "end_s": 14,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Reaction",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        12
+      ]
+    },
+    {
+      "beat_id": "B4",
+      "visual_idea": {"picture_sentence": "Mechanism", "verb": "shows", "device": "visual anchor", "sound_off_read": "Mechanism", "candidates": []},
+      "start_s": 14,
+      "end_s": 20,
+      "layout": "full-graphic-page",
+      "source_owner": "design-explainer-motion",
+      "asset_id": "sk-01",
+      "description": "Mechanism",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        16,
+        18
+      ]
+    },
+    {
+      "beat_id": "B5",
+      "start_s": 20,
+      "end_s": 23,
+      "layout": "broll-full-bleed",
+      "source_owner": "gather-broll",
+      "asset_id": "off-01",
+      "description": "Launch clip",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        21.5
+      ]
+    },
+    {
+      "beat_id": "B6",
+      "start_s": 23,
+      "end_s": 30,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Close",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        25,
+        27.5
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "av-01",
+      "kind": "avatar",
+      "owner_skill": "make-avatar-video",
+      "brief": "Sid twin",
+      "status": "planned"
+    },
+    {
+      "asset_id": "scr-01",
+      "kind": "screen_recording",
+      "owner_skill": "gather-broll",
+      "brief": "Demo capture",
+      "status": "planned"
+    },
+    {
+      "asset_id": "sk-01",
+      "kind": "sketchnote_page",
+      "owner_skill": "design-explainer-motion",
+      "brief": "Mechanism page",
+      "status": "planned"
+    },
+    {
+      "asset_id": "off-01",
+      "kind": "official_footage",
+      "owner_skill": "gather-broll",
+      "brief": "Launch clip",
+      "status": "planned"
+    }
+  ]
+}

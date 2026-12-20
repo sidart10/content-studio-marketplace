@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "name": "content-studio",
+  "displayName": "Content Studio",
+  "version": "0.1.0",
+  "description": "Cross-harness AI content production studio: 52 skills and 7 critic/writer agents for research, scripting, HyperFrames motion graphics, FFmpeg editing, thumbnails, social posts, BYOK generation & publishing, and optional Cloudflare companions.",
+  "license": "AGPL-3.0-only",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "build-channel-brand",
+        "path": "skills/build-channel-brand/SKILL.md"
+      },
+      {
+        "id": "compose-editorial-short",
+        "path": "skills/compose-editorial-short/SKILL.md"
+      },
+      {
+        "id": "design-explainer-motion",
+        "path": "skills/design-explainer-motion/SKILL.md"
+      },
+      {
+        "id": "design-video-thumbnail",
+        "path": "skills/design-video-thumbnail/SKILL.md"
+      },
+      {
+        "id": "edit-vertical-short",
+        "path": "skills/edit-vertical-short/SKILL.md"
+      },
+      {
+        "id": "edit-youtube-video",
+        "path": "skills/edit-youtube-video/SKILL.md"
+      },
+      {
+        "id": "evaluate-presenter-likeness",
+        "path": "skills/evaluate-presenter-likeness/SKILL.md"
+      },
+      {
+        "id": "find",
+        "path": "skills/find/SKILL.md"
+      },
+      {
+        "id": "find-short-moments",
+        "path": "skills/find-short-moments/SKILL.md"
+      },
+      {
+        "id": "gather-broll",
+        "path": "skills/gather-broll/SKILL.md"
+      },
+      {
+        "id": "make-avatar-video",
+        "path": "skills/make-avatar-video/SKILL.md"
+      },
+      {
+        "id": "make-bad-better-best",
+        "path": "skills/make-bad-better-best/SKILL.md"
+      },
+      {
+        "id": "make-carousel",
+        "path": "skills/make-carousel/SKILL.md"
+      },
+      {
+        "id": "make-leaderboard-chart",
+        "path": "skills/make-leaderboard-chart/SKILL.md"
+      },
+      {
+        "id": "make-motion-graphics",
+        "path": "skills/make-motion-graphics/SKILL.md"
+      },
+      {
+        "id": "make-quadrant-chart",
+        "path": "skills/make-quadrant-chart/SKILL.md"
+      },
+      {
+        "id": "manage-presenter-avatar",
+        "path": "skills/manage-presenter-avatar/SKILL.md"
+      },
+      {
+        "id": "measure-video-performance",
+        "path": "skills/measure-video-performance/SKILL.md"
+      },
+      {
+        "id": "narrate-and-integrate",
+        "path": "skills/narrate-and-integrate/SKILL.md"
+      },
+      {
+        "id": "new-project",
+        "path": "skills/new-project/SKILL.md"
+      },
+      {
+        "id": "new-video-project",
+        "path": "skills/new-video-project/SKILL.md"
+      },
+      {
+        "id": "package-video",
+        "path": "skills/package-video/SKILL.md"
+      },
+      {
+        "id": "plan-content-month",
+        "path": "skills/plan-content-month/SKILL.md"
+      },
+      {
+        "id": "plan-short-visuals",
+        "path": "skills/plan-short-visuals/SKILL.md"
+      },
+      {
+        "id": "plan-video-visuals",
+        "path": "skills/plan-video-visuals/SKILL.md"
+      },
+      {
+        "id": "produce-video-assets",
+        "path": "skills/produce-video-assets/SKILL.md"
+      },
+      {
+        "id": "publish-video",
+        "path": "skills/publish-video/SKILL.md"
+      },
+      {
+        "id": "reindex",
+        "path": "skills/reindex/SKILL.md"
+      },
+      {
+        "id": "research-creator-content",
+        "path": "skills/research-creator-content/SKILL.md"
+      },
+      {
+        "id": "research-short-topics",
+        "path": "skills/research-short-topics/SKILL.md"
+      },
+      {
+        "id": "research-video-angle",
+        "path": "skills/research-video-angle/SKILL.md"
+      },
+      {
+        "id": "review-video-cut",
+        "path": "skills/review-video-cut/SKILL.md"
+      },
+      {
+        "id": "review-video-script",
+        "path": "skills/review-video-script/SKILL.md"
+      },
+      {
+        "id": "review-video-thumbnails",
+        "path": "skills/review-video-thumbnails/SKILL.md"
+      },
+      {
+        "id": "run-content-pipeline",
+        "path": "skills/run-content-pipeline/SKILL.md"
+      },
+      {
+        "id": "set-up-dm-offer",
+        "path": "skills/set-up-dm-offer/SKILL.md"
+      },
+      {
+        "id": "setup-content-studio",
+        "path": "skills/setup-content-studio/SKILL.md"
+      },
+      {
+        "id": "social-comment",
+        "path": "skills/social-comment/SKILL.md"
+      },
+      {
+        "id": "social-derivatives",
+        "path": "skills/social-derivatives/SKILL.md"
+      },
+      {
+        "id": "social-dm",
+        "path": "skills/social-dm/SKILL.md"
+      },
+      {
+        "id": "social-humanize",
+        "path": "skills/social-humanize/SKILL.md"
+      },
+      {
+        "id": "social-profile",
+        "path": "skills/social-profile/SKILL.md"
+      },
+      {
+        "id": "social-reply",
+        "path": "skills/social-reply/SKILL.md"
+      },
+      {
+        "id": "social-story",
+        "path": "skills/social-story/SKILL.md"
+      },
+      {
+        "id": "studio-doctor",
+        "path": "skills/studio-doctor/SKILL.md"
+      },
+      {
+        "id": "study-reference-video",
+        "path": "skills/study-reference-video/SKILL.md"
+      },
+      {
+        "id": "track-content-calendar",
+        "path": "skills/track-content-calendar/SKILL.md"
+      },
+      {
+        "id": "using-content-studio",
+        "path": "skills/using-content-studio/SKILL.md"
+      },
+      {
+        "id": "video-editor",
+        "path": "skills/video-editor/SKILL.md"
+      },
+      {
+        "id": "write-short-script",
+        "path": "skills/write-short-script/SKILL.md"
+      },
+      {
+        "id": "write-social-posts",
+        "path": "skills/write-social-posts/SKILL.md"
+      },
+      {
+        "id": "write-video-script",
+        "path": "skills/write-video-script/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [
+      {
+        "id": "session-start",
+        "event": "SessionStart",
+        "command": [
+          "sh",
+          "hooks/session-start"
+        ],
+        "timeoutMs": 5000
+      }
+    ],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

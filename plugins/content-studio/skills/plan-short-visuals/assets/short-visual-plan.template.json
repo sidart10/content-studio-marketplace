@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "project": "VID-YYYY-MM-slug",
+  "short_id": "short-01",
+  "script_ref": {
+    "path": "short-script.json",
+    "locked_version": "v1",
+    "sha256": ""
+  },
+  "visual_style": "sketchnote",
+  "fresh_choices": {
+    "structure": "",
+    "opening_image": "",
+    "hero_images": "",
+    "signature_move": "",
+    "camera_path": "",
+    "ending": "",
+    "closest_earlier": "",
+    "series": false,
+    "same_as_closest": [],
+    "_note": "DIRECTOR.md §5: write the six before opening any example; closest_earlier is the nearest earlier video in this style ('none' for the first); same_as_closest lists the choices that match it. Under 4 of 6 different (3 in a series) fails as same_as_previous."
+  },
+  "lane": "demo",
+  "lane_override_note": "",
+  "target_coverage_pct": 70,
+  "runtime_s": 0.0,
+  "timing_source": "estimate",
+  "max_static_s": 4.0,
+  "cut_ready": false,
+  "hook_on_screen_reason": "",
+  "close_on_screen_reason": "",
+  "approval": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": "",
+    "note": ""
+  },
+  "generation_budget": {
+    "items": [],
+    "total_usd": 0.0,
+    "approved_by": "",
+    "approved_at": ""
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "start_s": 0.0,
+      "end_s": 0.0,
+      "layout": "full-face",
+      "scene_job": null,
+      "style_exception_note": "",
+      "source_owner": "make-avatar-video",
+      "asset_id": "a-avatar-01",
+      "description": "",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [],
+      "supporting_asset_ids": []
+    },
+    {
+      "beat_id": "B2",
+      "start_s": 0.0,
+      "end_s": 0.0,
+      "layout": "full-graphic-page",
+      "scene_job": null,
+      "style_exception_note": "",
+      "source_owner": "make-motion-graphics",
+      "asset_id": "a-motion-01",
+      "description": "",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [],
+      "supporting_asset_ids": [],
+      "visual_idea": {
+        "picture_sentence": "",
+        "verb": "",
+        "device": "",
+        "sound_off_read": "",
+        "candidates": [],
+        "hero": false,
+        "state_changes_s": []
+      }
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "a-avatar-01",
+      "kind": "avatar",
+      "owner_skill": "make-avatar-video",
+      "brief": "",
+      "status": "planned"
+    },
+    {
+      "asset_id": "a-motion-01",
+      "kind": "motion",
+      "owner_skill": "make-motion-graphics",
+      "brief": "",
+      "status": "planned"
+    }
+  ],
+  "computed": {
+    "runtime_s": 0.0,
+    "face_s": 0.0,
+    "non_face_s": 0.0,
+    "mixed_s": 0.0,
+    "coverage_pct": 0.0,
+    "lane_ok": false,
+    "max_static_s": 0.0,
+    "idea_beats": 0,
+    "max_idea_gap_s": 0.0,
+    "max_stage_share_pct": 0.0
+  },
+  "_field_notes": {
+    "lane": "demo (>=70% non-face) or story (face majority; non-face under 40% unless lane_override_note explains a 40-60% mix)",
+    "timing_source": "estimate (from script beat est_seconds) or narration (from narrate-and-integrate word timings)",
+    "layout": "full-face | full-screen | split-graphic-face | face-pip-screen | full-graphic-page | broll-full-bleed | text-punch-card (see references/vertical-layouts.md)",
+    "visual_style": "one of the live 9:16 styles (tools/motion/styles.py list; today sketchnote | editorial | archive-story | collage). Pick by the story's shape, not its topic or the format field: news, a launch, a demo or a comparison -> editorial; a mechanism, how something works -> sketchnote; a sequence of moments (a history, a timeline, an anecdote then a lesson) -> collage; a narrative (one protagonist, a bet, a turn, a payoff) -> archive-story; a network of who connects to whom -> documentary and a claim argued with evidence and charts -> vox, once those packs exist; personal story or pure opinion -> any (mostly face). Suggested by the script packet; Sid confirms it with the plan approval. Missing is read as sketchnote with a warning",
+    "scene_job": "editorial only: source (zoom into the real page, post or doc with measured highlights) | show (footage, screen recording or generated B-roll) | compare (numbers side by side: bars, ranked rows) | change (was X, now Y: strike-through) | structure (cards, timeline) | presenter (twin full frame or split top with cards). Required on editorial non-face beats; null on sketchnote plans",
+    "style_exception_note": "per beat, only when the beat uses the other style (a sketchnote_page in an editorial plan or an editorial_scene in a sketchnote plan): why, and that Sid agreed. The checker fails the beat without it",
+    "generation_budget": "one cost estimate per video for every generated_image and generated_video asset: items [{asset_id, model, est_usd}], total_usd (sum of items), approved_by Sid and approved_at. Sid approves the total once instead of per image; no billed generation before approved_by is set",
+    "source_owner": "make-avatar-video | gather-broll | produce-video-assets | design-explainer-motion | compose-editorial-short",
+    "kind": "avatar | screen_recording | official_footage | screenshot | logo | sketchnote_page | motion | text_card | editorial_scene | generated_image | generated_video",
+    "editorial_scene": "a scene built inside the editorial composition by compose-editorial-short: rebuilt real page or post, comparison bars, strike-through change, cards. Real material and real numbers only",
+    "generated_image / generated_video": "editorial ideas and atmosphere where no real material exists, made by produce-video-assets. Never evidence: no fake product UI, headlines, people or numbers. Label on screen when it could pass for real, and cost it in generation_budget",
+    "status": "planned | stand-in | placeholder | briefed | in_progress | ready | approved | rejected. stand-in and placeholder are temporary pictures; the checker fails them (and planned) while cut_ready is true, and --for-cut fails anything not ready or approved",
+    "cut_ready": "true only when every asset is built and the cut can be assembled; the checker then fails any planned, stand-in or placeholder asset",
+    "visual_idea": "required on every graphic or screen beat (full-graphic-page, full-screen, split-graphic-face, face-pip-screen, text-punch-card, and broll-full-bleed when its asset is made). picture_sentence: what the viewer sees happen, with a verb, unique in the plan; verb: the action in the line; device: a named device from the style pack's devices list or references/visual-ideas.md (label or card only as a last resort); sound_off_read: what the picture explains with the sound off; candidates: alternatives considered, at least 3 when hero is true (the hook picture, the main mechanism); state_changes_s: times inside the beat where a new device or scene state lands (not camera moves), at least every 5 s of graphic runtime",
+    "shared stage": "one motion, sketchnote_page or editorial_scene asset may carry at most 2 beats or 20 s unless every one of those beats has its own picture_sentence; a hub (series map, board) over 25% of runtime is warned even then",
+    "text_box": "[x0, y0, x1, y1] on 1080x1920; null uses the layout default; required when the layout has no default and on_screen_text is set",
+    "visual_changes_s": "absolute times inside the beat where the picture changes (new object drawn, zoom lands, new screen state)",
+    "hook_on_screen_reason": "required when the first beat is not full-face, e.g. the hook is a live result better shown on screen",
+    "computed": "written by scripts/check_visual_plan.py --write-computed; never hand-edit",
+    "beat_id": "the script packet beat id (B1, B2 ...); split one script beat into B3.1, B3.2 when it needs more than one layout",
+    "split-graphic-face": "counts half face, half non-face, matching write-short-script visual_intent split",
+    "captions": "band | seam | none; null uses the layout default (seam on splits, band elsewhere). Full graphic pages that carry their own labels use none (pilot 2026-10-12). Band on full pages is y 1380-1580; seam captions start at y 880. Editorial captions: dark pill with its bottom at y 1580 on full frames, top at y 880 on splits.",
+    "supporting_asset_ids": "other assets a beat shows besides its main asset_id (props, source cards, logos); the checker counts them as used"
+  }
+}

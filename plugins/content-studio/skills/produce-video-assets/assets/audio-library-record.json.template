@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "asset_id": "ytlib-audio-paper-settle",
+  "version": 1,
+  "status": "approved",
+  "title": "Paper settle",
+  "description": "Soft editorial registration cue for a title, chapter, or evidence landing.",
+  "asset_type": "sound-effect",
+  "audio_profile": {
+    "family": "editorial-tactile",
+    "category": "registration",
+    "roles": ["title-land", "chapter-land", "evidence-land"],
+    "character": ["paper", "soft", "dry", "restrained"],
+    "timing_anchor": "peak",
+    "tail_behavior": "quiet",
+    "dialogue_safe": true,
+    "recommended_gain_db": -12.0,
+    "max_repeats_per_minute": 4
+  },
+  "discovery": {
+    "concepts": ["editorial-registration", "paper-settle"],
+    "narrative_roles": ["punctuation", "transition"],
+    "visual_metaphors": [],
+    "style": ["editorial-tactile", "cinematic-restraint"],
+    "formats": ["wav"],
+    "aspect_ratios": [],
+    "renderer": "audio-pipeline",
+    "aliases": ["soft title hit", "paper landing"]
+  },
+  "origin": {
+    "project": "VID-YYYY-MM-video-slug",
+    "episode_asset_id": "AS-000",
+    "scene_id": "SC-000"
+  },
+  "production": {
+    "renderer": "audio-pipeline",
+    "provider": null,
+    "model": null,
+    "model_version": null,
+    "seed": null,
+    "prompt": null,
+    "prompt_ref": "Project-relative synthesis, recording, or edit recipe",
+    "reference_asset_ids": [],
+    "generated_at": null,
+    "cost": null
+  },
+  "files": {
+    "master": {
+      "path": null,
+      "sha256": null,
+      "filename": null,
+      "duration_s": 1.0,
+      "sample_rate_hz": 48000,
+      "bit_depth": 24,
+      "channels": 2,
+      "codec": "pcm_s24le",
+      "integrated_lufs": -24.0,
+      "true_peak_dbtp": -6.0,
+      "has_alpha": false,
+      "has_audio": true
+    },
+    "preview": null
+  },
+  "provenance": {
+    "owner": "{{design_system.identity.creator_name}}",
+    "source": "Original production",
+    "source_url": null
+  },
+  "rights": {
+    "status": "owned",
+    "note": "Created for the manifest-selected channel design profile.",
+    "attribution": null,
+    "expires_at": null
+  },
+  "reuse_policy": {
+    "scope": "channel",
+    "derivatives_allowed": true,
+    "exact_reuse_allowed": true,
+    "loop_policy": "forbid",
+    "disclosure": null
+  },
+  "freshness": {
+    "class": "evergreen",
+    "review_after": null
+  },
+  "review": {
+    "status": "approved",
+    "approved_by": "Sid",
+    "approved_at": null,
+    "quality_gate_report": null
+  }
+}

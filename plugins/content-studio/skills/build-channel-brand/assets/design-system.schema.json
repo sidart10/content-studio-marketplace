@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://youtube-content-studio.local/schemas/design-system.schema.json",
+  "title": "YouTube Content Studio Design System",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "display_name",
+    "release",
+    "status",
+    "identity",
+    "tokens",
+    "diagram",
+    "stage",
+    "layout",
+    "component_policies",
+    "recognition",
+    "accessibility"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "profile_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "display_name": {"type": "string", "minLength": 1},
+    "release": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "minLength": 1},
+    "source_document": {"type": "string", "minLength": 1},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["creator_name", "default_role"],
+      "properties": {
+        "creator_name": {"type": "string", "minLength": 1},
+        "default_role": {"type": "string", "minLength": 1},
+        "series_label": {"type": ["string", "null"]}
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color", "typography", "motion"],
+      "properties": {
+        "color": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["surface_primary", "surface_raised", "text_primary", "surface_dark", "text_secondary", "line_subtle", "accent"],
+          "properties": {
+            "surface_primary": {"$ref": "#/$defs/hexColor"},
+            "surface_raised": {"$ref": "#/$defs/hexColor"},
+            "text_primary": {"$ref": "#/$defs/hexColor"},
+            "surface_dark": {"$ref": "#/$defs/hexColor"},
+            "text_secondary": {"$ref": "#/$defs/hexColor"},
+            "line_subtle": {"$ref": "#/$defs/hexColor"},
+            "accent": {"$ref": "#/$defs/hexColor"}
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["display", "utility"],
+          "properties": {
+            "display": {"$ref": "#/$defs/font"},
+            "utility": {"$ref": "#/$defs/font"}
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["editorial_ease", "page_ease", "reveal_frames", "transition_frames", "primitives"],
+          "properties": {
+            "editorial_ease": {"$ref": "#/$defs/bezier"},
+            "page_ease": {"$ref": "#/$defs/bezier"},
+            "reveal_frames": {"type": "integer", "minimum": 1},
+            "transition_frames": {"type": "integer", "minimum": 1},
+            "primitives": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["uncover", "mount", "trace", "focus", "page"],
+              "properties": {
+                "uncover": {"$ref": "#/$defs/motionPrimitive"},
+                "mount": {"$ref": "#/$defs/motionPrimitive"},
+                "trace": {"$ref": "#/$defs/motionPrimitive"},
+                "focus": {"$ref": "#/$defs/motionPrimitive"},
+                "page": {"$ref": "#/$defs/motionPrimitive"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "diagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["process_node", "document", "message", "context_boundary", "connectors", "evidence"],
+      "properties": {
+        "process_node": {"$ref": "#/$defs/diagramObject"},
+        "document": {"$ref": "#/$defs/diagramObject"},
+        "message": {"$ref": "#/$defs/diagramObject"},
+        "context_boundary": {"$ref": "#/$defs/diagramObject"},
+        "connectors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["active", "inactive"],
+          "properties": {
+            "active": {"$ref": "#/$defs/connector"},
+            "inactive": {"$ref": "#/$defs/connector"}
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["capture_treatment", "annotation_position"],
+          "properties": {
+            "capture_treatment": {"enum": ["unaltered", "framed-unaltered"]},
+            "annotation_position": {"enum": ["outside", "margin"]}
+          }
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_mode", "modes", "object_texture"],
+      "properties": {
+        "default_mode": {"type": "string", "minLength": 1},
+        "modes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/stageMode"}
+        },
+        "object_texture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "max_opacity"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "max_opacity": {"type": "number", "minimum": 0, "maximum": 0.15},
+            "asset": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["landscape", "portrait"],
+      "properties": {
+        "landscape": {"$ref": "#/$defs/layout"},
+        "portrait": {"$ref": "#/$defs/layout"}
+      }
+    },
+    "component_policies": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/componentPolicy"}
+    },
+    "recognition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_signals", "forbidden_shortcuts"],
+      "properties": {
+        "required_signals": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "forbidden_shortcuts": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["normal_text_contrast", "large_text_contrast", "reduced_motion"],
+      "properties": {
+        "normal_text_contrast": {"type": "number", "minimum": 4.5},
+        "large_text_contrast": {"type": "number", "minimum": 3},
+        "reduced_motion": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+    "bezier": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "number"},
+        {"type": "number"},
+        {"type": "number"},
+        {"type": "number"}
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "motionPrimitive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration_frames", "curve", "stable_hold_frames"],
+      "properties": {
+        "duration_frames": {"type": "integer", "minimum": 1},
+        "curve": {"enum": ["editorial_ease", "page_ease", "linear"]},
+        "stable_hold_frames": {"type": "integer", "minimum": 0}
+      }
+    },
+    "diagramObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shape", "fill_token", "stroke_token", "stroke_width_px", "corner_radius_px"],
+      "properties": {
+        "shape": {"enum": ["hard-rectangle", "offset-sheet", "plain-text-block", "hard-outline"]},
+        "fill_token": {"type": ["string", "null"]},
+        "stroke_token": {"type": "string", "minLength": 1},
+        "stroke_width_px": {"type": "number", "minimum": 0},
+        "corner_radius_px": {"type": "number", "minimum": 0}
+      }
+    },
+    "connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stroke_token", "stroke_width_px", "arrowhead"],
+      "properties": {
+        "stroke_token": {"type": "string", "minLength": 1},
+        "stroke_width_px": {"type": "number", "exclusiveMinimum": 0},
+        "arrowhead": {"enum": ["square", "none"]}
+      }
+    },
+    "componentPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_stage_mode", "allowed_stage_modes", "max_nodes", "requires_stable_landing", "supports_reduced_motion"],
+      "properties": {
+        "default_stage_mode": {"type": "string", "minLength": 1},
+        "allowed_stage_modes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "max_nodes": {"type": "integer", "minimum": 1},
+        "requires_stable_landing": {"type": "boolean"},
+        "supports_reduced_motion": {"type": "boolean"}
+      }
+    },
+    "font": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "runtime_family", "asset", "weight", "format"],
+      "properties": {
+        "family": {"type": "string", "minLength": 1},
+        "runtime_family": {"type": "string", "minLength": 1},
+        "asset": {"type": "string", "minLength": 1},
+        "weight": {"type": "string", "minLength": 1},
+        "format": {"enum": ["truetype", "woff", "woff2", "opentype"]}
+      }
+    },
+    "stageMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background_token", "transparent", "canvas_texture", "canvas_texture_opacity", "precision_marks", "contrast_policy"],
+      "properties": {
+        "background_token": {"enum": ["surface_primary", "surface_raised", "text_primary", "surface_dark", "text_secondary", "line_subtle", "accent"]},
+        "transparent": {"type": "boolean"},
+        "canvas_texture": {"type": ["string", "null"]},
+        "canvas_texture_opacity": {"type": "number", "minimum": 0, "maximum": 0.15},
+        "texture_blend_mode": {"type": "string"},
+        "precision_marks": {"enum": ["none", "reduced", "full"]},
+        "contrast_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["supported_backdrop", "fallback_mode"],
+          "properties": {
+            "supported_backdrop": {"enum": ["any", "light-quiet", "dark-quiet", "controlled-only"]},
+            "fallback_mode": {"type": ["string", "null"]},
+            "note": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "safe_inset", "type_scale"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "safe_inset": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["top", "right", "bottom", "left"],
+          "properties": {
+            "top": {"type": "integer", "minimum": 0},
+            "right": {"type": "integer", "minimum": 0},
+            "bottom": {"type": "integer", "minimum": 0},
+            "left": {"type": "integer", "minimum": 0}
+          }
+        },
+        "type_scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["claim_px", "title_px", "utility_px", "microcopy_min_px", "critical_disclosure_px"],
+          "properties": {
+            "claim_px": {"type": "integer", "minimum": 1},
+            "title_px": {"type": "integer", "minimum": 1},
+            "utility_px": {"type": "integer", "minimum": 1},
+            "microcopy_min_px": {"type": "integer", "minimum": 1},
+            "critical_disclosure_px": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    }
+  }
+}

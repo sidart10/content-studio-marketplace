@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "project": "VID-2026-10-fixture",
+  "short_id": "pass-demo",
+  "script_ref": {
+    "path": "short-script.sample.json",
+    "locked_version": "v1",
+    "sha256": ""
+  },
+  "lane": "demo",
+  "lane_override_note": "",
+  "target_coverage_pct": 70,
+  "runtime_s": 30,
+  "timing_source": "estimate",
+  "max_static_s": 4.0,
+  "hook_on_screen_reason": "Hook is the live result; corpus tops open on the demo already playing",
+  "close_on_screen_reason": "",
+  "approval": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": "",
+    "note": ""
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "visual_idea": {"picture_sentence": "Hook on the result already playing", "verb": "shows", "device": "visual anchor", "sound_off_read": "Hook on the result already playing", "candidates": []},
+      "start_s": 0,
+      "end_s": 3,
+      "layout": "full-screen",
+      "source_owner": "gather-broll",
+      "asset_id": "scr-01",
+      "description": "Hook on the result already playing",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        1.5
+      ]
+    },
+    {
+      "beat_id": "B2",
+      "visual_idea": {"picture_sentence": "Sid reacts while the result keeps running", "verb": "shows", "device": "visual anchor", "sound_off_read": "Sid reacts while the result keeps running", "candidates": []},
+      "start_s": 3,
+      "end_s": 6,
+      "layout": "face-pip-screen",
+      "source_owner": "gather-broll",
+      "asset_id": "scr-01",
+      "description": "Sid reacts while the result keeps running",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": []
+    },
+    {
+      "beat_id": "B3",
+      "visual_idea": {"picture_sentence": "How it works, drawn step by step", "verb": "shows", "device": "visual anchor", "sound_off_read": "How it works, drawn step by step", "candidates": []},
+      "start_s": 6,
+      "end_s": 10,
+      "layout": "full-graphic-page",
+      "source_owner": "design-explainer-motion",
+      "asset_id": "sk-01",
+      "description": "How it works, drawn step by step",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        8
+      ]
+    },
+    {
+      "beat_id": "B4",
+      "visual_idea": {"picture_sentence": "The harder request", "verb": "shows", "device": "visual anchor", "sound_off_read": "The harder request", "candidates": []},
+      "start_s": 10,
+      "end_s": 14,
+      "layout": "full-screen",
+      "source_owner": "gather-broll",
+      "asset_id": "scr-02",
+      "description": "The harder request",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        12
+      ]
+    },
+    {
+      "beat_id": "B5",
+      "visual_idea": {"picture_sentence": "Time saved lands", "verb": "shows", "device": "visual anchor", "sound_off_read": "Time saved lands", "candidates": []},
+      "start_s": 14,
+      "end_s": 17,
+      "layout": "text-punch-card",
+      "source_owner": "produce-video-assets",
+      "asset_id": "card-01",
+      "description": "Time saved lands",
+      "on_screen_text": "3 HOURS TO 4 MINUTES",
+      "text_box": null,
+      "visual_changes_s": []
+    },
+    {
+      "beat_id": "B6",
+      "start_s": 17,
+      "end_s": 21,
+      "layout": "broll-full-bleed",
+      "source_owner": "gather-broll",
+      "asset_id": "off-01",
+      "description": "Official demo for the claim Sid has not tested",
+      "on_screen_text": "Source: official launch demo",
+      "text_box": [
+        96,
+        1400,
+        700,
+        1480
+      ],
+      "visual_changes_s": [
+        19
+      ]
+    },
+    {
+      "beat_id": "B7",
+      "start_s": 21,
+      "end_s": 24,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "The but turn",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        22.5
+      ]
+    },
+    {
+      "beat_id": "B8",
+      "visual_idea": {"picture_sentence": "Caveat shown on screen", "verb": "shows", "device": "visual anchor", "sound_off_read": "Caveat shown on screen", "candidates": []},
+      "start_s": 24,
+      "end_s": 27,
+      "layout": "full-screen",
+      "source_owner": "gather-broll",
+      "asset_id": "scr-02",
+      "description": "Caveat shown on screen",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        25.5
+      ]
+    },
+    {
+      "beat_id": "B9",
+      "start_s": 27,
+      "end_s": 30,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Thesis close",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        28.5
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "av-01",
+      "kind": "avatar",
+      "owner_skill": "make-avatar-video",
+      "brief": "Sid twin, portrait framing, neutral studio",
+      "status": "planned"
+    },
+    {
+      "asset_id": "scr-01",
+      "kind": "screen_recording",
+      "owner_skill": "gather-broll",
+      "brief": "Vertical browser capture of the finished app answering a prompt",
+      "status": "planned"
+    },
+    {
+      "asset_id": "scr-02",
+      "kind": "screen_recording",
+      "owner_skill": "gather-broll",
+      "brief": "Settings screen, then the second harder request running",
+      "status": "planned"
+    },
+    {
+      "asset_id": "sk-01",
+      "kind": "sketchnote_page",
+      "owner_skill": "design-explainer-motion",
+      "brief": "Sketchnote page: message travels from phone to the model and back, one object per step",
+      "status": "planned"
+    },
+    {
+      "asset_id": "card-01",
+      "kind": "text_card",
+      "owner_skill": "produce-video-assets",
+      "brief": "Punch card: 3 HOURS TO 4 MINUTES",
+      "status": "planned"
+    },
+    {
+      "asset_id": "off-01",
+      "kind": "official_footage",
+      "owner_skill": "gather-broll",
+      "brief": "Official launch demo clip, vertical crop, with credit line",
+      "status": "planned"
+    }
+  ]
+}

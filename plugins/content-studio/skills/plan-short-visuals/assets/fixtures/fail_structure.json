@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "project": "VID-2026-10-fixture",
+  "short_id": "fail-structure",
+  "script_ref": {
+    "path": "short-script.sample.json",
+    "locked_version": "v1",
+    "sha256": ""
+  },
+  "lane": "demo",
+  "lane_override_note": "",
+  "target_coverage_pct": 70,
+  "runtime_s": 30,
+  "timing_source": "estimate",
+  "max_static_s": 4.0,
+  "hook_on_screen_reason": "",
+  "close_on_screen_reason": "",
+  "approval": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": "",
+    "note": ""
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "start_s": 0,
+      "end_s": 6,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Hook held too long",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": []
+    },
+    {
+      "beat_id": "B2",
+      "visual_idea": {"picture_sentence": "Text over live UI with no box", "verb": "shows", "device": "visual anchor", "sound_off_read": "Text over live UI with no box", "candidates": []},
+      "start_s": 6,
+      "end_s": 10,
+      "layout": "full-screen",
+      "source_owner": "gather-broll",
+      "asset_id": "scr-01",
+      "description": "Text over live UI with no box",
+      "on_screen_text": "look here",
+      "text_box": null,
+      "visual_changes_s": [
+        8
+      ]
+    },
+    {
+      "beat_id": "B3",
+      "start_s": 11,
+      "end_s": 15,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Text in the bottom UI band",
+      "on_screen_text": "caption too low",
+      "text_box": [
+        96,
+        1600,
+        984,
+        1700
+      ],
+      "visual_changes_s": [
+        13
+      ]
+    },
+    {
+      "beat_id": "B4",
+      "visual_idea": {"picture_sentence": "Card asset never listed", "verb": "shows", "device": "visual anchor", "sound_off_read": "Card asset never listed", "candidates": []},
+      "start_s": 15,
+      "end_s": 20,
+      "layout": "text-punch-card",
+      "source_owner": "produce-video-assets",
+      "asset_id": "card-x",
+      "description": "Card asset never listed",
+      "on_screen_text": "BIG CLAIM",
+      "text_box": null,
+      "visual_changes_s": [
+        17.5
+      ]
+    },
+    {
+      "beat_id": "B5",
+      "start_s": 20,
+      "end_s": 28,
+      "layout": "full-face",
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Close",
+      "on_screen_text": "",
+      "text_box": null,
+      "visual_changes_s": [
+        22,
+        24,
+        26
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "av-01",
+      "kind": "avatar",
+      "owner_skill": "make-avatar-video",
+      "brief": "Sid twin",
+      "status": "planned"
+    },
+    {
+      "asset_id": "scr-01",
+      "kind": "screen_recording",
+      "owner_skill": "",
+      "brief": "Demo capture",
+      "status": "planned"
+    }
+  ]
+}

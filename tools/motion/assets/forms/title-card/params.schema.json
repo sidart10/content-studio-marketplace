@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-studio.local/schemas/forms/title-card/params.schema.json",
+  "title": "title-card form_params",
+  "description": "Parameters for the title-card recipe (references/forms/title-card.md). The spec's variant (chapter | day | opener | end | quote | kinetic | episode) is set on the card. Builders today: edit-vlog/scripts/graphics.py chapter_card (chapter), produce-video-assets/scripts/editorial_titles.py kinds day / title / end, lib/motion/forms/quote_title.py page(concept, quote, attribution, image, seconds) for quote. Every string is copied exactly into the spec's copy[]. Times are seconds from the graphic's start. chapter-strip (documentary style): lib/motion/forms/title_card_chapter_strip.py, with year, number, title and over_ground.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "description": "the main line. For quote: the words exactly as spoken, without quotation marks (the builder adds them where the concept shows them)"
+    },
+    "eyebrow": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "small spaced Inter caps above the title, e.g. 'DAY 2' or 'A FAMILY DOCUMENTARY · MAY 2026'"
+    },
+    "sub": {
+      "type": "string",
+      "maxLength": 48,
+      "description": "a small line under the title, e.g. the date 'SATURDAY, 9 MAY'"
+    },
+    "position": {
+      "enum": [
+        "lower-left",
+        "top-left",
+        "centre"
+      ],
+      "default": "lower-left",
+      "description": "top-left for a day title over a full-frame graphic such as a photo burst; centre for end. quote_title.py lays out its own concepts and does not read it: mmg.py exits 3 when a quote card sets it"
+    },
+    "over": {
+      "enum": [
+        "footage",
+        "black",
+        "paper",
+        "still"
+      ],
+      "default": "footage",
+      "description": "what the title sits on; black and paper are opaque full-frame pieces"
+    },
+    "rule": {
+      "type": "boolean",
+      "description": "the short rule that draws in (on by default for day)"
+    },
+    "hold_s": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 20,
+      "description": "hold before the exit, when the duration does not set it"
+    },
+    "quote_concept": {
+      "enum": [
+        "print",
+        "road",
+        "counter"
+      ],
+      "description": "quote_title.py concepts: print (the moment as a print on paper, words in Source Serif italic), road (a still or clip full frame, the quote lower-left in Newsreader over a soft shade), counter (an ink odometer rolls to the number, then the rest of the quote)"
+    },
+    "attribution": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "who said it, in public text: 'my dad', 'my mom'"
+    },
+    "quote_cue_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "the speaker's first word, seconds from the graphic's start; the quote lands on it within 0.1 s"
+    },
+    "quote_word_times": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "every word's start, seconds from the graphic's start (the speaker's word timings), passed to quote_title.page(word_times=); the words land on his rhythm instead of an even stagger"
+    },
+    "quote_marks": {
+      "type": "boolean",
+      "default": true
+    },
+    "image": {
+      "type": "string",
+      "minLength": 1,
+      "description": "print and road concepts: the still (from the footage bank, with the shoot's agent_vision consent for any frame read)"
+    },
+    "numeral_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "counter concept and kinetic variant: the number as a value (3000 for '3,000 miles later!'), for the no-overshoot check; it must match the digits in title"
+    },
+    "numeral_status": {
+      "enum": [
+        "quote",
+        "verified"
+      ],
+      "default": "quote",
+      "description": "a number in a title is someone's words unless it is verified against a source in inputs[]"
+    },
+    "unit": {
+      "type": "string",
+      "maxLength": 16,
+      "description": "kinetic variant: the word that travels with the numeral, e.g. 'miles'"
+    },
+    "year": {
+      "type": "string",
+      "maxLength": 24,
+      "description": "chapter-strip: the date part, e.g. 'NOV 2024' or '1963-1964' (lib/motion/forms/title_card_chapter_strip.py)"
+    },
+    "number": {
+      "type": "string",
+      "maxLength": 4,
+      "description": "chapter-strip: the chapter number, e.g. '03'"
+    },
+    "over_ground": {
+      "type": "boolean",
+      "description": "chapter-strip: draw the documentary night map under it (true) or render an alpha overlay (false)"
+    }
+  },
+  "dependentRequired": {
+    "quote_concept": [
+      "attribution"
+    ],
+    "quote_cue_s": [
+      "quote_concept"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "quote_concept": {
+            "enum": [
+              "print",
+              "road"
+            ]
+          }
+        },
+        "required": [
+          "quote_concept"
+        ]
+      },
+      "then": {
+        "required": [
+          "image"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quote_concept": {
+            "const": "counter"
+          }
+        },
+        "required": [
+          "quote_concept"
+        ]
+      },
+      "then": {
+        "required": [
+          "numeral_value"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Creator configuration v2",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![~])[^$\\x00-\\x1f\\x7f]+(?![\\s\\S])",
+      "format": "creator-path"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "format": "strict-integer"
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/id"
+        },
+        "voice_id": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "provider",
+        "voice_id"
+      ]
+    },
+    "avatar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/id"
+        },
+        "avatar_id": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "provider",
+        "avatar_id"
+      ]
+    },
+    "read_along": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "model",
+        "path"
+      ]
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "taste": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "targets": {
+          "$ref": "#/$defs/path"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/voice"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "avatar": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/avatar"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "read_along": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/read_along"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "taste",
+        "targets",
+        "voice",
+        "avatar",
+        "read_along"
+      ]
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand_id": {
+          "$ref": "#/$defs/id"
+        },
+        "platform": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_type": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "brand_id",
+        "platform",
+        "subject_type",
+        "subject_id",
+        "operations"
+      ]
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/id"
+        },
+        "route": {
+          "$ref": "#/$defs/id"
+        },
+        "app_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "login_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "credential_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "$ref": "#/$defs/id"
+            },
+            "entry": {
+              "type": "string",
+              "description": "A local entry alias in the named credential backend.",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "backend",
+            "entry"
+          ]
+        },
+        "credential_revision": {
+          "$ref": "#/$defs/revision"
+        }
+      },
+      "required": [
+        "provider",
+        "route",
+        "app_id",
+        "login_id",
+        "credential_ref",
+        "credential_revision"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 2,
+      "format": "strict-integer"
+    },
+    "creator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "timezone": {
+          "type": "string",
+          "format": "iana-timezone"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "timezone"
+      ]
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "root": {
+          "$ref": "#/$defs/path"
+        },
+        "state_root": {
+          "$ref": "#/$defs/path"
+        },
+        "archive_root": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "root",
+        "state_root",
+        "archive_root"
+      ]
+    },
+    "brands": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/brand"
+      },
+      "minProperties": 1
+    },
+    "channels": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/channel"
+      }
+    },
+    "connections": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/connection"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "media_roots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "uniqueItems": true
+        },
+        "model_roots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "uniqueItems": true
+        },
+        "review_destinations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "format": "credential-free-https"
+          }
+        }
+      },
+      "required": [
+        "media_roots",
+        "model_roots"
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "consent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "version",
+    "creator",
+    "workspace",
+    "brands",
+    "channels",
+    "connections",
+    "capabilities",
+    "storage",
+    "policy"
+  ]
+}

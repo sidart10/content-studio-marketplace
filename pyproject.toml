@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "content-studio"
+version = "0.1.0"
+description = "Cross-harness CLI and canonical production tools for the Content Studio plugin."
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+dependencies = [
+  "tzdata>=2024.1; sys_platform == 'win32'",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
+  "pillow>=10.0",
+  "numpy>=1.26",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+keychain = [
+  "keyring>=25.0",
+]
+macos-vision = [
+  "pyobjc-core>=10.0; sys_platform == 'darwin'",
+  "pyobjc-framework-cocoa>=10.0; sys_platform == 'darwin'",
+  "pyobjc-framework-quartz>=10.0; sys_platform == 'darwin'",
+  "pyobjc-framework-vision>=10.0; sys_platform == 'darwin'",
+]
+audio = [
+  "soundfile>=0.12",
+  "scipy>=1.11",
+  "librosa>=0.10",
+]
+media = [
+  "opencv-python-headless>=4.9",
+]
+providers = [
+  "google-auth>=2.29",
+]
+thumbnails = [
+  "fonttools>=4.50",
+]
+motion = [
+  "fonttools>=4.50",
+]
+writing = [
+  "pygments>=2.17",
+]
+research-ml = [
+  "torch>=2.2",
+  "diffusers>=0.27",
+  "open-clip-torch>=2.24",
+  "scikit-learn>=1.4",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+cs = "tools.workspace.cs_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*"]
+
+[tool.setuptools.package-data]
+"tools" = [
+  "**/*.json",
+  "**/*.md",
+  "**/*.txt",
+  "**/*.html",
+  "**/*.css",
+  "**/*.js",
+  "**/*.mjs",
+  "**/*.ts",
+  "**/*.yaml",
+  "**/*.yml",
+  "**/*.sh",
+  "**/*.svg",
+  "**/*.ttf",
+  "**/*.otf",
+  "**/*.woff2",
+  "**/*.wav",
+  "**/*.png",
+  "**/*.swift",
+  "**/LICENSE",
+]
+"tools.workspace" = [
+  "public/*.json",
+  "public/*.md",
+  "public/.env.example",
+  "public/templates/*.md",
+  "public/templates/brand/*",
+]
+"tools.assets.crate" = ["*.html"]
+"tools.review" = ["resources/*"]
+"tools.writing" = ["resources/*"]

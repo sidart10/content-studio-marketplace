@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "timezone": "America/Los_Angeles",
+  "state_directory": "~/.local/share/youtube-content-studio/creator-intelligence",
+  "lookback_days": 30,
+  "raw_retention_days": 30,
+  "cadence": {
+    "metadata_refresh": {
+      "schedule": "Monday and Thursday at 07:00",
+      "mode": "incremental",
+      "status": "ready_for_scheduler"
+    },
+    "strategy_pulse": {
+      "schedule": "Monday at 08:00",
+      "mode": "weekly-pulse",
+      "status": "ready_for_scheduler"
+    },
+    "cross_platform_discovery": {
+      "schedule": "Monday at 07:15",
+      "mode": "last30days-scout",
+      "status": "ready_for_scheduler"
+    },
+    "watchlist_audit": {
+      "schedule": "first Monday of each month at 09:00",
+      "mode": "watchlist-audit",
+      "status": "ready_for_scheduler"
+    },
+    "owned_channel_analytics": {
+      "schedule": "24 hours, 7 days, and 28 days after each publish",
+      "mode": "post-publish-analytics",
+      "status": "ready_for_scheduler"
+    },
+    "cross_platform_posts": {
+      "schedule": "Monday and Thursday at 07:30, inside ideas_run",
+      "mode": "incremental",
+      "status": "ready_for_scheduler"
+    },
+    "ideas_run": {
+      "schedule": "Monday and Thursday at 07:30",
+      "mode": "ideas-run",
+      "prompt": "references/ideas-run.md",
+      "scheduled_task": "ideas-run",
+      "status": "scheduled"
+    }
+  },
+  "youtube_metadata": {
+    "provider": "auto",
+    "preferred_provider": "youtube-data-api-v3",
+    "free_fallback_provider": "yt-dlp",
+    "max_items_per_creator": 40
+  },
+  "free_transcript_enrichment": {
+    "enabled": true,
+    "provider": "yt-dlp-captions",
+    "max_youtube_transcripts_per_week": 5,
+    "download_full_video": false,
+    "cost_usd": 0.0
+  },
+  "paid_enrichment": {
+    "enabled": false,
+    "monthly_budget_usd": 0.0,
+    "max_total_charge_usd_per_actor_run": 1.0,
+    "max_youtube_transcripts_per_week": 5,
+    "max_instagram_posts_per_creator": 10,
+    "authorization_status": "not_authorized"
+  },
+  "cross_platform_discovery": {
+    "engine": "last30days",
+    "sources": [
+      "reddit",
+      "x",
+      "youtube",
+      "tiktok",
+      "instagram",
+      "hackernews",
+      "github",
+      "linkedin",
+      "threads"
+    ],
+    "polymarket": "queried_but_no_relevant_markets_in_baseline",
+    "persistent_role": "discovery_evidence_not_creator_identity_authority"
+  },
+  "scoring": {
+    "minimum_observations_for_format_baseline": 3,
+    "make_now_score": 65,
+    "watch_score": 45,
+    "separate_short_and_long_form": true,
+    "label_all_scores_as_derived": true
+  },
+  "outputs": {
+    "canonical_pulse": "workspace/4-Resources/research/2026-07-creator-content-pulse.md",
+    "google_sheet_id": "1cyizHl0M4NctPKZ1pTDUipt6WnwDnoWnei1XaisOIJQ",
+    "google_sheet_status": "active",
+    "write_project_files": false,
+    "retain_raw_media": false
+  },
+  "treg_collection": {
+    "enabled": true,
+    "budget": "studio-plugin/references/treg-budget.json",
+    "monthly_budget_usd": 5.0,
+    "authorization_status": "authorized",
+    "authorized_on": "2026-10-17",
+    "sid_said": "Start with Phase 0 and Phase 1 (competitor monitoring). Use a $5 monthly cap.",
+    "platforms": [
+      "instagram",
+      "tiktok",
+      "x",
+      "linkedin"
+    ],
+    "max_items_per_creator_platform": 20,
+    "identity_resolution": "scripts/resolve_creator_handles.py",
+    "collector": "scripts/collect_treg_posts.py"
+  },
+  "slate": {
+    "suggest_first": {
+      "video": 1,
+      "short": 2,
+      "post": 2
+    },
+    "note": "How many unplaced picks per route the slate marks 'Suggested first' (one per topic). Sid, 2026-10-18: rank and prioritise the picked ideas, split by video or post."
+  }
+}

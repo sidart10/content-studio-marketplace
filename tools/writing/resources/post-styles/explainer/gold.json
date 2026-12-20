@@ -1,0 +1,12 @@
+{
+  "name": "gold",
+  "default": true,
+  "note": "Palette B (default): black + muted gold (brand/DESIGN.md, Posts and one-pagers).",
+  "bg": "#0E0E0F",
+  "ink": "#F1EEE8",
+  "sub": "#A9A59D",
+  "faint": "#75716A",
+  "rule": "#2A2826",
+  "before": "#4A4743",
+  "accent": "#C8A96A"
+}

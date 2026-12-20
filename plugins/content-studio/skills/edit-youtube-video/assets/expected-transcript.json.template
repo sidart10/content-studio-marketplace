@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "project": "VID-YYYY-MM-video-slug",
+  "segments": [
+    {
+      "segment_id": "hook",
+      "source_word_ids": ["w000001", "w000010"],
+      "expected_text": "Approved spoken wording for this segment."
+    }
+  ]
+}

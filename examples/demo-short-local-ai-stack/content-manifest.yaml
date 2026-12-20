@@ -1,0 +1,124 @@
+# Content Studio project manifest (v2-compatible).
+# Seeded by `cs project new local-ai-stack --format youtube-short --style editorial`,
+# then advanced phase by phase. The manifest is the record: when a file and this
+# manifest disagree, this manifest wins.
+manifest_version: 2
+project_id: VID-2026-12-local-ai-stack
+working_title: "Zero Dollars in Subscriptions"
+format: youtube-short
+visual_style: editorial
+creator:
+  name: Maya Lin
+  studio: Nova Studio
+  site: novastudio.dev
+phase: package
+created_at: 2026-12-01T17:00:00Z
+
+phase_history:
+  - phase: research
+    entered_at: 2026-12-01T17:00:00Z
+    output: research/angle.md
+  - phase: script
+    entered_at: 2026-12-02T19:30:00Z
+    output: scripts/script.md
+  - phase: visuals
+    entered_at: 2026-12-04T18:10:00Z
+    output: visuals/shot-plan.md
+  - phase: cut
+    entered_at: 2026-12-05T21:00:00Z
+    output: edit/
+  - phase: package
+    entered_at: 2026-12-08T16:45:00Z
+    output: publish/
+
+tools:
+  render_path:
+    - name: FFmpeg
+      role: cut, captions, loudness, final encode
+      paid_subscription: false
+    - name: HyperFrames
+      role: HTML/CSS/Canvas motion scenes rendered to video
+      paid_subscription: false
+    - name: Markdown
+      role: research, script, shot plan, social copy
+      paid_subscription: false
+    - name: cs CLI
+      role: runs each step and the pre-publish checks
+      license: AGPL-3.0-only
+      paid_subscription: false
+
+claims:
+  ledger: research/angle.md#claim-ledger
+  verified_at: 2026-12-02
+  count: 10
+  by_tag:
+    seen_running: 4
+    stated_by_docs: 5
+    said_by_others: 1
+  unresolved:
+    - "unverified_gap: hosted editors export only rendered video (kept out of the script)"
+
+script:
+  path: scripts/script.md
+  status: locked
+  spoken_words: 116
+  target_seconds: 45
+  beats: [B01, B02, B03, B04, B05, B06]
+  hook_variants: [H2, H3, H4]
+
+visuals:
+  plan: visuals/shot-plan.md
+  canvas: 1080x1920
+  fps: 30
+  max_shot_hold_s: 4.0
+  captions: band
+
+master:
+  path: exports/master/local-ai-stack.mp4
+  # Filled when the approved cut is promoted to exports/master/.
+  # Any re-render changes the hash and resets approvals.publish to null.
+  sha256: null
+  width: 1080
+  height: 1920
+  fps: 30
+  loudness_target_lufs: -14
+  true_peak_ceiling_dbtp: -1
+
+publish:
+  checklist: publish/pre-publish-checklist.md
+  platforms:
+    youtube:
+      copy: publish/social/youtube-metadata.md
+      privacy_at_upload: unlisted
+      status: not_posted
+    linkedin:
+      copy: publish/social/linkedin.md
+      status: not_posted
+    x:
+      copy: publish/social/x-thread.md
+      status: not_posted
+
+approvals:
+  topic_and_angle:
+    by: Maya Lin
+    at: 2026-12-02T18:55:00Z
+    note: "Option 1, 35/40"
+  script:
+    by: Maya Lin
+    at: 2026-12-04T17:20:00Z
+    note: "Locked at 116 words, H1 hook"
+  visual_direction:
+    by: Maya Lin
+    at: 2026-12-05T15:05:00Z
+    note: "editorial, demo lane"
+  rough_cut:
+    by: Maya Lin
+    at: 2026-12-07T22:40:00Z
+    note: "v03 approved after one round of beat notes"
+  packaging:
+    by: Maya Lin
+    at: 2026-12-08T17:30:00Z
+    note: "T1 + $0 STACK"
+  # Default safety gate: stays null until the creator gives an explicit go for
+  # this exact master. `cs publish` refuses a live post without --confirm-publish.
+  publish: null

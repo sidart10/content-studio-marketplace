@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "project_id": "VID-YYYY-MM-slug",
+  "title_working": "",
+  "source_mode": "original",
+  "lane": "demo",
+  "format": "launch",
+  "visual_style": "editorial",
+  "target_seconds": 60,
+  "angle_card": {
+    "path": "angle-brief.md",
+    "one_idea": "",
+    "result": "",
+    "proof": "",
+    "stakes": ""
+  },
+  "launch": {
+    "announced_at": "",
+    "source_sweep": [],
+    "sid_has_tried": false
+  },
+  "pillar": "",
+  "stage": "",
+  "sid_take": {
+    "asked_at": "",
+    "answers": [
+      {
+        "question": "What do you think this means?",
+        "sid_said": ""
+      }
+    ],
+    "take": "",
+    "evidence_check": "",
+    "skipped_reason": ""
+  },
+  "hook_options": [
+    {
+      "id": "H1",
+      "type": "news-break",
+      "text": "",
+      "theme": "",
+      "curiosity": "",
+      "identification": ""
+    },
+    {
+      "id": "H2",
+      "type": "i-built",
+      "text": "",
+      "theme": "",
+      "curiosity": "",
+      "identification": ""
+    },
+    {
+      "id": "H3",
+      "type": "show-this",
+      "text": "",
+      "theme": "",
+      "curiosity": "",
+      "identification": ""
+    }
+  ],
+  "selected_hook_id": "",
+  "variants": {
+    "enabled": false,
+    "approved": false,
+    "hooks": []
+  },
+  "adapted_from": null,
+  "hook_sources": [],
+  "learnings_used": [],
+  "beats": [
+    {
+      "id": "B1",
+      "text": "",
+      "intent": "hook",
+      "visual_intent": "screen",
+      "est_seconds": 4,
+      "claims": [],
+      "source": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "",
+      "source_url": "",
+      "tested_by_sid": false,
+      "test_evidence": "",
+      "verified_from": "",
+      "attribution_in_script": false
+    }
+  ],
+  "cta": {
+    "type": "thesis",
+    "text": "",
+    "placement": "last-line",
+    "on_screen_text": "",
+    "long_video": "",
+    "keyword": "",
+    "resource": "",
+    "no_ask_reason": ""
+  },
+  "loop": null,
+  "offered_options": [],
+  "voice_read": {
+    "method": "",
+    "preset": "",
+    "path": "",
+    "measured_seconds": null,
+    "notes": ""
+  },
+  "sid_edits": [],
+  "status": "draft",
+  "approvals": {
+    "hook": {
+      "status": "pending",
+      "selected": "",
+      "at": ""
+    },
+    "script_lock": {
+      "status": "pending",
+      "approved_by": "",
+      "at": "",
+      "script_sha256": ""
+    }
+  },
+  "_field_notes": {
+    "source_mode": "original (Path B, new words) | cutdown (assembled from Sid's own recorded lines, verbatim)",
+    "script_mode": "unset for ordinary Shorts. repo-episode for the Open Source You Should Know series: start from assets/repo-episode.template.json (references/repo-episode.md)",
+    "lane": "demo (>=70% of estimated seconds off-face) | story (mostly face: story or opinion)",
+    "format": "launch | demo | opinion | story | cutdown",
+    "visual_style": "one of the live 9:16 styles (tools/motion/styles.py list; today sketchnote | editorial | archive-story | collage). Pick by the story's shape, not its topic or the format field: news, a launch, a demo or a comparison -> editorial; a mechanism, how something works -> sketchnote; a sequence of moments (a history, a timeline, an anecdote then a lesson) -> collage; a narrative (one protagonist, a bet, a turn, a payoff) -> archive-story; a network of who connects to whom -> documentary and a claim argued with evidence and charts -> vox, once those packs exist; personal story or pure opinion -> any (mostly face). The agent suggests it here; Sid confirms it at visual-plan approval, and plan-short-visuals owns the final value",
+    "hook_options.type": "news-break | i-built | show-this | bold-claim | contrarian | story | reaction",
+    "beats.intent": "hook | mechanism | proof | turn | caveat | stakes | close",
+    "beats.visual_intent": "face | screen | graphic | broll | split (split counts half face, half off-face)",
+    "beats.source": "cutdown only: {recording, start, end, verbatim: true}. null for original Shorts",
+    "claims.tested_by_sid": "true only when Sid said he ran it; put where he said so in test_evidence. Never infer",
+    "claims.verified_from": "first-party facts about Sid's own work only: repo-relative path of the workspace file that proves it (corpus, analysis, receipt). No spoken credit needed. Never for third-party claims",
+    "claims.attribution_in_script": "true only when the beat credits the source out loud because the quote is the point (set quote: true too); otherwise credit it on screen with credited_on_screen + screen_credit (Sid 2026-11-13)",
+    "cta.type": "comment-question | follow | long-video | comment-resource | thesis. Default (Sid 2026-10-13): the thesis line, then one short spoken ask as the close's last sentence, copied into cta.text: comment-question (a question tied to the thesis) or follow (follow for more like this). thesis = no ask, and needs no_ask_reason (Sid turned it off for this video). long_video names the VID project or URL. comment-resource only when a real free resource exists: keyword is the comment word, resource is the path or URL of what gets sent",
+    "offered_options": "jokes, analogies or lines offered to Sid as options. Never placed in beats until he picks one",
+    "sid_edits": "one entry per agreed line change: {beat, before, after, at}",
+    "status": "draft | review | locked. locked needs approvals.script_lock approved_by Sid and the script.md hash",
+    "pillar": "1-4 from <brand>/audience-profile.md. Optional on old packets; warned when missing on drafts",
+    "stage": "tofu (reach: strangers) | mofu (trust: how Sid thinks and works) | bofu (convert: proof plus a real resource or offer). Sets the close: tofu -> comment-question or follow, mofu -> long-video, bofu -> comment-resource only when the resource exists (hook-principles.md, stage fit)",
+    "hook_options.theme": "problem | belief | question | result | trend (studio-plugin/references/hook-principles.md)",
+    "hook_options.curiosity": "one line: what open question keeps the viewer past 3 s",
+    "hook_options.identification": "one line: why the avatar (audience-profile.md) sees this is for them, without being called out",
+    "variants": "opt-in per Short (Sid 2026-10-18), on by default for series Shorts (2026-11-17). enabled: true -> 1 to 3 hooks {id: V1-V3, text, theme}, each an alternative text for the hook beat B1 on the same locked body; approved: Sid's yes. The edit renders one master per variant only when enabled and approved; they go to Instagram as auto Trial Reels and the hook test decides the winner on its own (tools.analytics.checkpoints.trial_hooks)",
+    "adapted_from": "adapt mode only: {source: URL or hook-bank id, transcript: path to the source transcript, why_it_worked: topic, hook and structure in one or two lines}. The script is original; the validator fails any 6-word run copied from the transcript",
+    "sid_take": "Sid's view before any hook (step 1b): answers verbatim in sid_said, take = his point in one line (his words where possible), evidence_check = where research supports it and where it stops. skipped_reason only when Sid said to skip, quoted. schema_version 2 fails without it."
+  }
+}

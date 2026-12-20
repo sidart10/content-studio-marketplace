@@ -1,0 +1,21 @@
+# Copy this file to `wrangler.toml` and customize `name` / `database_name`
+# for your own Cloudflare account. Never commit a personal `account_id` or `database_id`.
+name = "comment-to-dm"
+main = "src/index.ts"
+compatibility_date = "2026-08-14"
+
+# Do not enable nodejs_compat — Web Crypto (`crypto.subtle`) only.
+# Do not set `[limits] cpu_ms` — paid Workers only; deploy fails on Free plan.
+
+# Leave `database_id` out on purpose: the first `wrangler deploy` (or
+# `wrangler d1 create comment-to-dm`) provisions the D1 database by name, and
+# subsequent `wrangler d1 migrations apply` commands resolve it by name.
+[[d1_databases]]
+binding = "DB"
+database_name = "comment-to-dm"
+migrations_dir = "migrations"
+
+# Daily job (token refresh, link health check, retention cleanup) and minute
+# job (send queue + comment/mention polling). Uses 2 of the Free plan's 5 cron triggers.
+[triggers]
+crons = ["0 3 * * *", "* * * * *"]

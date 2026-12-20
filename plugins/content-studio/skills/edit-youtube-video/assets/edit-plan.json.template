@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "project": "VID-YYYY-MM-video-slug",
+  "inventory_path": "edit/source-inventory.json",
+  "reference_profile_path": null,
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "audio_required": true,
+    "duration_tolerance_s": 0.15,
+    "review_path": "exports/review/rough-cut.mp4"
+  },
+  "segments": [],
+  "layers": [],
+  "captions": null
+}

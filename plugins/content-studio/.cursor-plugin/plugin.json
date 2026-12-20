@@ -1,0 +1,26 @@
+{
+  "name": "content-studio",
+  "displayName": "Content Studio",
+  "version": "0.1.0",
+  "description": "Cross-harness AI content production studio: 52 skills and 7 critic/writer agents for research, scripting, HyperFrames motion graphics, FFmpeg editing, thumbnails, social posts, BYOK generation & publishing, and optional Cloudflare companions.",
+  "author": {
+    "name": "Content Studio Contributors"
+  },
+  "homepage": "https://github.com/sidart10/content-studio-marketplace",
+  "repository": "https://github.com/sidart10/content-studio-marketplace",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "content",
+    "youtube",
+    "shorts",
+    "writing",
+    "scripts",
+    "motion",
+    "hyperframes",
+    "ffmpeg",
+    "social",
+    "editorial"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks-cursor.json"
+}

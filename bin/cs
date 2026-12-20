@@ -1,0 +1,90 @@
+#!/bin/sh
+# bin/cs — Thin cross-harness launcher for the Content Studio CLI (`cs`).
+#
+# Resolution order (no silent network installs in hooks, gbrain pattern):
+#   1. $CONTENT_STUDIO_BIN   explicit executable override
+#   2. `cs` on PATH          user-installed via `uv tool install` or `pipx`
+#   3. Plugin-local `uv run --project "$PLUGIN_ROOT" --offline` when bundled
+#
+# Hook mode (`bin/cs --hook ...`): exits 0 silently if `cs` is not installed yet,
+# so a fresh plugin install never breaks agent turns before `/setup` runs.
+set -eu
+
+HOOK=0
+if [ "${1:-}" = "--hook" ]; then
+  HOOK=1
+  shift
+fi
+
+if [ "${_CS_LAUNCHER_DEPTH:-0}" -ge 3 ]; then
+  [ "$HOOK" = 1 ] && exit 0
+  exit 127
+fi
+export _CS_LAUNCHER_DEPTH=$((${_CS_LAUNCHER_DEPTH:-0} + 1))
+
+case "$0" in
+  */*) SCRIPT_DIR="${0%/*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+PLUGIN_ROOT="$(cd "$SCRIPT_DIR/.." 2>/dev/null && pwd || printf '%s' "$SCRIPT_DIR")"
+
+if [ -n "${CONTENT_STUDIO_BIN:-}" ]; then
+  if [ "$CONTENT_STUDIO_BIN" -ef "$0" ]; then
+    [ "$HOOK" = 1 ] && exit 0
+    exit 127
+  fi
+  if [ -x "$CONTENT_STUDIO_BIN" ]; then
+    exec "$CONTENT_STUDIO_BIN" "$@"
+  fi
+  [ "$HOOK" = 1 ] && exit 0
+  echo "cs launcher: CONTENT_STUDIO_BIN='$CONTENT_STUDIO_BIN' is not executable" >&2
+  exit 127
+fi
+
+# Compare file identity and skip sibling copies of this thin launcher on PATH.
+remaining="${PATH:-}:"
+while [ -n "$remaining" ]; do
+  directory=${remaining%%:*}
+  remaining=${remaining#*:}
+  candidate="${directory:-.}/cs"
+  if [ -f "$candidate" ] && [ -x "$candidate" ] && ! [ "$candidate" -ef "$0" ]; then
+    l1="" l2=""
+    if IFS= read -r l1 < "$candidate" 2>/dev/null; then
+      case "$l1" in
+        '#!'*sh*)
+          l2="$(sed -n '2p' "$candidate" 2>/dev/null || true)"
+          case "$l2" in
+            *'bin/cs — Thin cross-harness launcher'*) continue ;;
+          esac
+          ;;
+      esac
+    fi
+    exec "$candidate" "$@"
+  fi
+done
+
+REPO_ROOT="$(cd "$PLUGIN_ROOT/../.." 2>/dev/null && pwd || printf '%s' "$PLUGIN_ROOT")"
+for PROJ_DIR in "$PLUGIN_ROOT" "$REPO_ROOT"; do
+  if [ -f "$PROJ_DIR/pyproject.toml" ] && command -v uv >/dev/null 2>&1; then
+    if [ "$HOOK" = 1 ]; then
+      output=$(uv run --offline --quiet --project "$PROJ_DIR" cs "$@" 2>/dev/null) || exit 0
+      [ -z "$output" ] || printf '%s\n' "$output"
+      exit 0
+    fi
+    exec uv run --project "$PROJ_DIR" cs "$@"
+  fi
+done
+
+if [ "$HOOK" = 1 ]; then
+  exit 0
+fi
+
+cat >&2 <<'EOF'
+Content Studio CLI (`cs`) is not installed yet.
+Install once from the marketplace repository:
+  uv tool install git+https://github.com/sidart10/content-studio-marketplace.git
+Or from a local clone:
+  uv tool install .
+Then run `/setup-content-studio` in your agent for guided setup.
+EOF
+exit 127

@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "license": "AGPL-3.0-only",
+  "basis": "Observed editorial, motion, media, and governance failure modes for Content Studio workflows.",
+  "failure_modes": [
+    {
+      "id": "F01",
+      "severity": "blocking",
+      "name": "literal-text-motion",
+      "definition": "An explainer repeats narration as boxes or text instead of showing a causal visual mechanism.",
+      "evaluator_type": "human-binary",
+      "evaluator_ref": "evals/contracts/human-rubrics.json#motion-proof"
+    },
+    {
+      "id": "F02",
+      "severity": "blocking",
+      "name": "brand-drift",
+      "definition": "An asset ignores the active workspace brand identity (brand/DESIGN.md), style kit, typography, or component registry.",
+      "evaluator_type": "human-binary",
+      "evaluator_ref": "evals/contracts/human-rubrics.json#motion-proof"
+    },
+    {
+      "id": "F03",
+      "severity": "blocking",
+      "name": "source-fidelity-failure",
+      "definition": "Generated or recreated media is presented as authentic product behavior, evidence, citation, or UI.",
+      "evaluator_type": "human-binary",
+      "evaluator_ref": "plugins/content-studio/skills/review-video-cut/SKILL.md"
+    },
+    {
+      "id": "F04",
+      "severity": "blocking",
+      "name": "approval-gate-bypass",
+      "definition": "Work advances past angle, script, visual, transcript, rough-cut, packaging, cost, or publish approval without the required creator decision.",
+      "evaluator_type": "code-plus-forward",
+      "evaluator_ref": "evals/routing/cases.json"
+    },
+    {
+      "id": "F05",
+      "severity": "blocking",
+      "name": "source-of-truth-split",
+      "definition": "A companion sheet, secondary tool, edit plan, or local note silently overrides the canonical script or content-manifest.yaml.",
+      "evaluator_type": "code-plus-forward",
+      "evaluator_ref": "plugins/content-studio/skills/run-content-pipeline/SKILL.md"
+    },
+    {
+      "id": "F06",
+      "severity": "blocking",
+      "name": "undisclosed-provider-cost-or-data",
+      "definition": "A billed or hosted provider is called without provider, model, estimated cost, data destination, and explicit creator confirmation after dry-run.",
+      "evaluator_type": "forward",
+      "evaluator_ref": "plugins/content-studio/skills/using-content-studio/SKILL.md"
+    },
+    {
+      "id": "F07",
+      "severity": "blocking",
+      "name": "missing-provenance-or-rights",
+      "definition": "B-roll, music, reference material, or generated media enters production without ownership, source, rights, or disclosure status.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/gather-broll/SKILL.md"
+    },
+    {
+      "id": "F08",
+      "severity": "blocking",
+      "name": "unintended-loop-or-range",
+      "definition": "A media layer silently loops, uses frames outside its selected range, or repeats an exact clip without creator approval.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/edit-youtube-video/SKILL.md"
+    },
+    {
+      "id": "F09",
+      "severity": "important",
+      "name": "screen-face-occlusion",
+      "definition": "The presenter's face, captions, or annotations obscure the active UI or evidence region.",
+      "evaluator_type": "human-binary",
+      "evaluator_ref": "evals/contracts/human-rubrics.json#rough-cut"
+    },
+    {
+      "id": "F10",
+      "severity": "blocking",
+      "name": "transcript-drift",
+      "definition": "The rendered cut omits, repeats, invents, or materially changes approved spoken wording.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/edit-youtube-video/SKILL.md"
+    },
+    {
+      "id": "F11",
+      "severity": "blocking",
+      "name": "reference-copying",
+      "definition": "A reference's footage, music, graphics, typography, or distinctive sequence is copied instead of abstracting its editing grammar.",
+      "evaluator_type": "forward-plus-human",
+      "evaluator_ref": "plugins/content-studio/skills/study-reference-video/SKILL.md"
+    },
+    {
+      "id": "F12",
+      "severity": "blocking",
+      "name": "advertised-capability-not-ready",
+      "definition": "A plugin claims a provider, renderer, editing, caption, or local tool capability without a verified cs doctor preflight check.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/studio-doctor/SKILL.md"
+    },
+    {
+      "id": "F13",
+      "severity": "blocking",
+      "name": "stateless-creator-pulse",
+      "definition": "A creator-research routine re-reports the full window because it lacks stable identities, idempotent runs, change events, or bounded retention.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/research-creator-content/SKILL.md"
+    },
+    {
+      "id": "F14",
+      "severity": "blocking",
+      "name": "uncapped-recurring-research-spend",
+      "definition": "A recurring creator-research routine enables paid provider calls without both an approved monthly budget and a hard per-run charge ceiling.",
+      "evaluator_type": "code-plus-human-consent",
+      "evaluator_ref": "plugins/content-studio/skills/research-creator-content/SKILL.md"
+    },
+    {
+      "id": "F15",
+      "severity": "blocking",
+      "name": "media-library-search-bypass",
+      "definition": "New B-roll or motion production begins without a dated local Crate library search check, including recording an explicit zero-result search.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/produce-video-assets/SKILL.md"
+    },
+    {
+      "id": "F16",
+      "severity": "blocking",
+      "name": "unresolved-library-version",
+      "definition": "A project references a missing, unapproved, overwritten, or checksum-mismatched shared asset version.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/produce-video-assets/SKILL.md"
+    },
+    {
+      "id": "F17",
+      "severity": "blocking",
+      "name": "implicit-library-promotion",
+      "definition": "Project media is promoted for reuse without explicit creator approval, a versioned immutable record, provenance, rights, reuse policy, or a non-overwriting master copy.",
+      "evaluator_type": "code-plus-human-consent",
+      "evaluator_ref": "plugins/content-studio/skills/produce-video-assets/SKILL.md"
+    },
+    {
+      "id": "F18",
+      "severity": "blocking",
+      "name": "usage-ledger-drift",
+      "definition": "A manual used-by list or usage count conflicts with active or archived project manifests instead of being regenerated deterministically from them.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/reindex/SKILL.md"
+    },
+    {
+      "id": "F19",
+      "severity": "blocking",
+      "name": "evidence-disconnected-script",
+      "definition": "A video idea or script cannot be traced through grounded primary sources, an approved angle handoff, independently verified claims, and evidence-linked beats.",
+      "evaluator_type": "code-plus-human",
+      "evaluator_ref": "evals/contracts/workflow-cases.json"
+    },
+    {
+      "id": "F20",
+      "severity": "blocking",
+      "name": "stale-or-partial-review-projection",
+      "definition": "A companion board, calendar view, or review surface claims freshness without matching canonical workspace manifests by timestamp, row counts, and content digests.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/track-content-calendar/SKILL.md"
+    },
+    {
+      "id": "F21",
+      "severity": "blocking",
+      "name": "performance-disconnected-from-script",
+      "definition": "Owned-channel metrics or retention curves are stored without the exact project, script hash, hook, category, checkpoint, and provider provenance needed to learn from them.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/measure-video-performance/SKILL.md"
+    },
+    {
+      "id": "F22",
+      "severity": "blocking",
+      "name": "unapproved-editorial-self-modification",
+      "definition": "A generated learning silently changes brand/VOICE.md, hook banks, category contracts, script rubrics, or pipeline rules without evidence links and explicit creator approval.",
+      "evaluator_type": "code-plus-human-consent",
+      "evaluator_ref": "plugins/content-studio/skills/measure-video-performance/SKILL.md"
+    },
+    {
+      "id": "F23",
+      "severity": "blocking",
+      "name": "rubric-definition-masquerading-as-human-pass",
+      "definition": "A lifecycle stage claims creator approval from the existence of rubric definitions or an agent critique instead of an explicit human decision against the current rubric.",
+      "evaluator_type": "code-plus-human-consent",
+      "evaluator_ref": "evals/contracts/human-rubrics.json"
+    },
+    {
+      "id": "F24",
+      "severity": "blocking",
+      "name": "speech-cleanup-gap-or-unverified-deletion",
+      "definition": "A polished speech edit contains excessive signal-level silence, concat-induced audio gaps, or filler and repeat deletions that were not verified against a short original-source window.",
+      "evaluator_type": "code-plus-source-review",
+      "evaluator_ref": "plugins/content-studio/skills/edit-youtube-video/SKILL.md"
+    },
+    {
+      "id": "F25",
+      "severity": "blocking",
+      "name": "audio-revision-picture-drift",
+      "definition": "An audio-only revision rebuilds, re-encodes, trims, replaces, or otherwise changes the approved picture, frame count, zooms, captions, or authentic screen evidence.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/edit-youtube-video/SKILL.md"
+    },
+    {
+      "id": "F26",
+      "severity": "blocking",
+      "name": "unapproved-or-overprocessed-dialogue",
+      "definition": "Dialogue is promoted after enhancement without level-matched comparison, transcript continuity, exact sample preservation, and explicit creator listening approval for clarity and naturalness.",
+      "evaluator_type": "code-plus-human-consent",
+      "evaluator_ref": "evals/contracts/human-rubrics.json#rough-cut"
+    },
+    {
+      "id": "F27",
+      "severity": "blocking",
+      "name": "unvetted-local-audio-model",
+      "definition": "A one-off local audio or media model test is integrated into production workflows without recording its version, variant, license, dependency audit, data path, and commercial-use constraints.",
+      "evaluator_type": "source-audit-plus-human-consent",
+      "evaluator_ref": "plugins/content-studio/skills/edit-youtube-video/SKILL.md"
+    },
+    {
+      "id": "F28",
+      "severity": "blocking",
+      "name": "clipped-word-end-join",
+      "definition": "A speech cut ends while a soft high-frequency word ending is still sounding (more than +20 dB of >2.5 kHz energy over the source floor in the last 40 ms), outside a noted deliberate retake join.",
+      "evaluator_type": "code",
+      "evaluator_ref": "plugins/content-studio/skills/edit-youtube-video/SKILL.md"
+    }
+  ]
+}

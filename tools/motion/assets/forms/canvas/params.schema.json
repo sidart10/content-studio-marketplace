@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["engine_dir", "entry_html", "engine_credit", "license"],
+  "properties": {
+    "engine_dir": {"type": "string", "minLength": 1, "default": "engine"},
+    "entry_html": {"type": "string", "minLength": 1, "default": "index.html"},
+    "engine_credit": {"type": "string", "minLength": 1},
+    "license": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,5 @@
+name: content-studio
+version: 0.1.0
+description: Content Studio skills and first-turn guidance for creator workspaces
+author: Content Studio Contributors
+provides_hooks: [pre_llm_call]

@@ -1,0 +1,11 @@
+{
+  "name": "mono",
+  "note": "Palette A (alternate): monochrome.",
+  "bg": "#0F0F10",
+  "ink": "#F2F2F0",
+  "sub": "#A3A3A0",
+  "faint": "#6E6E6B",
+  "rule": "#2A2A2A",
+  "before": "#4A4A48",
+  "accent": "#F2F2F0"
+}

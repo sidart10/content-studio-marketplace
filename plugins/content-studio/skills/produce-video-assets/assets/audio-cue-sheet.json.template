@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "project": "VID-YYYY-MM-video-slug",
+  "mix_policy": {
+    "dialogue_priority": true,
+    "target_integrated_lufs": -14.0,
+    "true_peak_ceiling_dbtp": -1.0,
+    "music_ducks_under_dialogue": true,
+    "silence_is_allowed": true
+  },
+  "cues": [
+    {
+      "cue_id": "AUD-001",
+      "asset_id": "AS-000",
+      "scene_id": "SC-000",
+      "script_beat": "exact spoken beat served",
+      "narrative_role": "transition",
+      "role": "sfx",
+      "path": "audio/sfx/example.wav",
+      "timeline_start_s": 0.0,
+      "source_in_s": 0.0,
+      "source_out_s": 0.8,
+      "gain_db": -18.0,
+      "fade_in_s": 0.0,
+      "fade_out_s": 0.05,
+      "sync": {
+        "target_s": 0.0,
+        "anchor": "onset",
+        "tolerance_ms": 34
+      },
+      "asset_origin": "episode",
+      "library_asset_id": null,
+      "library_version": null,
+      "reuse_reason": null,
+      "provenance": {
+        "owner": "{{design_system.identity.creator_name}}",
+        "creator": "{{design_system.identity.creator_name}}",
+        "source": "Original production",
+        "source_url": null,
+        "sha256": null
+      },
+      "rights": {
+        "status": "owned",
+        "license": null,
+        "license_url": null,
+        "attribution": null,
+        "note": "Created for the manifest-selected channel design profile."
+      },
+      "production": {
+        "provider": "local-deterministic",
+        "model": null,
+        "seed": 20260720,
+        "prompt": null,
+        "cost_usd": 0.0
+      }
+    }
+  ]
+}

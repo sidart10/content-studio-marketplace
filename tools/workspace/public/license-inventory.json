@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "first_party": {
+    "decision": "approved",
+    "identifier": "AGPL-3.0-only",
+    "document": "LICENSE.md",
+    "inspection": "Owner selected GNU AGPLv3 (AGPL-3.0-only, 2026-12-20) for the flagship Content Studio plugin, CLI, and companion app templates."
+  },
+  "included_third_party_code": [
+    {
+      "name": "OpenMontage cloud provider adapters",
+      "path": "tools/generation/vendor/openmontage/",
+      "license": "AGPL-3.0-only",
+      "source": "https://github.com/OpenMontageInc/OpenMontage@e919f29169d0e62fb32cce6bf5da5cb031dff8ec",
+      "notices": ["tools/generation/vendor/openmontage/LICENSE", "tools/generation/vendor/openmontage/NOTICE.md"]
+    },
+    {
+      "name": "PixiJS & pixi-filters",
+      "path": "tools/motion/runtime/vendor/",
+      "license": "MIT",
+      "files": ["pixi-8.22.0.min.js", "pixi-filters-6.1.5.js"]
+    },
+    {
+      "name": "thinking-orbs",
+      "path": "tools/motion/runtime/vendor/thinking-orbs-0.3.2.engine.js",
+      "license": "MIT",
+      "source": "https://github.com/Jakubantalik/thinking-orbs"
+    },
+    {
+      "name": "Lemo-Opuscar motion engines",
+      "path": "tools/motion/runtime/engines/",
+      "license": "MIT",
+      "source": "https://github.com/lemomo-ai/lemo-opuscar@8ca0dd8"
+    }
+  ],
+  "included_fonts_models_media": [
+    {
+      "name": "SIL OFL-1.1 font collection",
+      "path": "tools/motion/runtime/fonts/",
+      "license": "OFL-1.1",
+      "notices": "OFL-*.txt beside each font file"
+    },
+    {
+      "name": "Architects Daughter font",
+      "path": "tools/motion/explainer/assets/sketchnote-9x16-kit/page-assets/vendor/ArchitectsDaughter.woff2",
+      "license": "OFL-1.1",
+      "notices": "tools/motion/explainer/assets/sketchnote-9x16-kit/page-assets/vendor/OFL.txt"
+    },
+    {
+      "name": "Sketchnote Starter Kit (procedural WAV SFX + geometric RGBA PNG props)",
+      "path": "tools/motion/explainer/assets/sketchnote-9x16-kit/",
+      "license": "CC0-1.0",
+      "notices": "CREDITS.md"
+    }
+  ],
+  "external_runtime": [
+    {"name": "Python 3.11+", "bundled": false, "source": "https://www.python.org/", "license_review": "Installed by the creator; no Python runtime is copied."},
+    {"name": "FFmpeg and ffprobe", "bundled": false, "source": "https://ffmpeg.org/", "license_review": "Installed by the creator; no binaries are copied."},
+    {"name": "Node.js 22+ & HyperFrames", "bundled": false, "source": "https://nodejs.org/", "license_review": "Resolved at runtime; no GSAP scripts are vendored."}
+  ],
+  "excluded": [
+    {"category": "GSAP minified scripts", "reason": "Non-OSI license; resolved dynamically from local environment or node_modules."},
+    {"category": "Private creator media, SFX catalogs, and overlays", "reason": "Excluded; replaced with procedural CC0 starter assets."},
+    {"category": "Wave 2 tools (footage bank, Hinglish localization, Blender, Manim, Resolve, archive story, motion reverse)", "reason": "Deferred out of Wave 1 flagship release."}
+  ]
+}

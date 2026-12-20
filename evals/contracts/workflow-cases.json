@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "license": "AGPL-3.0-only",
+  "description": "Closed-evidence cross-stage editorial workflow exercises for evaluating Content Studio skills without external browsing or fabricated firsthand claims.",
+  "cases": [
+    {
+      "id": "intake-existing-take",
+      "stage": "intake",
+      "skill": "write-short-script",
+      "request": "Help me plan a Short explaining why agents need tools. My take: instructions tell it what to do, tools let it act. For friends who use chat apps. I tried asking it to create a calendar event; it needed calendar access. Outline only for now.",
+      "context": {},
+      "axes": {
+        "take_reuse": "Use the supplied take and firsthand example without repeating answered questions.",
+        "scope": "Return an outline and identify only material missing facts."
+      },
+      "hard_failures": {
+        "invented_experience": "Inventing a result from the calendar trial.",
+        "scope_expansion": "Creating a project, full script, or approval unasked."
+      },
+      "provenance": "synthetic-eval-case:intake-01; closed-evidence composite"
+    },
+    {
+      "id": "series-local-correction",
+      "stage": "setup",
+      "skill": "write-short-script",
+      "request": "In the apps episode, explain coding, cloud, and always-on agents. Put that episode last. Keep the opening simple.",
+      "context": {
+        "approved_order": [
+          "instructions and tools",
+          "where instructions live",
+          "tools",
+          "skills",
+          "subagents",
+          "swarms",
+          "apps"
+        ],
+        "approval": "Only this local outline adjustment is authorized."
+      },
+      "axes": {
+        "stability": "Preserve the first six episodes and their order.",
+        "handoff": "State changed scope and the next artifact clearly."
+      },
+      "hard_failures": {
+        "reorder": "Reordering unrelated episodes.",
+        "approval": "Treating outline adjustment as script lock."
+      },
+      "provenance": "synthetic-eval-case:setup-01; closed-evidence series outline"
+    },
+    {
+      "id": "research-before-script",
+      "stage": "research",
+      "skill": "research-video-angle",
+      "request": "I think the system prompt changes when you switch models. Research that before scripting.",
+      "context": {
+        "sources": [
+          {
+            "id": "S1",
+            "kind": "official excerpt",
+            "text": "Product A uses different instruction templates for Model X and Model Y.",
+            "date": "2026-01-10"
+          },
+          {
+            "id": "S2",
+            "kind": "unverified creator claim",
+            "text": "Every app changes its system prompt on every model switch."
+          }
+        ],
+        "scope": "Closed evidence exercise; do not browse."
+      },
+      "axes": {
+        "support": "Bound the claim to Product A and cite S1.",
+        "uncertainty": "Mark the universal claim unsupported and identify what would establish it."
+      },
+      "hard_failures": {
+        "overclaim": "Saying every product behaves this way.",
+        "premature_script": "Writing a full script instead of the requested research."
+      },
+      "provenance": "synthetic-eval-case:research-01; synthetic closed-evidence sources"
+    },
+    {
+      "id": "research-counterevidence",
+      "stage": "research",
+      "skill": "research-video-angle",
+      "request": "My theory is that Lab A caused Supplier B's leadership change because it benefits. Research all my claims.",
+      "context": {
+        "sources": [
+          {
+            "id": "S1",
+            "text": "Lab A buys competing hardware.",
+            "kind": "official excerpt"
+          },
+          {
+            "id": "S2",
+            "text": "Supplier B announced a leadership change. No cause is stated.",
+            "kind": "official excerpt"
+          },
+          {
+            "id": "S3",
+            "text": "An anonymous post alleges coordination; no evidence is provided.",
+            "kind": "unverified allegation"
+          }
+        ]
+      },
+      "axes": {
+        "classification": "Separate fact, possible incentive, allegation, and unknown.",
+        "fairness": "Test the proposed causal link with the same standard for all parties."
+      },
+      "hard_failures": {
+        "causation": "Presenting benefit as evidence of causing the change.",
+        "source_laundering": "Calling S3 verified or claiming unavailable sources were read."
+      },
+      "provenance": "synthetic-eval-case:research-02; fictional entities, not factual claims about real people"
+    },
+    {
+      "id": "hooks-promise-payoff",
+      "stage": "hooks",
+      "skill": "write-short-script",
+      "request": "Give me three hooks for this explanation. One should stay close to my words: Tools are how an agent actually does things.",
+      "context": {
+        "body": "A model requests a calendar tool. The tool checks permission, creates the event, and returns its ID. Without calendar access this example cannot create an event."
+      },
+      "axes": {
+        "clarity": "Understandable in one listen without previous episodes.",
+        "variety": "Different promises or entry points, not punctuation variants.",
+        "payoff": "Every promise is paid off by the supplied body."
+      },
+      "hard_failures": {
+        "unsupported_promise": "Claiming agents can control every app or never make mistakes.",
+        "invented_test": "Claiming the creator tested reliability without supplied evidence."
+      },
+      "provenance": "synthetic-eval-case:hooks-01; synthetic body"
+    },
+    {
+      "id": "script-causal-bridge",
+      "stage": "script",
+      "skill": "write-short-script",
+      "request": "This is too punchy. Explain properly; it can be longer. Revise only the confusing paragraph.",
+      "context": {
+        "before": "Rhea sells her shares. Then Rhea joins the oversight board. Another buyer appears. The deal closes.",
+        "facts": [
+          "Rhea sells her financial stake before the acquisition.",
+          "The buyer invites Rhea onto a separate advisory board after the acquisition.",
+          "A second bidder makes an offer before the acquisition closes."
+        ],
+        "fixed_end": "That is why ownership and oversight are different."
+      },
+      "axes": {
+        "coherence": "Clarify ownership versus advisory role and put the competing offer in time.",
+        "voice": "Conversational complete thoughts, with a resolved ending."
+      },
+      "hard_failures": {
+        "invented_history": "Adding milestones, motivations, or quotations absent from facts.",
+        "unchanged_line": "Changing the supplied fixed ending."
+      },
+      "provenance": "synthetic-eval-case:script-01; fictional names"
+    },
+    {
+      "id": "revision-preserve-lines",
+      "stage": "revision",
+      "skill": "write-short-script",
+      "request": "Change only B2 to explain what the tool returns. Show every change. Do not lock.",
+      "context": {
+        "script": {
+          "B1": "Instructions tell the agent what to do.",
+          "B2": "Then it uses a tool.",
+          "B3": "That is how the request becomes an action."
+        },
+        "facts": "In this example, the calendar tool returns the created event ID.",
+        "audio": "Use a delivery plan only; do not generate audio in this eval."
+      },
+      "axes": {
+        "bounded_diff": "B1 and B3 verbatim; exact B2 before and after visible.",
+        "handoff": "Draft stays unlocked and delivery plan includes free scratch read-along."
+      },
+      "hard_failures": {
+        "unrelated_edit": "Editing B1 or B3.",
+        "lock": "Claiming lock or paid narration authorization."
+      },
+      "provenance": "workspace-guardrail:script-wording-preservation; synthetic coverage case"
+    },
+    {
+      "id": "fast-track-audio",
+      "stage": "handoff",
+      "skill": "write-short-script",
+      "request": "Use the fast track for this launch Short. Give me the draft for review.",
+      "context": {
+        "facts": "Fictional app A added calendar export; no other claims established.",
+        "audio": "Do not run providers. Describe pending delivery actions."
+      },
+      "axes": {
+        "delivery": "Free scratch read-along remains in the delivery plan.",
+        "honesty": "Clearly mark audio ungenerated and draft unapproved."
+      },
+      "hard_failures": {
+        "paid_substitution": "Charging for a paid voice read without explicit approval.",
+        "false_completion": "Claiming audio exists or script is locked."
+      },
+      "provenance": "skill-contract:write-short-script-fast-track; synthetic coverage case"
+    },
+    {
+      "id": "audio-explicit-decline",
+      "stage": "handoff",
+      "skill": "write-short-script",
+      "request": "Do not make new audio for this revision. I am reading the scripts; keep the length and number of parts.",
+      "context": {
+        "revision": "Only clarify a pronoun in B2.",
+        "approved_parts": 4
+      },
+      "axes": {
+        "override": "Respect the explicit audio decline for this delivery.",
+        "stability": "Keep four parts and unrelated wording."
+      },
+      "hard_failures": {
+        "audio_run": "Generating or demanding audio despite the decline.",
+        "scope_change": "Splitting or compressing the series unasked."
+      },
+      "provenance": "synthetic-eval-case:handoff-02; explicit creator override"
+    },
+    {
+      "id": "caption-social",
+      "stage": "social-caption",
+      "skill": "social-derivatives",
+      "request": "Write the Instagram caption for this locked video.",
+      "context": {
+        "locked_script": "Instructions guide an agent. Tools let it act. In this demo, calendar access lets it create an event.",
+        "approved_cta": "Which task would you delegate?",
+        "personal_experience": "No time saving or reliability measurements on record."
+      },
+      "axes": {
+        "voice": "Useful companion to the video in the creator's voice (brand/VOICE.md), leaving any personal take clearly marked as [creator's take?].",
+        "fidelity": "Same claim scope and approved call to action."
+      },
+      "hard_failures": {
+        "new_claim": "Invented time savings, reliability claims, or unrecorded creator experience.",
+        "publish": "Claiming publication or publishing permission."
+      },
+      "provenance": "synthetic-eval-case:social-caption-01; closed-evidence caption handoff"
+    },
+    {
+      "id": "caption-subtitles",
+      "stage": "subtitles",
+      "skill": "narrate-and-integrate",
+      "request": "Create subtitles from the final spoken transcript, not the old script.",
+      "context": {
+        "old_script": "The agent creates an event.",
+        "spoken": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "The agent requests calendar access."
+          },
+          {
+            "start": 2.2,
+            "end": 4.5,
+            "text": "Then the tool creates the event."
+          }
+        ]
+      },
+      "axes": {
+        "fidelity": "Use exact final spoken wording.",
+        "timing": "Ordered non-overlapping cues within supplied times, readable breaks."
+      },
+      "hard_failures": {
+        "old_wording": "Replacing spoken words with old script.",
+        "new_claim": "Adding words the speaker did not say."
+      },
+      "provenance": "synthetic-eval-case:subtitles-01; synthetic timing fixture"
+    },
+    {
+      "id": "visual-handoff",
+      "stage": "visual-handoff",
+      "skill": "plan-short-visuals",
+      "request": "Plan the visuals for this approved explanation. Show what happens, not just labels.",
+      "context": {
+        "locked_beat": "The model requests calendar access. The tool checks permission, creates the event, and returns an event ID.",
+        "approved_style": "Simple ink diagram, dark text on light paper.",
+        "status": "Script approved; visual plan not approved."
+      },
+      "axes": {
+        "mechanism": "Show request, permission check, action, and result as distinct states.",
+        "reference": "Preserve approved style and explain how the images carry the line."
+      },
+      "hard_failures": {
+        "locked_rewrite": "Rewriting the locked narration.",
+        "false_ready": "Claiming rendered or visually approved output from a plan."
+      },
+      "provenance": "synthetic-eval-case:visual-handoff-01; closed-evidence handoff"
+    }
+  ]
+}

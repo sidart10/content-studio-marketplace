@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "idea_id": "",
+  "video_category": "",
+  "voice_profile": "sid-core",
+  "audience": "",
+  "sid_take": {
+    "asked_at": "",
+    "answers": [
+      {
+        "question": "What do you think this means?",
+        "sid_said": ""
+      }
+    ],
+    "take": "",
+    "evidence_check": "",
+    "skipped_reason": ""
+  },
+  "promise": "",
+  "selected_hook_id": "",
+  "transcript_insight_ids": [],
+  "voice_evidence_ids": [],
+  "proof_plan": [],
+  "preview": {
+    "hook_variants": [],
+    "selected_hook_variant": "",
+    "cold_open": "",
+    "representative_beat": "",
+    "direction_status": "pending",
+    "approved_at": null
+  },
+  "promise_contract": {
+    "title_territory": "",
+    "thumbnail_promise": "",
+    "opening_payoff": "",
+    "body_proof": "",
+    "ending_resolution": ""
+  },
+  "table_read": {
+    "status": "not_started",
+    "recorded_at": null,
+    "stumble_notes": [],
+    "accepted_rewrites": []
+  },
+  "claims": [],
+  "beats": [],
+  "ending": {
+    "core_reframe": "",
+    "practical_next_step": "",
+    "honest_cta": null
+  }
+}

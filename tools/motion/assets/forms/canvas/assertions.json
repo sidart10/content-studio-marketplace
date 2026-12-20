@@ -1,0 +1,14 @@
+{
+  "form": "canvas",
+  "version": 1,
+  "assertions": [
+    {
+      "id": "canvas-host-in-frame",
+      "kind": "staysInFrame",
+      "level": "L3",
+      "severity": "error",
+      "selector": "#canvas-engine",
+      "why": "The engine viewport must stay within the composition throughout the graphic."
+    }
+  ]
+}

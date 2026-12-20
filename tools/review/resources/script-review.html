@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Script · __TITLE__</title>
+<style>
+/* @kit */
+  * { -webkit-tap-highlight-color:transparent; }
+  body { font-size:17px; line-height:1.6; }
+  main { padding-bottom:220px; }
+  .hint { color:var(--quiet); font-size:14px; margin:0; }
+  .warn { padding:10px 14px; background:var(--warn-soft); color:var(--warn); border-radius:var(--r-sm); font-size:14px; margin:0 0 12px; display:none; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:var(--r-card); padding:14px 16px 6px; }
+  h2 { font:600 13px/1.4 var(--f-body); letter-spacing:.02em; color:var(--quiet); margin:0 0 6px; text-transform:uppercase; }
+  .visual { color:var(--quiet); font-size:14px; font-style:italic; margin:0 0 6px; }
+  .spoken { margin:0 0 10px; font-size:19px; line-height:1.65; }
+  mark { color:inherit; border-radius:4px; padding:1px 0; cursor:pointer; }
+  mark.open { background:var(--highlight); } mark.proposed { background:var(--accent-soft); } mark.accepted { background:var(--good-soft); }
+  mark.done, mark.answered { background:var(--line); } mark.declined { background:var(--bad-soft); }
+  /* the comment sheet: bottom sheet on touch, popover near the words with a mouse */
+  #sheet { position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--card); border-top:1px solid var(--line);
+           box-shadow:0 -6px 24px color-mix(in srgb, var(--ink) 18%, transparent); border-radius:16px 16px 0 0; padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+           transform:translateY(110%); transition:transform .18s ease; max-width:var(--w-read); margin:0 auto; }
+  #sheet.on { transform:none; }
+  @media (pointer:fine) { #sheet { left:auto; right:auto; width:420px; border-radius:var(--r-card); bottom:auto; transition:none; transform:none; display:none; border:1px solid var(--line); }
+                          #sheet.on { display:block; } }
+  #sheet .quote { font-style:normal; border-left-color:var(--accent); padding:2px 0 2px 8px; margin:0 0 8px; max-height:4.8em; overflow:hidden; }
+  #sheet textarea { min-height:76px; font-size:17px; padding:10px 12px; }
+  #sheet .row { margin-top:8px; }
+  .chip { font:13px var(--f-body); padding:5px 10px; border-radius:var(--r-pill); border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .chip.on { background:var(--ink); color:var(--card); border-color:var(--ink); }
+  .grow { flex:1; }
+  button.main { font:600 16px/1 var(--f-body); padding:11px 18px; border-radius:var(--r-ctl); border:0; background:var(--accent); color:var(--accent-ink); cursor:pointer; }
+  button.ghost { font:16px/1 var(--f-body); padding:11px 14px; border-radius:var(--r-ctl); border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .note-card .said { font-size:16px; margin:0 0 8px; } .status { font-size:12px; font-weight:600; text-transform:uppercase; color:var(--quiet); }
+  .change { font-size:15px; margin:6px 0; } .change del { color:var(--bad); } .change ins { color:var(--good); text-decoration:none; }
+  #list h3 { font-size:15px; margin:22px 0 8px; } .li { padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .li .q { color:var(--quiet); font-size:13px; }
+  .toast { top:14px; bottom:auto; }
+</style>
+</head>
+<body>
+<main class="page read">
+  <header class="kit-head"><span class="eyebrow">Script review</span><h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <p class="hint">Select any words and a comment box opens. Tap a highlight to see that note and Claude's suggestion.</p></header>
+  <div class="warn" id="warn"></div>
+  <div class="stack" id="beats"></div>
+  <div id="list"></div>
+</main>
+<div id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+let D = null, pending = null, kind = 'wording', timer = null, typing = false;
+const touch = matchMedia('(pointer:coarse)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast = m => { const t = $('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); };
+const reviewToken = () => document.querySelector('meta[name="review-token"]')?.content || '';
+const postHeaders = () => { const h = {'Content-Type': 'application/json'}; const t = reviewToken(); if (t) h['X-Review-Token'] = t; return h; };
+
+async function load() {
+  D = await (await fetch('/data')).json();
+  $('title').textContent = D.title;
+  $('meta').textContent = `${D.status === 'locked' ? 'Locked' : D.status}${D.version ? ' ' + D.version : ''} · ${D.sections.length} beats · ${D.notes.filter(n => ['open','proposed','accepted'].includes(n.status)).length} open notes`;
+  const w = $('warn');
+  if (D.warning) { w.textContent = D.warning; w.style.display = 'block'; } else { w.textContent = ''; w.style.display = 'none'; }
+  $('beats').innerHTML = D.sections.map(s => `<section><h2>${esc(s.heading)}</h2>${s.visuals.map(v => `<p class="visual">${esc(v)}</p>`).join('')}
+    <p class="spoken" data-beat="${esc(s.id)}">${marked(s)}</p></section>`).join('');
+  document.querySelectorAll('mark').forEach(m => m.addEventListener('click', ev => { ev.stopPropagation(); showNote(m.dataset.id); }));
+  const open = D.notes.filter(n => n.status !== 'done' && n.status !== 'declined');
+  $('list').innerHTML = D.notes.length ? `<h3>Notes (${D.notes.length})</h3>` + [...D.notes].reverse().map(n =>
+    `<div class="li" data-id="${n.id}"><span class="status">${n.status}</span> · ${esc(n.beat)} · ${esc(n.creator_said || n.sid_said)}${n.quote ? `<div class="q">“${esc(n.quote)}”</div>` : ''}</div>`).join('') : '';
+  document.querySelectorAll('.li').forEach(li => li.onclick = () => showNote(li.dataset.id));
+}
+
+function marked(s) {   // the spoken text with each note's words highlighted (first occurrence, no overlaps)
+  const text = s.spoken, spans = [];
+  D.notes.filter(n => n.beat === s.id && n.quote).forEach(n => {
+    const i = text.indexOf(n.quote);
+    if (i >= 0 && !spans.some(p => i < p.e && i + n.quote.length > p.s)) spans.push({s: i, e: i + n.quote.length, n});
+  });
+  spans.sort((a, b) => a.s - b.s);
+  let out = '', at = 0;
+  spans.forEach(p => { out += esc(text.slice(at, p.s)) + `<mark class="${p.n.status}" data-id="${p.n.id}">${esc(text.slice(p.s, p.e))}</mark>`; at = p.e; });
+  return out + esc(text.slice(at));
+}
+
+// selecting words opens the comment box: after the selection settles (handles stop moving on a phone)
+document.addEventListener('selectionchange', () => {
+  if (typing) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const sel = getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const quote = sel.toString().trim();
+    const a = sel.anchorNode && sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest('.spoken');
+    const b = sel.focusNode && sel.focusNode.parentElement && sel.focusNode.parentElement.closest('.spoken');
+    if (!quote || !a || a !== b) return;
+    pending = {beat: a.dataset.beat, quote};
+    showComposer(sel.getRangeAt(0).getBoundingClientRect());
+  }, touch ? 450 : 120);
+});
+
+function place(rect) {
+  const sh = $('sheet');
+  if (touch || !rect) return;
+  const top = rect.bottom + 10 + 220 > innerHeight ? Math.max(10, rect.top - 230) : rect.bottom + 10;
+  sh.style.top = top + 'px'; sh.style.left = Math.min(Math.max(10, rect.left), innerWidth - 430) + 'px';
+}
+
+function showComposer(rect) {
+  const sh = $('sheet');
+  sh.innerHTML = `<div class="quote">“${esc(pending.quote)}”</div>
+    <textarea id="said" placeholder="What should change here?" enterkeyhint="send"></textarea>
+    <div class="row">${D.kinds.map(k => `<button class="chip${k === kind ? ' on' : ''}" data-k="${k}">${k}</button>`).join('')}</div>
+    <div class="row"><span class="grow"></span><button class="ghost" id="x">Cancel</button><button class="main" id="go">Comment</button></div>`;
+  place(rect); sh.classList.add('on');
+  const ta = $('said');
+  ta.onfocus = () => { typing = true; }; ta.onblur = () => { typing = false; };
+  ta.onkeydown = ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); save(); } if (ev.key === 'Escape') close(); };
+  sh.querySelectorAll('.chip').forEach(c => c.onclick = () => { kind = c.dataset.k; sh.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); });
+  $('x').onclick = close; $('go').onclick = save;
+  if (!touch) ta.focus();          // on a phone, focusing would drop the selection; one tap on the box starts typing
+}
+
+async function save() {
+  const said = ($('said') || {}).value?.trim(); if (!said || !pending) return;
+  const r = await fetch('/note', {method: 'POST', headers: postHeaders(),
+    body: JSON.stringify({...pending, said, kind, script_sha256: D.script_sha256})});
+  if (!r.ok) { toast('Not saved: ' + await r.text()); return; }
+  const n = await r.json(); toast(`Saved as ${n.id}`); close(); getSelection().removeAllRanges(); load();
+}
+
+function showNote(id) {
+  const n = D.notes.find(x => x.id === id); if (!n) return;
+  const sh = $('sheet');
+  const change = n.before != null ? `<div class="change"><del>${esc(n.before)}</del><br><ins>${esc(n.after)}</ins></div>` : '';
+  const decide = n.status === 'proposed' ? `<textarea id="said" placeholder="Anything to add? (optional)"></textarea>
+    <div class="row"><span class="grow"></span><button class="ghost" id="no">No</button><button class="main" id="yes">Yes, make this change</button></div>`
+    : `<div class="row"><span class="grow"></span><button class="ghost" id="x">Close</button></div>`;
+  sh.innerHTML = `<div class="note-card"><div class="status">${n.id} · ${esc(n.beat)} · ${n.status}</div>
+    ${n.quote ? `<div class="quote">“${esc(n.quote)}”</div>` : ''}<p class="said">${esc(n.creator_said || n.sid_said)}</p>${change}
+    ${n.reply ? `<p class="said" style="color:var(--quiet)">Claude: ${esc(n.reply)}</p>` : ''}${n.status === 'open' ? '<p class="status">Waiting for Claude</p>' : ''}${decide}</div>`;
+  const m = document.querySelector(`mark[data-id="${id}"]`); place(m ? m.getBoundingClientRect() : null); sh.classList.add('on');
+  const ta = $('said'); if (ta) { ta.onfocus = () => typing = true; ta.onblur = () => typing = false; }
+  if ($('x')) $('x').onclick = close;
+  const decideIt = async d => { const r = await fetch('/decide', {method: 'POST', headers: postHeaders(),
+      body: JSON.stringify({id, decision: d, said: (ta && ta.value) || '', script_sha256: D.script_sha256})});
+    if (!r.ok) { toast('Not saved: ' + await r.text()); return; } toast(d === 'accept' ? 'Accepted. Claude will apply it.' : 'Declined.'); close(); load(); };
+  if ($('yes')) { $('yes').onclick = () => decideIt('accept'); $('no').onclick = () => decideIt('decline'); }
+}
+
+function close() { $('sheet').classList.remove('on'); pending = null; typing = false; }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
+load();
+setInterval(() => { if (!$('sheet').classList.contains('on')) load(); }, 20000);   // Claude's replies appear without a reload
+</script>
+</body>
+</html>

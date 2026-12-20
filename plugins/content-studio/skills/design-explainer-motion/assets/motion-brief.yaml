@@ -1,0 +1,16 @@
+beat_id: ""
+script_ref: ""
+viewer_takeaway: ""
+visual_invariant: ""
+changing_variable: ""
+causal_transformation: ""
+result: ""
+evidence_classification:
+  authentic: []
+  recreated: []
+  generated: []
+  illustrative: []
+emotional_job: ""
+format_targets:
+  - "16:9"
+review_state: "draft"

@@ -1,0 +1,16 @@
+{
+  "_note": "Example episode style for social images. Paths are relative to this file's folder (publish/social/build/).",
+  "paper": "#fbf8f1",
+  "dots": "#cfc8ba",
+  "ink": "#1d1b18",
+  "muted": "#3a3732",
+  "accent": "#0e7c88",
+  "highlight": "#d7f27a",
+  "blocked": "#b42318",
+  "uppercase": true,
+  "font_path": "../../../assets/motion/<page>/assets/vendor/ArchitectsDaughter.woff2",
+  "object_dirs": {"set": "../../../assets/motion/object-set-v1"},
+  "caption_bg": "#fbf8f1",
+  "caption_ink": "#1d1b18",
+  "caption_font_path": "../../../../../../tools/editing/legacy/remotion/public/fonts/Inter-Variable.ttf"
+}

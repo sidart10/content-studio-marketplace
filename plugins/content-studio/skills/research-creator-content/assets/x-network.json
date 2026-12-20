@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-10-17",
+  "source": "Picked from the 494 accounts Sid follows on X (collect_x_network.py following), 2026-10-17. Discovery voices, not watchlist identities.",
+  "pages_per_account": 2,
+  "days": 14,
+  "accounts": [
+    {
+      "handle": "waiting4_asi",
+      "group": "creators"
+    },
+    {
+      "handle": "rowancheung",
+      "group": "creators"
+    },
+    {
+      "handle": "mattpocockuk",
+      "group": "creators"
+    },
+    {
+      "handle": "mckaywrigley",
+      "group": "creators"
+    },
+    {
+      "handle": "tom_doerr",
+      "group": "creators"
+    },
+    {
+      "handle": "kimmonismus",
+      "group": "creators"
+    },
+    {
+      "handle": "TomFrankly",
+      "group": "creators"
+    },
+    {
+      "handle": "PawelHuryn",
+      "group": "pm_and_product"
+    },
+    {
+      "handle": "_avichawla",
+      "group": "creators"
+    },
+    {
+      "handle": "emmasteuer1",
+      "group": "creators"
+    },
+    {
+      "handle": "DaveShapi",
+      "group": "creators"
+    },
+    {
+      "handle": "gregisenberg",
+      "group": "creators"
+    },
+    {
+      "handle": "steipete",
+      "group": "creators"
+    },
+    {
+      "handle": "skirano",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "aaditsh",
+      "group": "creators"
+    },
+    {
+      "handle": "Mrwhosetheboss",
+      "group": "creators"
+    },
+    {
+      "handle": "FarzaTV",
+      "group": "creators"
+    },
+    {
+      "handle": "aparnadhinak",
+      "group": "pm_and_product"
+    },
+    {
+      "handle": "kavirkaycee",
+      "group": "pm_and_product"
+    },
+    {
+      "handle": "theaiexchange",
+      "group": "creators"
+    },
+    {
+      "handle": "thedankoe",
+      "group": "creators"
+    },
+    {
+      "handle": "AliAbdaal",
+      "group": "creators"
+    },
+    {
+      "handle": "ColinandSamir",
+      "group": "creators"
+    },
+    {
+      "handle": "NickWK",
+      "group": "creators"
+    },
+    {
+      "handle": "bcherny",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "thsottiaux",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "edwinarbus",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "claudeai",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "AnthropicAI",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "OpenAI",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "cursor_ai",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "huggingface",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "sama",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "gdb",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "DarioAmodei",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "garrytan",
+      "group": "pm_and_product"
+    },
+    {
+      "handle": "nikitabier",
+      "group": "pm_and_product"
+    },
+    {
+      "handle": "ryolu_",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "stephsmithio",
+      "group": "pm_and_product"
+    },
+    {
+      "handle": "dwarkesh_sp",
+      "group": "creators"
+    },
+    {
+      "handle": "_mohansolo",
+      "group": "builders_at_labs"
+    },
+    {
+      "handle": "IndyDevDan",
+      "group": "creators"
+    },
+    {
+      "handle": "AlexFinn",
+      "group": "creators"
+    },
+    {
+      "handle": "mreflow",
+      "group": "creators"
+    },
+    {
+      "handle": "mattshumer_",
+      "group": "creators"
+    }
+  ]
+}

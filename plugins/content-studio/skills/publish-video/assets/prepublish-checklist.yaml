@@ -1,0 +1,59 @@
+# Pre-publish checklist template. Copy per video with:
+#   python3 scripts/prepublish_check.py init <VID-project>
+# Each item: owner (agent | sid), status (todo | drafted | done | na), value, evidence, sid_said.
+# The publish gate passes only when every item is done or na. A done item owned by Sid
+# needs sid_said (his exact words). An na item needs a note saying why.
+# Field meanings and YouTube's rules: ../references/prepublish-checklist.md
+# Channel-level items (handle, banner, links, upload defaults, Home tab...) live in
+# `<content-area>/channel-prepublish.yaml`; channel.* entries here are ignored by the publish gate.
+schema_version: 1
+video: null
+master: null          # exact upload file, path relative to the project
+master_sha256: null
+sections:
+  master:
+    - {id: full_watch, owner: sid, label: "Sid watched the final master end to end", status: todo}
+    - {id: master_matches_manifest, owner: agent, label: "Upload file is the exports/master publish-master (promote_master.py) and its hash matches render_outputs", status: todo}
+    - {id: loudness, owner: agent, label: "-14 LUFS integrated, true peak at or below -1 dBTP", status: todo}
+    - {id: flash_and_black_scan, owner: agent, label: "No stray flashes, black frames or A-roll blips", status: todo}
+    - {id: captions_match_master, owner: agent, label: "Caption file timed to this master", status: todo}
+    - {id: chapters_valid, owner: agent, label: "Chapters start at 0:00, at least 3, each 10 s or longer, ascending", status: todo}
+  facts_and_rights:
+    - {id: claims_checked, owner: agent, label: "On-screen numbers and product claims checked against first-party pages", status: todo}
+    - {id: links_live, owner: agent, label: "Every description link opens and says what we claim", status: todo}
+    - {id: music_licence, owner: agent, label: "Every music track's licence read in its library; attribution line if required", status: todo}
+    - {id: third_party_media, owner: agent, label: "Screenshots, logos and quoted material are commentary use and credited", status: todo}
+    - {id: privacy_scan, owner: agent, label: "No private data, work accounts, emails or employer names on screen", status: todo}
+  studio_details:
+    - {id: title, owner: sid, label: "Upload title (Test & Compare lead)", status: todo}
+    - {id: description, owner: sid, label: "Description: opening, what you'll learn, links, credits, chapters, CTA", status: todo}
+    - {id: thumbnail, owner: sid, label: "Upload thumbnail (Test & Compare slot A)", status: todo}
+    - {id: playlist, owner: sid, label: "Playlist", status: todo}
+    - {id: audience, owner: agent, label: "Audience: made for kids yes/no", status: todo}
+    - {id: age_restriction, owner: agent, label: "Age restriction", status: todo}
+    - {id: paid_promotion, owner: sid, label: "Paid promotion / sponsorship disclosure", status: todo}
+    - {id: altered_content, owner: agent, label: "Altered or synthetic content disclosure", status: todo}
+    - {id: automatic_chapters, owner: agent, label: "Automatic chapters off when manual chapters are in the description", status: todo}
+    - {id: featured_places, owner: agent, label: "Featured places / automatic concepts", status: todo}
+    - {id: tags, owner: agent, label: "Tags (minor signal; spellings and the channel name)", status: todo}
+    - {id: language, owner: agent, label: "Video language and title/description language", status: todo}
+    - {id: caption_certification, owner: agent, label: "Caption certification", status: todo}
+    - {id: recording_date_location, owner: agent, label: "Recording date and location", status: todo}
+    - {id: licence_and_distribution, owner: agent, label: "Licence (Standard YouTube), embedding allowed", status: todo}
+    - {id: shorts_remixing, owner: agent, label: "Shorts remixing", status: todo}
+    - {id: category, owner: agent, label: "Category", status: todo}
+    - {id: comments, owner: sid, label: "Comments on/off, moderation level, sort order", status: todo}
+    - {id: show_likes, owner: agent, label: "Show like count", status: todo}
+    - {id: captions_uploaded, owner: agent, label: "Subtitles file to upload", status: todo}
+    - {id: end_screen, owner: agent, label: "End screen elements matched to the drawn frames", status: todo}
+    - {id: cards, owner: sid, label: "Info cards (optional)", status: todo}
+    - {id: visibility_and_time, owner: sid, label: "Visibility, publish date and time; \"Set as instant Premiere\" unticked unless wanted", status: todo}
+  test_and_compare:
+    - {id: title_test, owner: sid, label: "Title test variants loaded in Studio", status: todo}
+    - {id: thumbnail_test_loaded, owner: sid, label: "All 3 thumbnails (or 3 title+thumbnail pairs) loaded in Test & Compare", status: todo}
+  launch:
+    - {id: pinned_comment, owner: sid, label: "Pinned comment text", status: todo}
+    - {id: community_post, owner: sid, label: "Launch community post (after the video is live)", status: todo}
+    - {id: social_posts, owner: sid, label: "Social package reviewed, links planned", status: todo}
+    - {id: shorts_plan, owner: sid, label: "Shorts cut from the final master, or skipped", status: todo}
+    - {id: measurement_scheduled, owner: agent, label: "24h / 7d / 28d checkpoints: covered by the daily post check sweep (checkpoints_due.py), no per-post task", status: todo}

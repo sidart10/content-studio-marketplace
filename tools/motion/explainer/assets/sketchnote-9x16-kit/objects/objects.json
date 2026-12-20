@@ -1,0 +1,83 @@
+{
+  "kit": "sketchnote-starter-v1",
+  "note": "Neutral first-party geometric starter objects generated locally with Pillow under CC0-1.0. No third-party or private-project imagery.",
+  "objects": {
+    "card-note": {
+      "file": "objects/card-note.png",
+      "size": [
+        840,
+        840
+      ],
+      "use": "Blank sticky note card for short callouts or caveats.",
+      "made": "First-party neutral geometric vector-style PNG rendered with Pillow (rounded rectangle with folded corner and top tape tab)",
+      "licence": "CC0-1.0 (first-party procedural graphic)",
+      "sha256": "274bcbf87e14c6e7235ca20d29f26e14ddceb3b5d06fecf0523c4635e5970e2a"
+    },
+    "badge-circle": {
+      "file": "objects/badge-circle.png",
+      "size": [
+        800,
+        800
+      ],
+      "use": "Circular medallion placeholder for topics, labels, or checkpoints.",
+      "made": "First-party neutral geometric vector-style PNG rendered with Pillow (concentric outlined circles)",
+      "licence": "CC0-1.0 (first-party procedural graphic)",
+      "sha256": "2460a9f1f6272b572a201e2cfca6550daf073f1852d1b86245e39d31ff4cc6f5"
+    },
+    "chip-icon": {
+      "file": "objects/chip-icon.png",
+      "size": [
+        840,
+        840
+      ],
+      "use": "Neutral processor chip representing a model, system, or engine.",
+      "made": "First-party neutral geometric vector-style PNG rendered with Pillow (rounded squares with symmetric pins)",
+      "licence": "CC0-1.0 (first-party procedural graphic)",
+      "sha256": "444125f9d4d28957feeeb34c4cdc431deaae81981d96f3be86e95c7378887531"
+    },
+    "device-frame": {
+      "file": "objects/device-frame.png",
+      "size": [
+        560,
+        1040
+      ],
+      "use": "Blank vertical device silhouette for UI overlays and app states.",
+      "made": "First-party neutral geometric vector-style PNG rendered with Pillow (rounded chassis with inner screen)",
+      "licence": "CC0-1.0 (first-party procedural graphic)",
+      "sha256": "f9bfe8eb1d07f12d472edbb8bf91ef25798e4a0ed012b7a1a3012bd32fdc5553"
+    },
+    "lock-icon": {
+      "file": "objects/lock-icon.png",
+      "size": [
+        720,
+        920
+      ],
+      "use": "Neutral padlock representing privacy, locks, gates, or verification.",
+      "made": "First-party neutral geometric vector-style PNG rendered with Pillow (geometric shackle and padlock body)",
+      "licence": "CC0-1.0 (first-party procedural graphic)",
+      "sha256": "27c7c4df4ecb0487582fb886798b36871667971744c8ecf3021b028a7fc1f538"
+    },
+    "magnifier-icon": {
+      "file": "objects/magnifier-icon.png",
+      "size": [
+        820,
+        820
+      ],
+      "use": "Neutral magnifying glass representing inspection, review, or search.",
+      "made": "First-party neutral geometric vector-style PNG rendered with Pillow (lens ring with angled handle)",
+      "licence": "CC0-1.0 (first-party procedural graphic)",
+      "sha256": "9ea31f803210c30498278336f5adde172b13d4f3ae2719a010f9acf7eeb81d75"
+    },
+    "timer-icon": {
+      "file": "objects/timer-icon.png",
+      "size": [
+        760,
+        880
+      ],
+      "use": "Neutral timer representing duration, pacing, or latency.",
+      "made": "First-party neutral geometric vector-style PNG rendered with Pillow (circular dial with tick marks and hands)",
+      "licence": "CC0-1.0 (first-party procedural graphic)",
+      "sha256": "faff26dab1becb34d6ee4c6b8fd9d150a81117f0510d3a09145828f897dc05d0"
+    }
+  }
+}

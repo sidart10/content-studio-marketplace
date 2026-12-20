@@ -1,0 +1,48 @@
+{
+  "name": "content-studio",
+  "version": "0.1.0",
+  "description": "Cross-harness AI content production studio: 52 skills and 7 critic/writer agents for research, scripting, HyperFrames motion graphics, FFmpeg editing, thumbnails, social posts, BYOK generation & publishing, and optional Cloudflare companions.",
+  "author": {
+    "name": "Content Studio Contributors",
+    "url": "https://github.com/sidart10/content-studio-marketplace"
+  },
+  "homepage": "https://github.com/sidart10/content-studio-marketplace",
+  "repository": "https://github.com/sidart10/content-studio-marketplace",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "content",
+    "youtube",
+    "shorts",
+    "writing",
+    "scripts",
+    "motion",
+    "hyperframes",
+    "ffmpeg",
+    "social",
+    "editorial"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "Content Studio",
+    "shortDescription": "Plan, script, animate, edit, review, and publish content",
+    "longDescription": "Cross-harness AI content production studio: 52 skills and 7 critic/writer agents for research, scripting, HyperFrames motion graphics, FFmpeg editing, thumbnails, social posts, BYOK generation & publishing, and optional Cloudflare companions.",
+    "developerName": "Content Studio Contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Set up Content Studio in this folder and show what runs locally vs. with BYO API keys.",
+      "Run studio-doctor and show which local tools and optional keys are ready.",
+      "Start a Short project, draft a 45-second script in my voice, and plan 9:16 beats."
+    ],
+    "websiteURL": "https://github.com/sidart10/content-studio-marketplace",
+    "supportURL": "https://github.com/sidart10/content-studio-marketplace/issues",
+    "brandColor": "#FF5A1F",
+    "logo": "./assets/icon.png",
+    "screenshots": []
+  }
+}

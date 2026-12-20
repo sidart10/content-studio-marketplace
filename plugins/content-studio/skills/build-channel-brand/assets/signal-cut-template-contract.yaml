@@ -1,0 +1,77 @@
+schema_version: 1
+system: signal-cut
+status: implemented_approval_owned_by_channel_registry
+owner_skill: build-channel-brand
+renderer_owner: produce-video-assets
+purpose: Reusable channel bookends whose identity and styling resolve from the pinned design profile.
+
+separation_rule: >-
+  The sting, chapter transition, and end screen are three independent video
+  templates. A combined sequence may be rendered only as a review reel and
+  must never be presented as the deliverable.
+
+shared_inputs:
+  displayName:
+    type: string
+    default_from: design_system.identity.creator_name
+    max_characters: 32
+  reducedMotion:
+    type: boolean
+    default: false
+  showGuides:
+    type: boolean
+    default: false
+
+templates:
+  sting:
+    asset_id: VD-001
+    composition_ids:
+      landscape: SignalCut-Sting-16x9
+      portrait: SignalCut-Sting-9x16
+    duration_frames: 72
+    fps: 30
+    narrative_job: Short channel identity punctuation after the cold open.
+    editable_inputs: [displayName, reducedMotion, showGuides]
+
+  chapter:
+    asset_id: VD-001
+    composition_ids:
+      landscape: SignalCut-Chapter-16x9
+      portrait: SignalCut-Chapter-9x16
+    duration_frames: 36
+    fps: 30
+    narrative_job: Topic-change card placed only where the script changes chapters.
+    editable_inputs: [displayName, chapterTitle, reducedMotion, showGuides]
+    inputs:
+      chapterTitle:
+        type: string
+        default: The hidden instructions
+        max_characters: 48
+
+  end-screen:
+    asset_id: VD-006
+    composition_ids:
+      landscape: SignalCut-EndScreen-16x9
+      portrait: SignalCut-EndScreen-9x16
+    duration_frames: 450
+    fps: 30
+    narrative_job: YouTube end-screen background with protected recommendation targets.
+    editable_inputs: [displayName, nextVideoTitle, reducedMotion, showGuides]
+    inputs:
+      nextVideoTitle:
+        type: string
+        default: How AI tools reshape the same model
+        max_characters: 64
+
+review_reel:
+  composition_id: null
+  generation: scripts/render-brand-review.py concatenates the explicit review plan; legacy SignalCutSystemProof is not registered in the active runtime
+  status: review-only
+  may_ship_as_video_asset: false
+
+quality_gates:
+  - Render and review all three templates independently.
+  - Preserve YouTube target safe zones in the end-screen template.
+  - Verify 16:9, 9:16, and reduced-motion variants before lock.
+  - Replace text through typed inputs; do not fork the composition for each episode.
+  - Pair sound at the point of visual consequence and audition against speech.

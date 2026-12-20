@@ -1,0 +1,18 @@
+{
+  "_note": "Carousel copy spec (carousel.md). Words only: no colours, fonts or positions. Up to 3 lines per slide, a worked example counts as one. 2-10 images in all (cover + slides + close). One alt sentence per image, cover first. 'object' is optional: '<object_dirs name>/<file>' from the style (mochi/check.png).",
+  "cover": {"claim": "Your agent saying done isn't proof it's done", "key": "proof", "kick": "working with agents", "prompt": "swipe for what a check looks like"},
+  "slides": [
+    {"title": "Ask for the sources", "key": "sources", "lines": ["The links it actually read, not a summary."], "example": "research: done\nsources: 3 links"},
+    {"title": "Ask for the changed lines", "lines": ["The exact lines it edited, not 'updated the file'."], "object": "mochi/edit.png"},
+    {"title": "Ask for the passing tests", "lines": ["The test run, not 'should work now'."]}
+  ],
+  "close": {"line": "Make it show its work before you trust done.", "key": "show its work", "keyword": null, "where": "full video on my channel"},
+  "alt": [
+    "Cover: your agent saying done isn't proof it's done.",
+    "Slide 2: ask for the sources, with a note reading research done, sources 3 links.",
+    "Slide 3: ask for the changed lines, with a pencil sticker.",
+    "Slide 4: ask for the passing tests.",
+    "Closing slide: make it show its work before you trust done."
+  ],
+  "allow_dense": null
+}

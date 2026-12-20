@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "project": "VID-2026-11-fixture",
+  "short_id": "pass-visual-ideas",
+  "script_ref": {
+    "path": "short-script.sample.json",
+    "locked_version": "v1",
+    "sha256": ""
+  },
+  "visual_style": "documentary",
+  "lane": "demo",
+  "lane_override_note": "",
+  "target_coverage_pct": 70,
+  "runtime_s": 30,
+  "timing_source": "narration",
+  "max_static_s": 4.0,
+  "cut_ready": false,
+  "hook_on_screen_reason": "",
+  "close_on_screen_reason": "",
+  "approval": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": "",
+    "note": ""
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "start_s": 0,
+      "end_s": 3,
+      "layout": "full-face",
+      "scene_job": null,
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Hook on face",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": []
+    },
+    {
+      "beat_id": "B2",
+      "start_s": 3,
+      "end_s": 7,
+      "layout": "full-graphic-page",
+      "scene_job": null,
+      "source_owner": "make-motion-graphics",
+      "asset_id": "m-atlas",
+      "description": "Series atlas opens",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        5
+      ],
+      "visual_idea": {
+        "picture_sentence": "The series atlas unfolds and one empty pin drops on 'agent'",
+        "verb": "unfolds",
+        "device": "light-up route on the map (8)",
+        "sound_off_read": "There is a map and this Short is one stop on it",
+        "candidates": [],
+        "state_changes_s": [
+          5
+        ]
+      }
+    },
+    {
+      "beat_id": "B3",
+      "start_s": 7,
+      "end_s": 13,
+      "layout": "full-graphic-page",
+      "scene_job": null,
+      "source_owner": "make-motion-graphics",
+      "asset_id": "m-slot",
+      "description": "The model only writes text",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        10
+      ],
+      "visual_idea": {
+        "picture_sentence": "A typed slip pokes out of a sealed room's mail slot and a hand outside carries it off",
+        "verb": "passes",
+        "device": "note under the door (4)",
+        "sound_off_read": "The thing inside can only pass notes; someone else acts",
+        "candidates": [],
+        "state_changes_s": [
+          10
+        ]
+      }
+    },
+    {
+      "beat_id": "B4",
+      "start_s": 13,
+      "end_s": 18,
+      "layout": "full-graphic-page",
+      "scene_job": null,
+      "source_owner": "make-motion-graphics",
+      "asset_id": "m-tube",
+      "description": "The harness runs the tool",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        15.5
+      ],
+      "visual_idea": {
+        "picture_sentence": "A canister thwumps up a brass tube and comes back down holding a typed sheet",
+        "verb": "runs",
+        "device": "pneumatic tube (2)",
+        "sound_off_read": "A request goes out and a different thing comes back",
+        "candidates": [
+          "A switchboard operator patches a cord into the Files jack",
+          "Out goes a small slip, back comes a fat stapled stack",
+          "A conveyor stamps the slip at each station"
+        ],
+        "state_changes_s": [
+          15.5
+        ],
+        "hero": true
+      }
+    },
+    {
+      "beat_id": "B5",
+      "start_s": 18,
+      "end_s": 23,
+      "layout": "full-screen",
+      "scene_job": null,
+      "source_owner": "gather-broll",
+      "asset_id": "s-trace",
+      "description": "The real trace",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [
+        20.5
+      ],
+      "visual_idea": {
+        "picture_sentence": "The real Gmail compose window fills in and a stamp slams SENT",
+        "verb": "sends",
+        "device": "stamp / verdict (17)",
+        "sound_off_read": "The email really went out",
+        "candidates": [],
+        "state_changes_s": [
+          20.5
+        ]
+      }
+    },
+    {
+      "beat_id": "B6",
+      "start_s": 23,
+      "end_s": 26,
+      "layout": "full-graphic-page",
+      "scene_job": null,
+      "source_owner": "make-motion-graphics",
+      "asset_id": "m-atlas",
+      "description": "Pull back to the atlas",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": [],
+      "visual_idea": {
+        "picture_sentence": "The camera pulls back and the path we followed is drawn in ink across the atlas, three stops lit",
+        "verb": "pulls back",
+        "device": "ladder: instance, then pattern (24)",
+        "sound_off_read": "The one example was the general shape all along",
+        "candidates": [],
+        "state_changes_s": []
+      }
+    },
+    {
+      "beat_id": "B7",
+      "start_s": 26,
+      "end_s": 30,
+      "layout": "full-face",
+      "scene_job": null,
+      "source_owner": "make-avatar-video",
+      "asset_id": "av-01",
+      "description": "Close on face",
+      "on_screen_text": "",
+      "text_box": null,
+      "captions": null,
+      "visual_changes_s": []
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "av-01",
+      "kind": "avatar",
+      "owner_skill": "make-avatar-video",
+      "brief": "Sid twin, portrait framing",
+      "status": "ready"
+    },
+    {
+      "asset_id": "m-atlas",
+      "kind": "motion",
+      "owner_skill": "make-motion-graphics",
+      "brief": "Series atlas, the hub: opens B2, returns B6",
+      "status": "ready"
+    },
+    {
+      "asset_id": "m-slot",
+      "kind": "motion",
+      "owner_skill": "make-motion-graphics",
+      "brief": "Sealed paper room with a mail slot",
+      "status": "ready"
+    },
+    {
+      "asset_id": "m-tube",
+      "kind": "motion",
+      "owner_skill": "make-motion-graphics",
+      "brief": "Pneumatic tube round trip",
+      "status": "ready"
+    },
+    {
+      "asset_id": "s-trace",
+      "kind": "screen_recording",
+      "owner_skill": "gather-broll",
+      "brief": "Demo trace in the desktop app",
+      "status": "briefed"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "content-studio-marketplace",
+  "version": "0.1.0",
+  "description": "Flagship Content Studio plugin and multi-harness adapters for AI coding agents",
+  "type": "module",
+  "main": ".opencode/plugins/content-studio.js",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/sidart10/content-studio-marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sidart10/content-studio-marketplace.git"
+  },
+  "keywords": [
+    "pi-package",
+    "content-studio",
+    "skills",
+    "youtube",
+    "shorts",
+    "motion-graphics",
+    "video-editing",
+    "workflow"
+  ],
+  "pi": {
+    "extensions": [
+      "./.pi/extensions/content-studio.ts"
+    ],
+    "skills": [
+      "./plugins/content-studio/skills"
+    ]
+  }
+}

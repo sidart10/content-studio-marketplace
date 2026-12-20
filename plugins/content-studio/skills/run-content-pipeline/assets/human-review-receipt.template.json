@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "review_id": "review-<artifact>-<date>",
+  "rubric": "script",
+  "rubric_sha256": "<sha256-of-evals-human-rubrics-json>",
+  "artifact_id": "<stable-artifact-id>",
+  "artifact_sha256": "<sha256-of-exact-reviewed-artifact>",
+  "reviewer": {
+    "type": "human",
+    "name": "Sid"
+  },
+  "reviewed_at": "<iso-8601-timestamp>",
+  "decision": "approved",
+  "criteria": [
+    {
+      "id": "<criterion-id-from-selected-rubric>",
+      "verdict": "pass",
+      "evidence": "<specific-observation-in-the-reviewed-artifact>"
+    }
+  ]
+}

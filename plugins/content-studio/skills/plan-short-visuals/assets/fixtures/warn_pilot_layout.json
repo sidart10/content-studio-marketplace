@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "VID-2026-10-fixture",
+  "short_id": "warn-pilot-layout",
+  "lane": "demo",
+  "lane_override_note": "",
+  "target_coverage_pct": 70,
+  "runtime_s": 12,
+  "timing_source": "narration",
+  "max_static_s": 4.0,
+  "hook_on_screen_reason": "Hook is a sketchnote page that carries its own labels (pilot pattern)",
+  "close_on_screen_reason": "",
+  "beats": [
+    {"beat_id": "B1", "visual_idea": {"picture_sentence": "Hook page with its own verdict labels; captions left on by mistake", "verb": "shows", "device": "visual anchor", "sound_off_read": "Hook page with its own verdict labels; captions left on by mistake", "candidates": []}, "start_s": 0, "end_s": 3.6, "layout": "full-graphic-page", "source_owner": "design-explainer-motion", "asset_id": "sk-01",
+     "description": "Hook page with its own verdict labels; captions left on by mistake", "on_screen_text": "11 FAILED / 1 CAME CLOSE", "text_box": null, "visual_changes_s": [1.2, 2.4]},
+    {"beat_id": "B2", "visual_idea": {"picture_sentence": "Second page, captions off", "verb": "shows", "device": "visual anchor", "sound_off_read": "Second page, captions off", "candidates": []}, "start_s": 3.6, "end_s": 7.2, "layout": "full-graphic-page", "source_owner": "design-explainer-motion", "asset_id": "sk-02",
+     "description": "Second page, captions off", "on_screen_text": "ALL IN", "text_box": null, "captions": "none", "visual_changes_s": [5.0]},
+    {"beat_id": "B3", "start_s": 7.2, "end_s": 9.6, "layout": "broll-full-bleed", "source_owner": "gather-broll", "asset_id": "off-01",
+     "description": "Credit line placed where the captions go", "on_screen_text": "Source: official demo", "text_box": [150, 1400, 700, 1470], "visual_changes_s": []},
+    {"beat_id": "B4", "visual_idea": {"picture_sentence": "Top panel over the twin, seam captions at y 880", "verb": "shows", "device": "visual anchor", "sound_off_read": "Top panel over the twin, seam captions at y 880", "candidates": []}, "start_s": 9.6, "end_s": 12, "layout": "split-graphic-face", "source_owner": "design-explainer-motion", "asset_id": "sk-03",
+     "description": "Top panel over the twin, seam captions at y 880", "on_screen_text": "", "text_box": null, "visual_changes_s": [10.8]}
+  ],
+  "assets": [
+    {"asset_id": "sk-01", "kind": "sketchnote_page", "owner_skill": "design-explainer-motion", "brief": "Hook page", "status": "planned"},
+    {"asset_id": "sk-02", "kind": "sketchnote_page", "owner_skill": "design-explainer-motion", "brief": "Second page", "status": "planned"},
+    {"asset_id": "sk-03", "kind": "sketchnote_page", "owner_skill": "design-explainer-motion", "brief": "Top panel", "status": "planned"},
+    {"asset_id": "off-01", "kind": "official_footage", "owner_skill": "gather-broll", "brief": "Official demo clip", "status": "planned"}
+  ]
+}

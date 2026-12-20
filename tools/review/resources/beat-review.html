@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video editor · __TITLE__</title>
+<style>
+/* @kit */
+  body { font-size:14px; line-height:1.45; padding:0; }
+  header { display:flex; align-items:baseline; gap:14px; padding:14px 22px 6px; flex-wrap:wrap; }
+  header h1 { margin:0; } header span { color:var(--quiet); font-size:13px; } header select { padding:6px 30px 6px 10px; font-size:13px; }
+  body { padding-left:max(0px, env(safe-area-inset-left, 0px)); padding-right:max(0px, env(safe-area-inset-right, 0px)); }
+  .warn { margin:6px 22px; padding:8px 12px; background:var(--warn-soft); color:var(--warn); border-radius:var(--r-sm); display:none; }
+  main { display:grid; grid-template-columns:minmax(300px, 420px) minmax(0,1fr); gap:16px; padding:8px 22px 22px; align-items:start; }
+  @media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
+  main > .card { padding:0; display:block; min-width:0; }
+  .stage { position:relative; background:var(--screen); }
+  video { width:100%; max-height:66vh; background:var(--screen); display:block; }
+  #vprev { display:none; }
+  .stage.before #v { display:none; } .stage.before #vprev { display:block; }
+  .flag { position:absolute; top:8px; left:8px; display:none; } .stage.before .flag { display:inline-block; }
+  .bar { display:flex; align-items:center; gap:8px; padding:8px 12px; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .bar b { font-variant-numeric:tabular-nums; } .bar .grow { flex:1; } .bar .now { color:var(--quiet); font-size:12.5px; }
+  .btn.sm { padding:7px 9px; font-size:11px; }
+  /* the strip: one block per beat, as wide as it is long */
+  #strip { position:relative; display:flex; height:44px; border-top:1px solid var(--line); cursor:pointer; user-select:none; }
+  .sb { position:relative; min-width:0; border-right:1px solid var(--bg); background:var(--line); color:var(--quiet); font:600 10px/1 var(--f-body); padding:16px 0 0 3px; overflow:hidden; }
+  .sb.job-source { background:var(--line-strong); color:var(--ink); } .sb.job-presenter { background:var(--look-soft); color:var(--look); }
+  .sb.job-compare { background:var(--good-soft); color:var(--good); } .sb.job-change { background:var(--warn-soft); color:var(--warn); }
+  .sb.changed { box-shadow:inset 0 3px 0 var(--accent); } .sb.sel { outline:1px solid var(--ink); outline-offset:-1px; color:var(--ink); }
+  .sb.noted::after { content:""; position:absolute; right:3px; top:7px; width:6px; height:6px; background:var(--bad); }
+  .cue { position:absolute; bottom:0; width:2px; height:9px; background:var(--ink); pointer-events:none; }
+  #play { position:absolute; top:0; bottom:0; width:2px; background:var(--accent); pointer-events:none; z-index:2; }
+  .legend { padding:8px 12px; border-top:1px solid var(--line); }
+  /* right side */
+  main > .card.side { display:grid; grid-template-rows:auto minmax(0,1fr) auto; height:calc(100vh - 110px); min-height:420px; position:sticky; top:8px; }
+  @media (max-width:900px) { main > .card.side { position:static; height:70vh; } }
+  .side .toolbar { padding:12px 14px 0; border-bottom:1px solid var(--line); }
+  #panel { overflow:auto; }
+  .rowb { display:grid; grid-template-columns:38px 62px minmax(0,1fr) auto; gap:10px; align-items:start; padding:9px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .rowb:hover { background:var(--field); } .rowb.sel { background:var(--field); box-shadow:inset 2px 0 0 var(--accent); }
+  .rowb .n { font:600 12px var(--f-body); color:var(--quiet); } .rowb .t { font-variant-numeric:tabular-nums; color:var(--quiet); font-size:12.5px; }
+  .rowb .txt { min-width:0; } .rowb .sub { color:var(--quiet); font-size:12px; margin-top:2px; }
+  .chg { color:var(--accent); font-size:12px; margin-top:2px; }
+  .acts { display:flex; gap:4px; }
+  .entry { padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; } .entry .meta { margin-bottom:2px; }
+  .entry .how { color:var(--quiet); font-size:12.5px; margin-top:3px; }
+  .alts { display:none; margin-top:6px; gap:4px; flex-wrap:wrap; } .alts.on { display:flex; }
+  .pad { padding:14px; color:var(--quiet); }
+  .form { display:none; padding:10px 14px; gap:8px; border-top:1px solid var(--line-strong); }
+  .form.on { display:grid; } .form .when { color:var(--quiet); font-size:12.5px; }
+  .form .line { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #state { font-size:12.5px; color:var(--quiet); } #state.bad { color:var(--bad); } #state.good { color:var(--good); }
+  .help { color:var(--quiet); font-size:12px; padding:8px 22px 20px; }
+</style>
+</head>
+<body>
+<header><h1>Video editor</h1><span id="sub" class="meta">__TITLE__</span><select id="which" hidden aria-label="Which cut"></select><span id="sync" class="meta"></span></header>
+<div class="warn" id="warn"></div>
+<main>
+  <section class="card">
+    <div class="stage" id="stage">
+      <video id="v" controls preload="metadata" playsinline></video>
+      <video id="vprev" controls preload="metadata" playsinline></video>
+      <span class="tag warn flag" id="flag">Before</span>
+    </div>
+    <div class="bar">
+      <b id="clock">0:00.00</b><span class="now" id="now"></span><span class="grow"></span>
+      <button class="btn sm" id="playBeat" title="Enter">Play beat</button>
+      <button class="btn sm" id="loopBtn" aria-pressed="false">Loop beat</button>
+      <button class="btn sm" id="beforeBtn" aria-pressed="false" disabled>Before</button>
+      <button class="btn sm primary" id="noteBtn" title="M">Note</button>
+    </div>
+    <div id="strip"><div id="play"></div></div>
+    <div class="legend"><span><i style="--c:var(--accent)"></i>changed last round</span><span><i style="--c:var(--bad)"></i>open note</span><span><i style="--c:var(--ink)"></i>sound cue</span></div>
+  </section>
+  <section class="card side">
+    <div class="toolbar" id="tabs"></div>
+    <div id="panel"></div>
+    <div class="form" id="form">
+      <div class="when" id="when"></div>
+      <textarea id="said" placeholder="What should change here, in your words"></textarea>
+      <div class="line"><button class="btn sm primary" id="save">Save note</button><button class="btn sm" id="cancel">Cancel</button><span id="state"></span></div>
+    </div>
+  </section>
+</main>
+<p class="help"><kbd>Space</kbd> play/pause · <kbd>↑</kbd>/<kbd>↓</kbd> previous/next beat · <kbd>Enter</kbd> play the beat · <kbd>J</kbd>/<kbd>L</kbd> 5 s ·
+  <kbd>,</kbd>/<kbd>.</kbd> one frame · <kbd>M</kbd> note on the beat under the playhead · <kbd>B</kbd> before/after. Notes are saved with the beat they are on; Claude works them from there and re-renders only those beats.</p>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const v = $('v'), vp = $('vprev');
+let D = null, tab = 'beats', sel = 0, loop = false, before = false, target = null;
+const KEEP = 'beat-review-draft';
+const fmt = t => { if (t == null || isNaN(t)) return '–'; const m = Math.floor(t / 60), s = t - 60 * m; return `${m}:${s.toFixed(2).padStart(5, '0')}`; };
+const toast = msg => { const e = $('toast'); e.textContent = msg; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 2600); };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const reviewToken = () => document.querySelector('meta[name="review-token"]')?.content || '';
+const postHeaders = () => { const h = {'Content-Type': 'application/json'}; const t = reviewToken(); if (t) h['X-Review-Token'] = t; return h; };
+const openNotes = b => D.notes.filter(n => n.beat === b.id && !['verified', 'wontfix', 'done'].includes(n.status));
+const beatAt = t => { const i = D.beats.findIndex(b => t >= b.start - 1e-3 && t < b.end); return i < 0 ? D.beats.length - 1 : i; };
+const cur = () => before ? vp : v;
+/* One page, two homes (like Crate): on the Mac it reads the local server; on claude.ai it reads the artifact
+   database (collection "reviews", one document per cut) and plays the small uploaded copy of the cut. Notes made
+   there are saved to the "notes" collection, and Claude moves them into the project's notes ledger. */
+const ONLINE = !['127.0.0.1', 'localhost'].includes(location.hostname);
+let db = null, REVIEWS = {}, PENDING = [], which = null;
+const soundUrl = s => ONLINE ? (D.sound_urls || {})[s] : '/sound?s=' + encodeURIComponent(s);
+
+async function boot() {
+  if (!ONLINE) return load();
+  const sub = $('sub'); sub.textContent = 'Loading…';
+  const timer = setTimeout(() => { if (!D) sub.textContent = 'Could not load the cuts. Open this page signed in to claude.ai.'; }, 10000);
+  db = await window.claude?.use?.('db') ?? null;
+  if (!db) { clearTimeout(timer); sub.textContent = 'Could not reach the saved cuts. Open this page signed in to claude.ai.'; return; }
+  try { which = localStorage.getItem('beat-review-which'); } catch (e) {}
+  db.collection('reviews').onSnapshot(snap => { clearTimeout(timer);
+    REVIEWS = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+    // The picker lists only each video's newest version (Sid, 2026-11-12: "only the latest video versions"); older
+    // versions stay in the database, so their notes and the Before view still work.
+    const vn = id => parseInt(String(REVIEWS[id].version || '').replace(/\D/g, '')) || 0;
+    const newest = {};
+    Object.keys(REVIEWS).forEach(id => { const p = REVIEWS[id].project || id, o = newest[p];
+      if (!o || vn(id) > vn(o) || (vn(id) === vn(o) && String(REVIEWS[id].updated || '') > String(REVIEWS[o].updated || ''))) newest[p] = id; });
+    const ids = Object.values(newest).sort((a, b) => (REVIEWS[a].order ?? 1e9) - (REVIEWS[b].order ?? 1e9) || String(REVIEWS[b].updated || '').localeCompare(String(REVIEWS[a].updated || '')));   // series order first (doc "order"), then newest
+    if (!ids.length) { sub.textContent = 'No cuts here yet. Ask Claude to add a Short to video editor.'; return; }
+    if (which && REVIEWS[which] && !ids.includes(which)) which = newest[REVIEWS[which].project] || null;   // a saved pick of an older version opens that video's newest
+    if (!REVIEWS[which] || !ids.includes(which)) which = ids[0];
+    const w = $('which'); w.innerHTML = ''; ids.forEach(id => w.appendChild(Object.assign(el('option', '', `${REVIEWS[id].title || REVIEWS[id].project} · ${REVIEWS[id].version}`), {value: id})));
+    w.value = which; w.hidden = ids.length < 2; show();
+  }, e => { clearTimeout(timer); sub.textContent = 'Could not load the cuts: ' + e.message; });
+  db.collection('notes').onSnapshot(snap => { PENDING = snap.docs.map(d => ({doc: d.id, ...d.data()})); if (D) show(); }, () => {});
+  $('which').onchange = e => { which = e.target.value; try { localStorage.setItem('beat-review-which', which); } catch (x) {} v.removeAttribute('src'); vp.removeAttribute('src'); sel = 0; show(); };
+}
+function show() {   // online: draw the chosen cut, with the notes not yet moved into the ledger shown as open
+  const R = REVIEWS[which]; if (!R) return;
+  const mine = PENDING.filter(n => n.review === which).sort((a, b) => String(a.created).localeCompare(String(b.created)));
+  D = {...R, notes: (R.notes || []).concat(mine.map((n, i) => { const b = R.beats.find(x => x.id === n.beat);
+    return {id: 'New ' + (i + 1), version: R.version, at: fmt(n.t), t: n.t, kind: n.kind, creator_said: n.said, sid_said: n.said, status: 'open', beat: n.beat, cue: n.cue, beat_n: b ? b.n : null, how: 'Saved here. Claude moves it into the project when you say you are done.'}; }))};
+  $('sub').textContent = `${D.title || D.project} · ${D.version}`; $('sync').textContent = D.updated ? 'updated ' + D.updated : '';
+  if (D.video_url && v.getAttribute('src') !== D.video_url) v.src = D.video_url;
+  if (D.prev_video_url && vp.getAttribute('src') !== D.prev_video_url) vp.src = D.prev_video_url;
+  render();
+}
+
+let LOCAL_CUT = new URLSearchParams(location.search).get('cut');
+const q = () => LOCAL_CUT ? '?cut=' + encodeURIComponent(LOCAL_CUT) : '';
+async function load() {   // on the Mac: one server can hold several cuts (serve --also); a picker switches between them
+  const cuts = await (await fetch('/cuts')).json().catch(() => []);
+  if (!LOCAL_CUT && cuts.length) LOCAL_CUT = cuts[0].id;
+  const w = $('which');
+  if (cuts.length > 1) { w.innerHTML = ''; cuts.forEach(c => w.appendChild(Object.assign(el('option', '', `${c.project} · ${c.version}`), {value: c.id})));
+    w.value = LOCAL_CUT; w.hidden = false;
+    w.onchange = e => { LOCAL_CUT = e.target.value; history.replaceState(null, '', '?cut=' + encodeURIComponent(LOCAL_CUT)); v.removeAttribute('src'); vp.removeAttribute('src'); sel = 0; load(); }; }
+  D = await (await fetch('/data' + q())).json();
+  if (!v.getAttribute('src')) v.src = '/video' + q();
+  if (D.prev_version && !vp.getAttribute('src')) vp.src = '/video-prev' + q();
+  $('sub').textContent = `${D.project} · ${D.version}`;
+  render();
+}
+function render() {
+  const w = [];
+  if (!D.render || (ONLINE && !D.video_url)) w.push(ONLINE ? 'The video for this cut has not been uploaded yet.' : 'No review render found for this version.');
+  if (!D.from_snapshot) w.push(`This round has no snapshot yet, so "changed last round" can't be shown (beat_review_data.py snapshot).`);
+  $('warn').textContent = w.join(' '); $('warn').style.display = w.length ? 'block' : 'none';
+  $('beforeBtn').disabled = !D.prev_version; $('beforeBtn').title = D.prev_version ? `The same beat in ${D.prev_version} (B)` : 'No earlier round recorded';
+  if (sel >= D.beats.length) sel = 0;
+  drawTabs(); drawStrip(); drawPanel(); tick();
+}
+
+function drawTabs() {
+  const open = D.notes.filter(n => !['verified', 'wontfix', 'done'].includes(n.status)).length;
+  const bad = D.checks.filter(c => c.level !== 'ok').length;
+  const tabs = [['beats', `Beats ${D.beats.length}`], ['notes', `Notes ${open}`], ['checks', `Checks ${bad}`], ['rounds', `Rounds ${D.rounds.length}`], ['sound', `Sound ${D.cues.length}`]];
+  const box = $('tabs'); box.innerHTML = '';
+  tabs.forEach(([id, label]) => { const b = el('button', '', label); b.setAttribute('aria-pressed', id === tab); b.onclick = () => { tab = id; drawTabs(); drawPanel(); }; box.appendChild(b); });
+}
+
+function drawStrip() {
+  const s = $('strip'); [...s.querySelectorAll('.sb, .cue')].forEach(x => x.remove());
+  D.beats.forEach((b, i) => { const e = el('div', `sb job-${b.job || 'show'}${b.changed.length ? ' changed' : ''}${i === sel ? ' sel' : ''}${openNotes(b).length ? ' noted' : ''}`, String(i + 1));
+    e.style.flex = `${b.end - b.start} 0 0`; e.title = `${b.n} · ${b.id} · ${b.form} · ${fmt(b.start)}${b.changed.length ? '\nChanged last round: ' + b.changed.join(', ') : ''}`;
+    e.onclick = () => pick(i, true); s.insertBefore(e, $('play')); });
+  D.cues.forEach(c => { const e = el('div', 'cue'); e.style.left = (100 * c.t / D.duration) + '%'; s.appendChild(e); });
+}
+
+function pick(i, seek) { sel = Math.max(0, Math.min(D.beats.length - 1, i)); const b = D.beats[sel];
+  if (seek) seekBeat(b);
+  [...document.querySelectorAll('.sb')].forEach((e, k) => e.classList.toggle('sel', k === sel));
+  [...document.querySelectorAll('.rowb')].forEach(e => e.classList.toggle('sel', +e.dataset.i === sel));
+  const row = document.querySelector(`.rowb[data-i="${sel}"]`); if (row && seek) row.scrollIntoView({block: 'nearest'});
+  $('now').textContent = `${b.n} · ${b.id}`; }
+const seekTo = (vid, t) => { if (vid.readyState >= 1) vid.currentTime = t; else vid.addEventListener('loadedmetadata', () => { vid.currentTime = t; }, {once: true}); };
+function seekBeat(b) { seekTo(v, b.start + 0.001); if (before) { const p = D.prev_beats[b.id]; if (p) seekTo(vp, p[0] + 0.001); } }
+
+function drawPanel() {
+  const p = $('panel'); p.innerHTML = '';
+  if (tab === 'beats') D.beats.forEach((b, i) => {
+    const r = el('div', 'rowb' + (i === sel ? ' sel' : '')); r.dataset.i = i;
+    r.appendChild(el('div', 'n', b.n)); r.appendChild(el('div', 't', fmt(b.start)));
+    const tx = el('div', 'txt'); tx.appendChild(el('div', '', b.text || '(no words)'));
+    tx.appendChild(el('div', 'sub', [b.id, b.form, b.plan_beat, b.cues.length ? `${b.cues.length} sound cue${b.cues.length > 1 ? 's' : ''}` : null].filter(Boolean).join(' · ')));
+    if (b.changed.length) tx.appendChild(el('div', 'chg', 'Changed last round: ' + b.changed.join(', ')));
+    openNotes(b).forEach(n => tx.appendChild(el('div', 'sub', `${n.id} (${n.status}): ${n.creator_said || n.sid_said}`)));
+    r.appendChild(tx);
+    const a = el('div', 'acts'); const nb = el('button', 'btn sm', 'Note'); nb.onclick = ev => { ev.stopPropagation(); pick(i, true); openForm({beat: b}); }; a.appendChild(nb); r.appendChild(a);
+    r.onclick = () => { pick(i, true); cur().play(); }; p.appendChild(r); });
+  if (tab === 'notes') { if (!D.notes.length) p.appendChild(el('div', 'pad', 'No notes yet. Press M, or Note on a beat.'));
+    [...D.notes].reverse().forEach(n => { const e = el('div', 'entry'); const m = el('div', 'meta');
+      m.appendChild(el('span', 'tag ' + ({open: 'bad', proposed: 'warn', fixed: 'warn', 'needs-look': 'accent'}[n.status] || 'good'), n.status));
+      m.appendChild(document.createTextNode(` ${n.id} · ${n.version} ${n.at} · ${n.beat_n ? n.beat_n + ' ' + n.beat : n.beat ? n.beat + ' (not in this version)' : 'no beat'}${n.cue ? ' · cue ' + n.cue : ''}`));
+      e.appendChild(m); e.appendChild(el('div', '', n.creator_said || n.sid_said)); if (n.how) e.appendChild(el('div', 'how', n.how));
+      e.onclick = () => { const i = D.beats.findIndex(b => b.id === n.beat); if (i >= 0) pick(i, true); else v.currentTime = n.t; }; p.appendChild(e); }); }
+  if (tab === 'checks') D.checks.forEach(c => { const e = el('div', 'entry'); const m = el('div', 'meta');
+    m.appendChild(el('span', 'tag ' + ({fail: 'bad', warn: 'warn', ok: 'good'}[c.level]), {fail: 'fails', warn: 'look', ok: 'passes'}[c.level]));
+    if (c.beat) m.appendChild(document.createTextNode(` ${(D.beats.find(b => b.id === c.beat) || {}).n || ''} ${c.beat} · ${fmt(c.t)}`));
+    e.appendChild(m); e.appendChild(el('div', '', c.text)); if (c.t != null) e.onclick = () => { v.currentTime = c.t; pick(beatAt(c.t), false); }; p.appendChild(e); });
+  if (tab === 'rounds') { if (!D.rounds.length) p.appendChild(el('div', 'pad', 'No rounds recorded yet. A round is recorded when its review render is made.'));
+    [...D.rounds].reverse().forEach(r => { const e = el('div', 'entry'); const m = el('div', 'meta');
+      m.appendChild(el('span', 'tag' + (r.version === D.version ? ' accent' : ''), r.version)); m.appendChild(document.createTextNode(` ${r.at} · ${r.render.split('/').pop()}`));
+      e.appendChild(m); const ch = Object.entries(r.changed || {});
+      e.appendChild(el('div', '', r.since ? (ch.length ? `${ch.length} beat${ch.length > 1 ? 's' : ''} changed since ${r.since}` : `Nothing changed since ${r.since}`) : 'First recorded round'));
+      ch.forEach(([id, why]) => e.appendChild(el('div', 'how', `${(D.beats.find(b => b.id === id) || {}).n || ''} ${id}: ${why.join(', ')}`)));
+      if (r.how) e.appendChild(el('div', 'how', r.how)); p.appendChild(e); }); }
+  if (tab === 'sound') { if (D.music) { const e = el('div', 'entry'); e.appendChild(el('div', 'meta', `Music · from ${fmt(D.music.drop_at_s || 0)} · ${D.music.gain_db} dB`)); e.appendChild(el('div', '', String(D.music.file).split('/').pop())); p.appendChild(e); }
+    if (!D.cues.length) p.appendChild(el('div', 'pad', 'No sound cues in this mix.'));
+    D.cues.forEach(c => { const e = el('div', 'entry'); const b = D.beats.find(x => x.id === c.beat);
+      e.appendChild(el('div', 'meta', `${fmt(c.t)} · ${c.name} · ${c.db} dB${b ? ' · ' + b.n + ' ' + b.id : ''}`));
+      e.appendChild(el('div', '', c.reason || 'No reason recorded for this cue.'));
+      const a = el('div', 'acts'); a.style.marginTop = '6px';
+      const hear = el('button', 'btn sm', 'Hear it'); hear.onclick = ev => { ev.stopPropagation(); new Audio(soundUrl(c.sound)).play(); }; hear.hidden = !soundUrl(c.sound);
+      const alt = el('button', 'btn sm', 'Others like it'); const box = el('div', 'alts'); alt.hidden = ONLINE;   // the library stays on the Mac
+      alt.onclick = async ev => { ev.stopPropagation(); if (box.classList.toggle('on') && !box.childElementCount) {
+        const list = await (await fetch('/alternatives?s=' + encodeURIComponent(c.sound))).json();
+        list.filter(x => x.sound !== c.sound).forEach(x => { const k = el('button', 'pick', x.name.replace(/--.*$/, '') + (x.rights === 'cleared' ? '' : ` (${x.rights})`)); k.title = x.sound;
+          k.onclick = e2 => { e2.stopPropagation(); new Audio('/sound?s=' + encodeURIComponent(x.sound)).play(); }; box.appendChild(k); });
+        if (!box.childElementCount) box.appendChild(el('span', 'meta', 'No other sounds of this kind in the library.')); } };
+      const nb = el('button', 'btn sm', 'Note'); nb.onclick = ev => { ev.stopPropagation(); v.currentTime = c.t; openForm({beat: b, cue: c}); };
+      a.append(hear, alt, nb); e.appendChild(a); e.appendChild(box);
+      e.onclick = () => { v.currentTime = Math.max(0, c.t - 0.6); pick(beatAt(c.t), false); v.play(); }; p.appendChild(e); }); }
+}
+
+function openForm(t) { v.pause(); const b = t.beat || D.beats[beatAt(v.currentTime)];
+  target = {beat: b, cue: t.cue || null, t: t.cue ? t.cue.t : Math.max(b.start, Math.min(b.end - 0.01, v.currentTime))};
+  $('when').textContent = (target.cue ? `Sound cue ${target.cue.name} at ${fmt(target.cue.t)}, in ` : 'On ') + `${b.n} · ${b.id} · ${fmt(target.t)}`;
+  $('form').classList.add('on');
+  try { const d = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (d && d.project === D.project && !$('said').value) $('said').value = d.said; } catch (e) {}
+  setState('', ''); $('said').focus(); }
+const noteKind = () => target.cue ? 'audio' : 'other';   // Sid just writes the note (2026-11-11: no type menu); Claude sorts it when working it
+function closeForm() { $('form').classList.remove('on'); $('said').value = ''; target = null; try { localStorage.removeItem(KEEP); } catch (e) {} }
+function setState(text, cls) { const s = $('state'); s.textContent = text; s.className = cls; }
+$('said').addEventListener('input', () => { try { localStorage.setItem(KEEP, JSON.stringify({project: D.project, said: $('said').value})); } catch (e) {} });
+$('noteBtn').onclick = () => openForm({});
+$('cancel').onclick = closeForm;
+$('save').onclick = async () => {
+  const said = $('said').value.trim(); if (!said || !target) { $('said').focus(); return; }
+  setState('Saving…', ''); $('save').disabled = true;
+  try {
+    if (ONLINE) {   // saved only once the write resolves (review page kit, rule 4)
+      if (!db) throw new Error('not connected to the saved cuts.');
+      const beat = target.beat.id;
+      await db.collection('notes').add({review: which, project: D.project, version: D.version, beat, cue: target.cue ? target.cue.key : null,
+        t: target.t, said, kind: noteKind(), created: new Date().toISOString()});
+      closeForm(); toast(`Saved on ${beat}`);
+    } else {
+      const r = await fetch('/note' + q(), {method: 'POST', headers: postHeaders(),
+        body: JSON.stringify({t: target.t, said, kind: noteKind(), beat: target.beat.id, cue: target.cue ? target.cue.key : null, render_stamp: D.render_stamp})});
+      if (!r.ok) throw new Error(await r.text());
+      const n = await r.json(); closeForm(); toast(`Saved ${n.id} on ${n.beat || 'the cut'}`); await load();
+    }
+  } catch (e) { setState('Not saved: ' + (e.message || e.code || e) + ' Your words are kept here; try again.', 'bad'); }
+  $('save').disabled = false;
+};
+
+$('playBeat').onclick = () => { seekBeat(D.beats[sel]); cur().play(); };
+$('loopBtn').onclick = () => { loop = !loop; $('loopBtn').setAttribute('aria-pressed', loop); };
+function setBefore(on) { if (!D.prev_version) return; const b = D.beats[sel], p = D.prev_beats[b.id];
+  if (on && !p) { toast(`${b.id} is not in ${D.prev_version}`); return; }
+  const playing = !cur().paused; cur().pause(); before = on; $('stage').classList.toggle('before', on); $('beforeBtn').setAttribute('aria-pressed', on);
+  $('flag').textContent = `Before · ${D.prev_version}`;
+  if (on) seekTo(vp, p[0] + Math.min(Math.max(0, v.currentTime - b.start), p[1] - p[0] - 0.05)); else v.currentTime = Math.min(b.end - 0.05, b.start + Math.max(0, vp.currentTime - p[0]));
+  if (playing) cur().play(); }
+$('beforeBtn').onclick = () => setBefore(!before);
+
+function tick() { if (!D) return; const t = v.currentTime; $('play').style.left = (100 * t / D.duration) + '%'; $('clock').textContent = fmt(before ? vp.currentTime : t);
+  if (before) { const p = D.prev_beats[D.beats[sel].id]; if (p && vp.currentTime >= p[1] - 0.03) { if (loop) vp.currentTime = p[0] + 0.001; else vp.pause(); } return; }
+  const b = D.beats[sel];
+  if (loop && !v.paused && t >= b.end - 0.03) { v.currentTime = b.start + 0.001; return; }
+  const i = beatAt(t); if (i !== sel && !loop) pick(i, false); }
+v.addEventListener('timeupdate', tick); v.addEventListener('seeked', tick);
+vp.addEventListener('timeupdate', tick); vp.addEventListener('seeked', tick);
+setInterval(tick, 80);
+$('strip').addEventListener('dblclick', ev => { const r = $('strip').getBoundingClientRect(); v.currentTime = D.duration * (ev.clientX - r.left) / r.width; });
+
+document.addEventListener('keydown', ev => {
+  if (ev.target.tagName === 'SELECT') return;
+  if (['TEXTAREA', 'INPUT'].includes(ev.target.tagName)) { if (ev.key === 'Escape') closeForm(); if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) $('save').click(); return; }
+  const k = ev.key.toLowerCase(), c = cur();
+  if (k === ' ') { ev.preventDefault(); c.paused ? c.play() : c.pause(); }
+  else if (k === 'arrowdown') { ev.preventDefault(); pick(sel + 1, true); }
+  else if (k === 'arrowup') { ev.preventDefault(); pick(sel - 1, true); }
+  else if (k === 'enter') { ev.preventDefault(); $('playBeat').click(); }
+  else if (k === 'j') c.currentTime = Math.max(0, c.currentTime - 5);
+  else if (k === 'l') c.currentTime = c.currentTime + 5;
+  else if (k === 'k') c.pause();
+  else if (k === ',') { c.pause(); c.currentTime = Math.max(0, c.currentTime - 1 / 30); }
+  else if (k === '.') { c.pause(); c.currentTime += 1 / 30; }
+  else if (k === 'm') { ev.preventDefault(); openForm({}); }
+  else if (k === 'b') setBefore(!before);
+  else if (k === 'escape') closeForm();
+});
+boot();
+</script>
+</body>
+</html>

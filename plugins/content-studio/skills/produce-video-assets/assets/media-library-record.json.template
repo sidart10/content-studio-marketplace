@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "asset_id": "ytlib-motion-context-window-bottle-leak",
+  "version": 1,
+  "status": "approved",
+  "title": "Context window bottle leak",
+  "description": "Reusable context-capacity and overflow mechanism.",
+  "asset_type": "motion-graphic",
+  "audio_profile": null,
+  "discovery": {
+    "concepts": ["context-window", "memory"],
+    "narrative_roles": ["mechanism"],
+    "visual_metaphors": ["bottle", "water", "leak"],
+    "style": ["editorial-tactile"],
+    "formats": ["video"],
+    "aspect_ratios": ["16:9"],
+    "renderer": "remotion",
+    "aliases": ["context bottle"]
+  },
+  "origin": {
+    "project": "VID-YYYY-MM-video-slug",
+    "episode_asset_id": "AS-000",
+    "scene_id": "SC-000"
+  },
+  "production": {
+    "renderer": "remotion",
+    "provider": null,
+    "model": null,
+    "model_version": null,
+    "seed": null,
+    "prompt": null,
+    "prompt_ref": null,
+    "reference_asset_ids": [],
+    "generated_at": null,
+    "cost": null
+  },
+  "files": {
+    "master": {
+      "path": null,
+      "sha256": null,
+      "filename": null,
+      "duration_s": null,
+      "width": null,
+      "height": null,
+      "fps": null,
+      "codec": null,
+      "has_alpha": false,
+      "has_audio": false
+    },
+    "preview": null
+  },
+  "provenance": {
+    "owner": "{{design_system.identity.creator_name}}",
+    "source": "Original production",
+    "source_url": null
+  },
+  "rights": {
+    "status": "owned",
+    "note": "Created for the manifest-selected channel design profile.",
+    "attribution": null,
+    "expires_at": null
+  },
+  "reuse_policy": {
+    "scope": "channel",
+    "derivatives_allowed": true,
+    "exact_reuse_allowed": true,
+    "loop_policy": "forbid",
+    "disclosure": null
+  },
+  "freshness": {
+    "class": "evergreen",
+    "review_after": null
+  },
+  "review": {
+    "status": "approved",
+    "approved_by": "Sid",
+    "approved_at": null,
+    "quality_gate_report": null
+  }
+}

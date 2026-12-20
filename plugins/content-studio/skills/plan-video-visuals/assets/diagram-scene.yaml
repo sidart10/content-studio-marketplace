@@ -1,0 +1,15 @@
+id: beat-id
+purpose: What the viewer should understand
+question_answered: The exact question
+type: mechanism
+nodes: []
+relationships: []
+reading_order: []
+source: null
+motion_order: []
+emphasis_state: null
+renderer: remotion
+aspect_ratios:
+  16:9: primary composition behavior
+  9:16: simplified derivative behavior
+approval: pending

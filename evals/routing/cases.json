@@ -1,0 +1,1471 @@
+{
+  "schema_version": 2,
+  "license": "AGPL-3.0-only",
+  "note": "Public forward-routing dataset for all 52 Wave 1 skills in the flagship content-studio plugin. Offline validation checks coverage, metadata integrity, and lexical description signal; live routing accuracy requires blinded fresh-agent evaluation (--live-agent).",
+  "cases": [
+    {
+      "id": "core-using-01",
+      "plugin": "content-studio",
+      "expected_skill": "using-content-studio",
+      "prompt": "I just opened my Content Studio workspace for the first time today. How should you route my requests and map actions to my editor's native tools?",
+      "must_not_route_to": [
+        "setup-content-studio",
+        "studio-doctor",
+        "run-content-pipeline"
+      ]
+    },
+    {
+      "id": "core-using-02",
+      "plugin": "content-studio",
+      "expected_skill": "using-content-studio",
+      "prompt": "Walk me through the non-negotiable guardrails and skill routing map in this Content Studio workspace before we start working on content.",
+      "must_not_route_to": [
+        "setup-content-studio",
+        "studio-doctor",
+        "find"
+      ]
+    },
+    {
+      "id": "core-using-03",
+      "plugin": "content-studio",
+      "expected_skill": "using-content-studio",
+      "prompt": "Which Content Studio skill handles each stage from planning and scripting to editing and publishing, and what is the rule when I am outside a workspace with no creator.json?",
+      "must_not_route_to": [
+        "run-content-pipeline",
+        "setup-content-studio",
+        "studio-doctor"
+      ]
+    },
+    {
+      "id": "core-setup-01",
+      "plugin": "content-studio",
+      "expected_skill": "setup-content-studio",
+      "prompt": "I have an empty folder and want to initialize a brand-new Content Studio workspace from scratch: check cs CLI, scaffold creator.json, VOICE.md, DESIGN.md, and empty banks.",
+      "must_not_route_to": [
+        "studio-doctor",
+        "new-project"
+      ]
+    },
+    {
+      "id": "core-setup-02",
+      "plugin": "content-studio",
+      "expected_skill": "setup-content-studio",
+      "prompt": "Walk me through the guided onboarding wizard to set up my creator profile, taste files, and local workspace for the first time.",
+      "must_not_route_to": [
+        "studio-doctor",
+        "using-content-studio",
+        "build-channel-brand"
+      ]
+    },
+    {
+      "id": "core-setup-03",
+      "plugin": "content-studio",
+      "expected_skill": "setup-content-studio",
+      "prompt": "Set up Content Studio on this laptop, run cs init --dry-run first, personalize my voice cues, and show which connectors are already native versus optional.",
+      "must_not_route_to": [
+        "studio-doctor",
+        "new-video-project"
+      ]
+    },
+    {
+      "id": "core-doctor-01",
+      "plugin": "content-studio",
+      "expected_skill": "studio-doctor",
+      "prompt": "Run a read-only preflight check on my Content Studio setup: tell me which local binaries are installed, which capability tiers are unlocked, and what I can create right now.",
+      "must_not_route_to": [
+        "setup-content-studio",
+        "reindex",
+        "using-content-studio"
+      ]
+    },
+    {
+      "id": "core-doctor-02",
+      "plugin": "content-studio",
+      "expected_skill": "studio-doctor",
+      "prompt": "What tools am I missing for Tier 1 motion graphics and Tier 2 video editing on this machine? Do not install or change anything.",
+      "must_not_route_to": [
+        "setup-content-studio",
+        "make-motion-graphics",
+        "edit-youtube-video"
+      ]
+    },
+    {
+      "id": "core-doctor-03",
+      "plugin": "content-studio",
+      "expected_skill": "studio-doctor",
+      "prompt": "Check my existing workspace health, show native versus optional connectors, and suggest three concrete starter prompts matched to my unlocked tier.",
+      "must_not_route_to": [
+        "setup-content-studio",
+        "find"
+      ]
+    },
+    {
+      "id": "core-pipeline-01",
+      "plugin": "content-studio",
+      "expected_skill": "run-content-pipeline",
+      "prompt": "Inspect projects/VID-2026-08-agent-evals/content-manifest.yaml, find the earliest incomplete lifecycle gate, and route us to the next safe step.",
+      "must_not_route_to": [
+        "new-video-project",
+        "find",
+        "studio-doctor"
+      ]
+    },
+    {
+      "id": "core-pipeline-02",
+      "plugin": "content-studio",
+      "expected_skill": "run-content-pipeline",
+      "prompt": "Continue my active YouTube video project from wherever it left off and tell me which specialist skill owns the next stage.",
+      "must_not_route_to": [
+        "new-video-project",
+        "using-content-studio",
+        "track-content-calendar"
+      ]
+    },
+    {
+      "id": "core-pipeline-03",
+      "plugin": "content-studio",
+      "expected_skill": "run-content-pipeline",
+      "prompt": "What is blocking this video project from moving to packaging? Check the manifest approvals and route the next action without skipping any gate.",
+      "must_not_route_to": [
+        "package-video",
+        "publish-video",
+        "review-video-cut"
+      ]
+    },
+    {
+      "id": "core-new-video-01",
+      "plugin": "content-studio",
+      "expected_skill": "new-video-project",
+      "prompt": "I am committing to a new 12-minute YouTube video on local LLM latency. Scaffold its governed VID project folder, content-manifest.yaml, and starter files.",
+      "must_not_route_to": [
+        "new-project",
+        "run-content-pipeline",
+        "research-video-angle"
+      ]
+    },
+    {
+      "id": "core-new-video-02",
+      "plugin": "content-studio",
+      "expected_skill": "new-video-project",
+      "prompt": "Create a governed Short project folder under projects/ for a 45-second vertical explainer about prompt caching.",
+      "must_not_route_to": [
+        "new-project",
+        "write-short-script",
+        "research-short-topics"
+      ]
+    },
+    {
+      "id": "core-new-video-03",
+      "plugin": "content-studio",
+      "expected_skill": "new-video-project",
+      "prompt": "Set up a fresh video project folder with safe media boundaries for our upcoming studio build vlog.",
+      "must_not_route_to": [
+        "new-project"
+      ]
+    },
+    {
+      "id": "core-new-proj-01",
+      "plugin": "content-studio",
+      "expected_skill": "new-project",
+      "prompt": "Scaffold a governed PROJ folder for a 4-week standalone LinkedIn and newsletter campaign (no video episodes).",
+      "must_not_route_to": [
+        "new-video-project",
+        "plan-content-month",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "core-new-proj-02",
+      "plugin": "content-studio",
+      "expected_skill": "new-project",
+      "prompt": "Start a non-video research deep-dive project under projects/PROJ-YYYY-MM- after checking whether we already have notes on this topic.",
+      "must_not_route_to": [
+        "new-video-project",
+        "find",
+        "research-video-angle"
+      ]
+    },
+    {
+      "id": "core-find-01",
+      "plugin": "content-studio",
+      "expected_skill": "find",
+      "prompt": "Search my workspace projects, scripts, idea bank, hook bank, and Crate catalog to see what we already have on vector databases before I start anything new.",
+      "must_not_route_to": [
+        "reindex",
+        "research-video-angle",
+        "new-video-project"
+      ]
+    },
+    {
+      "id": "core-find-02",
+      "plugin": "content-studio",
+      "expected_skill": "find",
+      "prompt": "Where did we put our saved notes and learnings on thumbnail contrast? Use progressive-disclosure recall and cite the exact files.",
+      "must_not_route_to": [
+        "reindex",
+        "review-video-thumbnails",
+        "measure-video-performance"
+      ]
+    },
+    {
+      "id": "core-reindex-01",
+      "plugin": "content-studio",
+      "expected_skill": "reindex",
+      "prompt": "Rebuild projects/index.json and refresh our bank catalog metadata deterministically with a dry-run first, and check that creator.json and manifests are valid.",
+      "must_not_route_to": [
+        "find",
+        "studio-doctor",
+        "track-content-calendar"
+      ]
+    },
+    {
+      "id": "core-reindex-02",
+      "plugin": "content-studio",
+      "expected_skill": "reindex",
+      "prompt": "The project index is stale after I renamed two folders. Regenerate the machine indexes and verify Crate asset visibility without touching any scripts.",
+      "must_not_route_to": [
+        "find",
+        "studio-doctor",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "core-plan-month-01",
+      "plugin": "content-studio",
+      "expected_skill": "plan-content-month",
+      "prompt": "Build a balanced 4-week content plan for next month matching brand/targets.json cadence, content pillars, and TOFU/MOFU/BOFU funnel mix from our idea bank.",
+      "must_not_route_to": [
+        "track-content-calendar",
+        "research-short-topics",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "core-plan-month-02",
+      "plugin": "content-studio",
+      "expected_skill": "plan-content-month",
+      "prompt": "Run our Sunday content rebalance and also draft the provisional content tree of Shorts and social posts spinning off our newly locked long-form script.",
+      "must_not_route_to": [
+        "track-content-calendar",
+        "social-derivatives",
+        "measure-video-performance"
+      ]
+    },
+    {
+      "id": "core-calendar-01",
+      "plugin": "content-studio",
+      "expected_skill": "track-content-calendar",
+      "prompt": "Reconcile banks/content-calendar/catalog.json against our active project manifests and show me what is scheduled, overdue, or missing a date this week.",
+      "must_not_route_to": [
+        "plan-content-month",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "core-calendar-02",
+      "plugin": "content-studio",
+      "expected_skill": "track-content-calendar",
+      "prompt": "Update the local content calendar with this week's owned post metrics and sync status without posting anything externally.",
+      "must_not_route_to": [
+        "plan-content-month",
+        "measure-video-performance",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "core-short-script-01",
+      "plugin": "content-studio",
+      "expected_skill": "write-short-script",
+      "prompt": "Write a 45-second vertical Short script from this approved angle card: result-first hooks across distinct themes, claim ledger, visual-intent beat tags, and pacing checks.",
+      "must_not_route_to": [
+        "write-video-script",
+        "plan-short-visuals",
+        "research-short-topics"
+      ]
+    },
+    {
+      "id": "core-short-script-02",
+      "plugin": "content-studio",
+      "expected_skill": "write-short-script",
+      "prompt": "A new open-weights model just dropped an hour ago. Draft a same-day launch Reel script using only verified release notes and mark anything I have not personally tested.",
+      "must_not_route_to": [
+        "write-video-script",
+        "research-short-topics",
+        "compose-editorial-short"
+      ]
+    },
+    {
+      "id": "core-short-script-03",
+      "plugin": "content-studio",
+      "expected_skill": "write-short-script",
+      "prompt": "Revise only beat B03 in short-script.json to tighten the spoken cadence, show the exact line-by-line diff, and keep the draft unlocked.",
+      "must_not_route_to": [
+        "write-video-script",
+        "review-video-script",
+        "social-humanize"
+      ]
+    },
+    {
+      "id": "core-long-script-01",
+      "plugin": "content-studio",
+      "expected_skill": "write-video-script",
+      "prompt": "Turn this approved angle into a full 12-minute long-form YouTube script with category proof contracts, hook preview gate, five edit passes, and script-packet.json.",
+      "must_not_route_to": [
+        "write-short-script",
+        "research-video-angle",
+        "package-video"
+      ]
+    },
+    {
+      "id": "core-long-script-02",
+      "plugin": "content-studio",
+      "expected_skill": "write-video-script",
+      "prompt": "Score my long-form script draft against the retention rubric, log my table-read notes, and show proposed revisions without overwriting my lines.",
+      "must_not_route_to": [
+        "write-short-script",
+        "review-video-script",
+        "social-humanize"
+      ]
+    },
+    {
+      "id": "core-long-script-03",
+      "plugin": "content-studio",
+      "expected_skill": "write-video-script",
+      "prompt": "Draft the outline and Act 1 cold open for a 15-minute deep-dive YouTube essay on why agent sandboxes fail.",
+      "must_not_route_to": [
+        "write-short-script",
+        "research-video-angle"
+      ]
+    },
+    {
+      "id": "core-review-script-01",
+      "plugin": "content-studio",
+      "expected_skill": "review-video-script",
+      "prompt": "Open this script draft in the local Script Review Page and run an independent editorial-reviewer pass so I can leave anchored comments before we apply any edits.",
+      "must_not_route_to": [
+        "write-video-script",
+        "write-short-script",
+        "review-video-cut"
+      ]
+    },
+    {
+      "id": "core-review-script-02",
+      "plugin": "content-studio",
+      "expected_skill": "review-video-script",
+      "prompt": "Walk through the open comments I left on the Script Review Page one by one and track each from open to applied only after I confirm.",
+      "must_not_route_to": [
+        "write-video-script",
+        "review-video-cut",
+        "social-humanize"
+      ]
+    },
+    {
+      "id": "core-package-01",
+      "plugin": "content-studio",
+      "expected_skill": "package-video",
+      "prompt": "The long-form script is locked. Build title territories, scored title-thumbnail pairs for a YouTube Test & Compare set, chapters, and the standardized description without uploading.",
+      "must_not_route_to": [
+        "publish-video",
+        "design-video-thumbnail",
+        "write-video-script"
+      ]
+    },
+    {
+      "id": "core-package-02",
+      "plugin": "content-studio",
+      "expected_skill": "package-video",
+      "prompt": "Prepare the complete YouTube metadata packet and Short cover/caption handoff for this approved cut, leaving publishing pending.",
+      "must_not_route_to": [
+        "publish-video",
+        "social-derivatives",
+        "review-video-cut"
+      ]
+    },
+    {
+      "id": "core-package-03",
+      "plugin": "content-studio",
+      "expected_skill": "package-video",
+      "prompt": "Score these four YouTube title-and-thumbnail pairings for clarity and mobile legibility so I can pick the final packaging set.",
+      "must_not_route_to": [
+        "review-video-thumbnails",
+        "design-video-thumbnail",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "core-social-posts-01",
+      "plugin": "content-studio",
+      "expected_skill": "write-social-posts",
+      "prompt": "Turn my rough observation about SQLite caching into a standalone LinkedIn post and an X thread (no video behind it), with three hook alternates and claim tracking.",
+      "must_not_route_to": [
+        "social-derivatives",
+        "social-humanize",
+        "make-carousel"
+      ]
+    },
+    {
+      "id": "core-social-posts-02",
+      "plugin": "content-studio",
+      "expected_skill": "write-social-posts",
+      "prompt": "Draft this week's standalone X single posts, one X Article, and quote card copy in my voice for batch review \u2014 drafts only.",
+      "must_not_route_to": [
+        "social-derivatives",
+        "plan-content-month",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "core-social-posts-03",
+      "plugin": "content-studio",
+      "expected_skill": "write-social-posts",
+      "prompt": "Write a punchy standalone Instagram caption and text-post hook set about my local audio setup, strictly following our format guides.",
+      "must_not_route_to": [
+        "social-derivatives",
+        "social-story",
+        "social-humanize"
+      ]
+    },
+    {
+      "id": "core-derivatives-01",
+      "plugin": "content-studio",
+      "expected_skill": "social-derivatives",
+      "prompt": "My 10-minute YouTube video script is locked. Turn it into native launch drafts under publish/social/: a LinkedIn post, an X thread, an Instagram caption, and quote card copy.",
+      "must_not_route_to": [
+        "write-social-posts",
+        "package-video",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "core-derivatives-02",
+      "plugin": "content-studio",
+      "expected_skill": "social-derivatives",
+      "prompt": "Generate the platform-native social package and Short cover concepts from this locked Short script and track every piece as a draft.",
+      "must_not_route_to": [
+        "write-social-posts",
+        "package-video",
+        "find-short-moments"
+      ]
+    },
+    {
+      "id": "core-derivatives-03",
+      "plugin": "content-studio",
+      "expected_skill": "social-derivatives",
+      "prompt": "Repurpose our finished episode into carousel copy specs and cross-platform launch posts without posting or scheduling anything.",
+      "must_not_route_to": [
+        "make-carousel",
+        "write-social-posts",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "core-humanize-01",
+      "plugin": "content-studio",
+      "expected_skill": "social-humanize",
+      "prompt": "De-slop this LinkedIn draft before I post it: strip invisible Unicode characters and em dashes with clean_text, rewrite AI-sounding phrasing, and keep my exact point.",
+      "must_not_route_to": [
+        "write-social-posts",
+        "social-derivatives",
+        "review-video-script"
+      ]
+    },
+    {
+      "id": "core-humanize-02",
+      "plugin": "content-studio",
+      "expected_skill": "social-humanize",
+      "prompt": "Does this X thread sound like AI? Run check_text as a diagnostic and rewrite the stock cliches and formulaic contrasts into natural human lines.",
+      "must_not_route_to": [
+        "write-social-posts",
+        "social-derivatives",
+        "write-video-script"
+      ]
+    },
+    {
+      "id": "core-humanize-03",
+      "plugin": "content-studio",
+      "expected_skill": "social-humanize",
+      "prompt": "Clean up the phrasing and remove curly quotes and robotic transitions from these drafted comment replies and DMs.",
+      "must_not_route_to": [
+        "social-reply",
+        "social-dm",
+        "social-comment"
+      ]
+    },
+    {
+      "id": "core-reply-01",
+      "plugin": "content-studio",
+      "expected_skill": "social-reply",
+      "prompt": "Triage the 35 new comments under my latest YouTube video and Instagram Reel into keyword, lead, substance, question, support, and noise, and draft replies in my voice.",
+      "must_not_route_to": [
+        "social-comment",
+        "social-dm",
+        "set-up-dm-offer"
+      ]
+    },
+    {
+      "id": "core-reply-02",
+      "plugin": "content-studio",
+      "expected_skill": "social-reply",
+      "prompt": "Someone left a skeptical technical question under my own LinkedIn post \u2014 draft a grounded reply I can paste and flag whether enough viewers asked this to make a reply video.",
+      "must_not_route_to": [
+        "social-comment",
+        "social-dm",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "core-reply-03",
+      "plugin": "content-studio",
+      "expected_skill": "social-reply",
+      "prompt": "Help me handle unanswered comments on my latest TikTok without auto-posting or hiding anything.",
+      "must_not_route_to": [
+        "social-comment",
+        "social-dm",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "core-comment-01",
+      "plugin": "content-studio",
+      "expected_skill": "social-comment",
+      "prompt": "Here is another creator's X post about browser benchmarks. Pick the right comment type and draft two substantive reply options I can leave on their thread.",
+      "must_not_route_to": [
+        "social-reply",
+        "social-dm",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "core-comment-02",
+      "plugin": "content-studio",
+      "expected_skill": "social-comment",
+      "prompt": "Maintain my weekly 10-account outbound engagement list (5 reach, 3 peers, 2 potential clients) and log which other creators' LinkedIn posts I commented on so I rotate cleanly.",
+      "must_not_route_to": [
+        "social-reply",
+        "research-creator-content",
+        "social-dm"
+      ]
+    },
+    {
+      "id": "core-comment-03",
+      "plugin": "content-studio",
+      "expected_skill": "social-comment",
+      "prompt": "Draft a sharp, non-sycophantic comment I can post on this peer creator's YouTube video \u2014 drafts only, never auto-comment.",
+      "must_not_route_to": [
+        "social-reply",
+        "social-dm",
+        "social-humanize"
+      ]
+    },
+    {
+      "id": "core-dm-01",
+      "plugin": "content-studio",
+      "expected_skill": "social-dm",
+      "prompt": "A founder replied to my story asking about my workflow audit. Draft a concise, trigger-first Instagram DM reply I can send by hand.",
+      "must_not_route_to": [
+        "social-reply",
+        "set-up-dm-offer",
+        "social-comment"
+      ]
+    },
+    {
+      "id": "core-dm-02",
+      "plugin": "content-studio",
+      "expected_skill": "social-dm",
+      "prompt": "We traded three real comments on LinkedIn this week \u2014 help me write a warm first DM and tell me the two-step follow-up limit.",
+      "must_not_route_to": [
+        "social-comment",
+        "social-reply",
+        "set-up-dm-offer"
+      ]
+    },
+    {
+      "id": "core-dm-03",
+      "plugin": "content-studio",
+      "expected_skill": "social-dm",
+      "prompt": "Draft a specific collaboration pitch DM on X to a creator whose benchmark thread I genuinely read, without sending or automating anything.",
+      "must_not_route_to": [
+        "social-comment",
+        "set-up-dm-offer",
+        "social-reply"
+      ]
+    },
+    {
+      "id": "core-story-01",
+      "plugin": "content-studio",
+      "expected_skill": "social-story",
+      "prompt": "Plan a 5-frame Instagram Story sequence tied to the video I published today, with exact short text, poll/question-box sticker placement, and post-Story DM follow-up.",
+      "must_not_route_to": [
+        "social-derivatives",
+        "write-short-script",
+        "social-dm"
+      ]
+    },
+    {
+      "id": "core-story-02",
+      "plugin": "content-studio",
+      "expected_skill": "social-story",
+      "prompt": "I have nothing big to announce today \u2014 turn my behind-the-scenes desk work into a quick Instagram Story arc plus a weekly YouTube Posts tab poll.",
+      "must_not_route_to": [
+        "write-social-posts",
+        "social-derivatives",
+        "social-profile"
+      ]
+    },
+    {
+      "id": "core-profile-01",
+      "plugin": "content-studio",
+      "expected_skill": "social-profile",
+      "prompt": "Audit my YouTube channel page against its 100-point rubric and subscribers-per-1,000-views conversion metric to diagnose whether we have a profile problem or a reach problem.",
+      "must_not_route_to": [
+        "measure-video-performance",
+        "build-channel-brand",
+        "social-derivatives"
+      ]
+    },
+    {
+      "id": "core-profile-02",
+      "plugin": "content-studio",
+      "expected_skill": "social-profile",
+      "prompt": "Score my Instagram profile, prioritize the highest-point fixes (bio clarity, pinned posts, highlights), and plan a tracked fix round without editing my live profile.",
+      "must_not_route_to": [
+        "build-channel-brand",
+        "measure-video-performance",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "motion-brand-01",
+      "plugin": "content-studio",
+      "expected_skill": "build-channel-brand",
+      "prompt": "Define our reusable channel visual identity and motion kit in brand/DESIGN.md and brand/styles/: typography scale, color tokens, lower thirds, title cards, and sonic identity.",
+      "must_not_route_to": [
+        "produce-video-assets",
+        "make-motion-graphics",
+        "social-profile"
+      ]
+    },
+    {
+      "id": "motion-brand-02",
+      "plugin": "content-studio",
+      "expected_skill": "build-channel-brand",
+      "prompt": "Update our channel-wide chapter transition and end-screen rules across brand/DESIGN.md without changing any single episode yet.",
+      "must_not_route_to": [
+        "plan-video-visuals",
+        "make-motion-graphics",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "motion-plan-short-01",
+      "plugin": "content-studio",
+      "expected_skill": "plan-short-visuals",
+      "prompt": "My 45-second Short script is locked. Should it use the editorial, sketchnote, or editorial visual style, and what should each 9:16 beat show sound-off?",
+      "must_not_route_to": [
+        "plan-video-visuals",
+        "compose-editorial-short",
+        "edit-vertical-short"
+      ]
+    },
+    {
+      "id": "motion-plan-short-02",
+      "plugin": "content-studio",
+      "expected_skill": "plan-short-visuals",
+      "prompt": "Lay out this locked Reel beat by beat in 9:16 with caption-band safe zones, 3-5 second visual cadence, and assign every asset to its owning skill.",
+      "must_not_route_to": [
+        "plan-video-visuals",
+        "edit-vertical-short",
+        "write-short-script"
+      ]
+    },
+    {
+      "id": "motion-plan-short-03",
+      "plugin": "content-studio",
+      "expected_skill": "plan-short-visuals",
+      "prompt": "Map out which beats of this launch TikTok use official demo clips versus rebuilt UI cards before we gather or build anything.",
+      "must_not_route_to": [
+        "gather-broll",
+        "compose-editorial-short",
+        "plan-video-visuals"
+      ]
+    },
+    {
+      "id": "motion-plan-video-01",
+      "plugin": "content-studio",
+      "expected_skill": "plan-video-visuals",
+      "prompt": "Convert this locked 14-minute YouTube script into a macro 16:9 visual plan covering A-roll, screen recordings, practical B-roll, motion graphics, explainer scenes, and renderer ownership.",
+      "must_not_route_to": [
+        "plan-short-visuals",
+        "produce-video-assets",
+        "design-explainer-motion"
+      ]
+    },
+    {
+      "id": "motion-plan-video-02",
+      "plugin": "content-studio",
+      "expected_skill": "plan-video-visuals",
+      "prompt": "Build the whole-video B-roll map, Crate reuse check list, and 16:9-to-9:16 repurposing rules before we start producing episode assets.",
+      "must_not_route_to": [
+        "plan-short-visuals",
+        "produce-video-assets",
+        "gather-broll"
+      ]
+    },
+    {
+      "id": "motion-plan-video-03",
+      "plugin": "content-studio",
+      "expected_skill": "plan-video-visuals",
+      "prompt": "Decide which long-form script beats require dedicated explainer motion versus simple screen evidence before anyone opens HyperFrames.",
+      "must_not_route_to": [
+        "design-explainer-motion",
+        "make-motion-graphics",
+        "plan-short-visuals"
+      ]
+    },
+    {
+      "id": "motion-explainer-01",
+      "plugin": "content-studio",
+      "expected_skill": "design-explainer-motion",
+      "prompt": "This multi-beat script section on how attention routing works looks like boring boxes and text. Pitch 3 spatial metaphors, render full-size styleframes, build a timed storyboard, and send to motion-critic.",
+      "must_not_route_to": [
+        "make-motion-graphics",
+        "plan-video-visuals",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "motion-explainer-02",
+      "plugin": "content-studio",
+      "expected_skill": "design-explainer-motion",
+      "prompt": "Design the 9:16 sketchnote explainer pages for our locked Short using the paper-explainer kit with progressive mechanism reveals.",
+      "must_not_route_to": [
+        "edit-vertical-short",
+        "plan-short-visuals",
+        "make-motion-graphics"
+      ]
+    },
+    {
+      "id": "motion-explainer-03",
+      "plugin": "content-studio",
+      "expected_skill": "design-explainer-motion",
+      "prompt": "Create an inventive causal visual mechanism sequence explaining token KV-cache eviction across three beats, starting with concept boards and styleframes.",
+      "must_not_route_to": [
+        "make-motion-graphics",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "motion-mmg-01",
+      "plugin": "content-studio",
+      "expected_skill": "make-motion-graphics",
+      "prompt": "Make an animated kinetic-number callout and pricing-tier card in HyperFrames from this brief: start with a spec card and styleframes, then verify and log to the graphics bank.",
+      "must_not_route_to": [
+        "design-explainer-motion",
+        "produce-video-assets",
+        "gather-broll"
+      ]
+    },
+    {
+      "id": "motion-mmg-02",
+      "plugin": "content-studio",
+      "expected_skill": "make-motion-graphics",
+      "prompt": "Build an animated world map pin drop, a clean lower third, and a chapter title transition in HyperFrames matching our workspace brand tokens.",
+      "must_not_route_to": [
+        "build-channel-brand",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "motion-mmg-03",
+      "plugin": "content-studio",
+      "expected_skill": "make-motion-graphics",
+      "prompt": "Recreate this release-notes UI card and an animated logo reveal as deterministic HyperFrames renders with independent motion-critic sign-off.",
+      "must_not_route_to": [
+        "gather-broll",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "motion-produce-01",
+      "plugin": "content-studio",
+      "expected_skill": "produce-video-assets",
+      "prompt": "Render the already-approved reusable brand title cards, stills, and separated SFX stems from our visual plan, validate checksums, and register them in the asset catalog.",
+      "must_not_route_to": [
+        "make-motion-graphics",
+        "design-explainer-motion",
+        "edit-youtube-video"
+      ]
+    },
+    {
+      "id": "motion-produce-02",
+      "plugin": "content-studio",
+      "expected_skill": "produce-video-assets",
+      "prompt": "Search our shared Crate library for existing reusable B-roll and approved motion renders before generating anything new, and promote this creator-approved plate with provenance and version.",
+      "must_not_route_to": [
+        "find",
+        "build-channel-brand",
+        "gather-broll"
+      ]
+    },
+    {
+      "id": "motion-produce-03",
+      "plugin": "content-studio",
+      "expected_skill": "produce-video-assets",
+      "prompt": "Capture the planned clean product screen recordings and register every approved episode media asset into the project manifest.",
+      "must_not_route_to": [
+        "plan-video-visuals",
+        "edit-youtube-video",
+        "make-motion-graphics"
+      ]
+    },
+    {
+      "id": "motion-quadrant-01",
+      "plugin": "content-studio",
+      "expected_skill": "make-quadrant-chart",
+      "prompt": "Make a 2x2 scatter quadrant visual card plotting 32 developer tools on setup speed versus local-first control, with sourced values, icon+label placement, and draft X and LinkedIn copy.",
+      "must_not_route_to": [
+        "make-leaderboard-chart",
+        "make-bad-better-best",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "motion-quadrant-02",
+      "plugin": "content-studio",
+      "expected_skill": "make-quadrant-chart",
+      "prompt": "Build a 'where does your workflow sit' 2x2 matrix chart post with balanced quadrants and verifiable measurements for every plotted item.",
+      "must_not_route_to": [
+        "make-leaderboard-chart",
+        "make-motion-graphics",
+        "make-carousel"
+      ]
+    },
+    {
+      "id": "motion-quadrant-03",
+      "plugin": "content-studio",
+      "expected_skill": "make-quadrant-chart",
+      "prompt": "Pitch and produce a fresh 2x2 quadrant scatter post for X and LinkedIn comparing 30 AI coding workflows on two real published benchmarks.",
+      "must_not_route_to": [
+        "make-leaderboard-chart",
+        "research-short-topics",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "motion-leaderboard-01",
+      "plugin": "content-studio",
+      "expected_skill": "make-leaderboard-chart",
+      "prompt": "Build a ranked horizontal bar-chart leaderboard visual post (8 rows with logos, range whiskers, tabular numbers, and a dated footnote) from one published latency benchmark.",
+      "must_not_route_to": [
+        "make-quadrant-chart",
+        "make-bad-better-best",
+        "make-motion-graphics"
+      ]
+    },
+    {
+      "id": "motion-leaderboard-02",
+      "plugin": "content-studio",
+      "expected_skill": "make-leaderboard-chart",
+      "prompt": "Rank the top 7 open-weights coding models by tokens-per-dollar in our house leaderboard card format with draft X and LinkedIn copy.",
+      "must_not_route_to": [
+        "make-quadrant-chart",
+        "write-social-posts",
+        "research-creator-content"
+      ]
+    },
+    {
+      "id": "motion-leaderboard-03",
+      "plugin": "content-studio",
+      "expected_skill": "make-leaderboard-chart",
+      "prompt": "Create a measured ranked-bar comparison card showing subscription cost versus API spend across 6 AI tools from one named source.",
+      "must_not_route_to": [
+        "make-quadrant-chart",
+        "make-bad-better-best",
+        "make-carousel"
+      ]
+    },
+    {
+      "id": "motion-bbb-01",
+      "plugin": "content-studio",
+      "expected_skill": "make-bad-better-best",
+      "prompt": "Create a Bad / Better / Best prompting-guide visual card from the latest official vendor prompting documentation: three stacked chat boxes with the highlighted upgrade and draft social copy.",
+      "must_not_route_to": [
+        "make-leaderboard-chart",
+        "make-quadrant-chart",
+        "write-social-posts"
+      ]
+    },
+    {
+      "id": "motion-bbb-02",
+      "plugin": "content-studio",
+      "expected_skill": "make-bad-better-best",
+      "prompt": "Turn this official structured-outputs prompting guide into a three-tier weak/better/best prompt ladder card in our brand styling.",
+      "must_not_route_to": [
+        "make-carousel",
+        "make-leaderboard-chart",
+        "social-humanize"
+      ]
+    },
+    {
+      "id": "motion-bbb-03",
+      "plugin": "content-studio",
+      "expected_skill": "make-bad-better-best",
+      "prompt": "Make a 'how to prompt reasoning models' Bad / Better / Best template image grounded strictly in cited official docs.",
+      "must_not_route_to": [
+        "make-quadrant-chart",
+        "write-social-posts",
+        "make-motion-graphics"
+      ]
+    },
+    {
+      "id": "motion-carousel-01",
+      "plugin": "content-studio",
+      "expected_skill": "make-carousel",
+      "prompt": "Produce a 1080x1350 multi-slide editorial photo-story carousel (PNG slides, LinkedIn PDF, and X multi-image thread drafts) with verified photos, source credits, and strict typography fit checks.",
+      "must_not_route_to": [
+        "social-derivatives",
+        "write-social-posts",
+        "make-quadrant-chart"
+      ]
+    },
+    {
+      "id": "motion-carousel-02",
+      "plugin": "content-studio",
+      "expected_skill": "make-carousel",
+      "prompt": "Turn this researched startup origin story into a 9-slide visual carousel deck with primary-source documents and workspace brand styling.",
+      "must_not_route_to": [
+        "write-social-posts",
+        "make-bad-better-best"
+      ]
+    },
+    {
+      "id": "media-editorial-01",
+      "plugin": "content-studio",
+      "expected_skill": "compose-editorial-short",
+      "prompt": "Build this launch Short in editorial style where official demo footage, live-captured docs, and rebuilt UI cards carry the 9:16 picture with timed motion, balanced audio, and local beat review.",
+      "must_not_route_to": [
+        "edit-vertical-short",
+        "plan-short-visuals"
+      ]
+    },
+    {
+      "id": "media-editorial-02",
+      "plugin": "content-studio",
+      "expected_skill": "compose-editorial-short",
+      "prompt": "Assemble a talking-head editorial Short from my single camera take with clean punch-ins, one visual card per line, and word-timed captions.",
+      "must_not_route_to": [
+        "edit-vertical-short",
+        "edit-youtube-video",
+        "make-motion-graphics"
+      ]
+    },
+    {
+      "id": "media-editorial-03",
+      "plugin": "content-studio",
+      "expected_skill": "compose-editorial-short",
+      "prompt": "Compose our 9:16 news comparison Short combining captured benchmark screenshots, zoom transitions, narration, and SFX peaks.",
+      "must_not_route_to": [
+        "edit-vertical-short",
+        "design-explainer-motion"
+      ]
+    },
+    {
+      "id": "media-vert-edit-01",
+      "plugin": "content-studio",
+      "expected_skill": "edit-vertical-short",
+      "prompt": "Our sketchnote 9:16 renders, narration, and presenter clips are ready. Assemble the vertical Short rough cut with FFmpeg, script-exact captions, and -14 LUFS loudness mastering.",
+      "must_not_route_to": [
+        "compose-editorial-short",
+        "edit-youtube-video",
+        "design-explainer-motion"
+      ]
+    },
+    {
+      "id": "media-vert-edit-02",
+      "plugin": "content-studio",
+      "expected_skill": "edit-vertical-short",
+      "prompt": "Rebuild this TikTok cut after my beat notes to shift the caption band off the artwork and re-verify loudness and sync.",
+      "must_not_route_to": [
+        "compose-editorial-short",
+        "review-video-cut",
+        "plan-short-visuals"
+      ]
+    },
+    {
+      "id": "media-vert-edit-03",
+      "plugin": "content-studio",
+      "expected_skill": "edit-vertical-short",
+      "prompt": "Curate cleared music and SFX from our local sound library and cut this vertical Reel together from the approved 9:16 assets.",
+      "must_not_route_to": [
+        "compose-editorial-short",
+        "edit-youtube-video",
+        "publish-video"
+      ]
+    },
+    {
+      "id": "media-yt-edit-01",
+      "plugin": "content-studio",
+      "expected_skill": "edit-youtube-video",
+      "prompt": "Sync my 16:9 camera A-roll, screen recording, and external mic, tighten speech pauses via transcript editing, layer approved B-roll, and render a verified rough cut.",
+      "must_not_route_to": [
+        "edit-vertical-short",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "media-yt-edit-02",
+      "plugin": "content-studio",
+      "expected_skill": "edit-youtube-video",
+      "prompt": "The picture on our 14-minute YouTube cut is locked. Run a picture-locked dialogue clarity revision without changing a single frame, caption, or timing boundary.",
+      "must_not_route_to": [
+        "review-video-cut",
+        "narrate-and-integrate"
+      ]
+    },
+    {
+      "id": "media-yt-edit-03",
+      "plugin": "content-studio",
+      "expected_skill": "edit-youtube-video",
+      "prompt": "Assemble the full 16:9 long-form episode from my studio takes, screen captures, and motion graphics using the FFmpeg pipeline.",
+      "must_not_route_to": [
+        "edit-vertical-short",
+        "plan-video-visuals"
+      ]
+    },
+    {
+      "id": "media-broll-01",
+      "plugin": "content-studio",
+      "expected_skill": "gather-broll",
+      "prompt": "Clip 6 clean seconds from the company's official product launch video, capture a high-res screenshot of their announcement blog post, and log full provenance and rights.",
+      "must_not_route_to": [
+        "produce-video-assets",
+        "make-motion-graphics",
+        "plan-short-visuals"
+      ]
+    },
+    {
+      "id": "media-broll-02",
+      "plugin": "content-studio",
+      "expected_skill": "gather-broll",
+      "prompt": "Find Creative Commons or public-domain archival clips and official vector brand logos for this documentary beat, recording every source URL and license.",
+      "must_not_route_to": [
+        "produce-video-assets",
+        "design-video-thumbnail",
+        "research-video-angle"
+      ]
+    },
+    {
+      "id": "media-broll-03",
+      "plugin": "content-studio",
+      "expected_skill": "gather-broll",
+      "prompt": "Capture clean vertical screenshots of the vendor's live pricing page and documentation table so we have authentic visual evidence for our Short.",
+      "must_not_route_to": [
+        "make-motion-graphics",
+        "compose-editorial-short",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "media-narrate-01",
+      "plugin": "content-studio",
+      "expected_skill": "narrate-and-integrate",
+      "prompt": "I just recorded a rough scratch read of our locked script. Run local Whisper to establish word-level timing authority, cut a representative integration-pass slice, and record the dependency graph.",
+      "must_not_route_to": [
+        "edit-youtube-video",
+        "write-video-script",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "media-narrate-02",
+      "plugin": "content-studio",
+      "expected_skill": "narrate-and-integrate",
+      "prompt": "I re-recorded the scratch narration for section 2; regenerate timing maps and show which downstream motion renders are now stale before full assembly.",
+      "must_not_route_to": [
+        "edit-youtube-video",
+        "run-content-pipeline",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "media-moments-01",
+      "plugin": "content-studio",
+      "expected_skill": "find-short-moments",
+      "prompt": "Our 15-minute long-form video is finished. Analyze the transcript, chapters, and retention curve to rank the best standalone 9:16 Short moments and one Story clip.",
+      "must_not_route_to": [
+        "write-short-script",
+        "edit-vertical-short",
+        "social-derivatives"
+      ]
+    },
+    {
+      "id": "media-moments-02",
+      "plugin": "content-studio",
+      "expected_skill": "find-short-moments",
+      "prompt": "Which self-contained 30-to-50 second sections of this locked YouTube episode work best as standalone Reels and TikToks?",
+      "must_not_route_to": [
+        "social-derivatives",
+        "edit-vertical-short",
+        "measure-video-performance"
+      ]
+    },
+    {
+      "id": "media-review-cut-01",
+      "plugin": "content-studio",
+      "expected_skill": "review-video-cut",
+      "prompt": "Run FFmpeg verification and an independent cut-reviewer pass on rough-cut v02 against the locked script and edit profile, then launch the local cut review page so I can leave timed notes.",
+      "must_not_route_to": [
+        "edit-youtube-video",
+        "edit-vertical-short",
+        "package-video"
+      ]
+    },
+    {
+      "id": "media-review-cut-02",
+      "plugin": "content-studio",
+      "expected_skill": "review-video-cut",
+      "prompt": "Check whether this vertical rough cut has any caption collisions, audio clipping, or pacing drags before I approve it for packaging.",
+      "must_not_route_to": [
+        "edit-vertical-short",
+        "publish-video",
+        "review-video-script"
+      ]
+    },
+    {
+      "id": "media-thumb-design-01",
+      "plugin": "content-studio",
+      "expected_skill": "design-video-thumbnail",
+      "prompt": "Develop three distinct 16:9 YouTube thumbnail concepts (two presenter-led from brand/presenter/ photos and one faceless document concept) with clear color-pair hierarchy.",
+      "must_not_route_to": [
+        "review-video-thumbnails",
+        "package-video",
+        "build-channel-brand"
+      ]
+    },
+    {
+      "id": "media-thumb-design-02",
+      "plugin": "content-studio",
+      "expected_skill": "design-video-thumbnail",
+      "prompt": "Compose a phone-legible 16:9 thumbnail showing a bold hardware object and a crisp three-word hook using our workspace brand palette.",
+      "must_not_route_to": [
+        "review-video-thumbnails",
+        "make-motion-graphics",
+        "produce-video-assets"
+      ]
+    },
+    {
+      "id": "media-thumb-design-03",
+      "plugin": "content-studio",
+      "expected_skill": "design-video-thumbnail",
+      "prompt": "Revise thumbnail concept B to swap the background mood and boost subject separation before we put candidates on the review board.",
+      "must_not_route_to": [
+        "review-video-thumbnails",
+        "package-video"
+      ]
+    },
+    {
+      "id": "media-thumb-review-01",
+      "plugin": "content-studio",
+      "expected_skill": "review-video-thumbnails",
+      "prompt": "Run Pillow checks (phone-feed legibility, luminance contrast, badge safe zone, text budget) on these four 16:9 thumbnail candidates, invoke thumbnail-critic, and open a local options board.",
+      "must_not_route_to": [
+        "design-video-thumbnail",
+        "package-video",
+        "review-video-cut"
+      ]
+    },
+    {
+      "id": "media-thumb-review-02",
+      "plugin": "content-studio",
+      "expected_skill": "review-video-thumbnails",
+      "prompt": "Is this rendered YouTube thumbnail ready for Test & Compare? Check whether any text falls into the bottom-right timestamp corner or fails mobile readability.",
+      "must_not_route_to": [
+        "design-video-thumbnail",
+        "publish-video",
+        "package-video"
+      ]
+    },
+    {
+      "id": "growth-angle-01",
+      "plugin": "content-studio",
+      "expected_skill": "research-video-angle",
+      "prompt": "We committed to a long-form video on browser automation sandboxes. Verify primary sources, analyze competing YouTube packaging, and pitch 3 differentiated angles before scripting.",
+      "must_not_route_to": [
+        "research-short-topics",
+        "research-creator-content",
+        "write-video-script"
+      ]
+    },
+    {
+      "id": "growth-angle-02",
+      "plugin": "content-studio",
+      "expected_skill": "research-video-angle",
+      "prompt": "Stress-test whether this topic has enough audience tension and verifiable evidence to support a 12-minute video before we draft an outline.",
+      "must_not_route_to": [
+        "research-creator-content",
+        "write-video-script"
+      ]
+    },
+    {
+      "id": "growth-angle-03",
+      "plugin": "content-studio",
+      "expected_skill": "research-video-angle",
+      "prompt": "Gather counterevidence and primary documentation for every claim in our committed Short project's angle brief.",
+      "must_not_route_to": [
+        "research-short-topics",
+        "write-short-script",
+        "find"
+      ]
+    },
+    {
+      "id": "growth-short-topics-01",
+      "plugin": "content-studio",
+      "expected_skill": "research-short-topics",
+      "prompt": "What should I make a Short about this week? Scout recent launches, watched creators, and my recent work to rank 3 to 5 ready-to-script angle cards.",
+      "must_not_route_to": [
+        "research-video-angle",
+        "research-creator-content",
+        "write-short-script"
+      ]
+    },
+    {
+      "id": "growth-short-topics-02",
+      "plugin": "content-studio",
+      "expected_skill": "research-short-topics",
+      "prompt": "Did anything major launch in developer tools over the last 48 hours that deserves a same-day Reel or TikTok?",
+      "must_not_route_to": [
+        "research-creator-content",
+        "write-short-script",
+        "research-video-angle"
+      ]
+    },
+    {
+      "id": "growth-short-topics-03",
+      "plugin": "content-studio",
+      "expected_skill": "research-short-topics",
+      "prompt": "Give me four ranked short-form topic cards with concrete proof hooks I can hand straight to write-short-script.",
+      "must_not_route_to": [
+        "write-short-script",
+        "research-video-angle",
+        "plan-content-month"
+      ]
+    },
+    {
+      "id": "growth-creator-01",
+      "plugin": "content-studio",
+      "expected_skill": "research-creator-content",
+      "prompt": "Run our rolling 30-day peer creator pulse across YouTube, X, LinkedIn, and Instagram, enrich top uploads with public captions, and log white-space opportunities into banks/idea-bank/.",
+      "must_not_route_to": [
+        "research-short-topics",
+        "research-video-angle",
+        "measure-video-performance"
+      ]
+    },
+    {
+      "id": "growth-creator-02",
+      "plugin": "content-studio",
+      "expected_skill": "research-creator-content",
+      "prompt": "Update my creator watchlist and check what comparable channels published over the last month without re-reporting previously indexed videos.",
+      "must_not_route_to": [
+        "research-short-topics",
+        "study-reference-video",
+        "social-comment"
+      ]
+    },
+    {
+      "id": "growth-creator-03",
+      "plugin": "content-studio",
+      "expected_skill": "research-creator-content",
+      "prompt": "Save these recurring viewer comments and peer content gaps into our local idea bank for future planning.",
+      "must_not_route_to": [
+        "social-reply",
+        "plan-content-month",
+        "research-video-angle"
+      ]
+    },
+    {
+      "id": "growth-study-ref-01",
+      "plugin": "content-studio",
+      "expected_skill": "study-reference-video",
+      "prompt": "Measure how this public YouTube essay was edited: extract shot-length cadence, cut frequency, camera motion, on-screen text patterns, and a contact sheet into an editing recipe.",
+      "must_not_route_to": [
+        "research-creator-content",
+        "edit-youtube-video"
+      ]
+    },
+    {
+      "id": "growth-study-ref-02",
+      "plugin": "content-studio",
+      "expected_skill": "study-reference-video",
+      "prompt": "Break down the pacing histogram and hook-to-payoff structural rhythm of this single reference Reel so I can adapt its editing grammar.",
+      "must_not_route_to": [
+        "research-short-topics",
+        "edit-vertical-short"
+      ]
+    },
+    {
+      "id": "growth-publish-01",
+      "plugin": "content-studio",
+      "expected_skill": "publish-video",
+      "prompt": "Our master cut and packaging are approved in exports/master/. Run the pre-publish checklist, lint captions, prepare the upload request, and stop for my explicit confirmation before publishing.",
+      "must_not_route_to": [
+        "package-video",
+        "review-video-cut",
+        "measure-video-performance"
+      ]
+    },
+    {
+      "id": "growth-publish-02",
+      "plugin": "content-studio",
+      "expected_skill": "publish-video",
+      "prompt": "Verify our live YouTube and Instagram posts after upload and record the immutable release entry into releases.yaml.",
+      "must_not_route_to": [
+        "measure-video-performance",
+        "package-video",
+        "track-content-calendar"
+      ]
+    },
+    {
+      "id": "growth-publish-03",
+      "plugin": "content-studio",
+      "expected_skill": "publish-video",
+      "prompt": "Run a dry-run preflight on this approved Short master for manual upload across YouTube Shorts, Reels, and TikTok \u2014 do not post without my explicit confirmation.",
+      "must_not_route_to": [
+        "package-video",
+        "social-derivatives",
+        "edit-vertical-short"
+      ]
+    },
+    {
+      "id": "growth-measure-01",
+      "plugin": "content-studio",
+      "expected_skill": "measure-video-performance",
+      "prompt": "Record the due 24-hour and 7-day performance checkpoints from releases.yaml for last week's video and propose an evidence-linked learning into banks/learnings/ without changing taste files.",
+      "must_not_route_to": [
+        "publish-video",
+        "research-creator-content",
+        "social-profile"
+      ]
+    },
+    {
+      "id": "growth-measure-02",
+      "plugin": "content-studio",
+      "expected_skill": "measure-video-performance",
+      "prompt": "Run our cross-platform weekly performance review across YouTube, Instagram, LinkedIn, X, and TikTok and log the winning Test & Compare title-thumbnail pair.",
+      "must_not_route_to": [
+        "track-content-calendar",
+        "social-profile",
+        "research-creator-content"
+      ]
+    },
+    {
+      "id": "connect-dm-offer-01",
+      "plugin": "content-studio",
+      "expected_skill": "set-up-dm-offer",
+      "prompt": "Set up a 'comment CHECKLIST and I will DM you the link' automated keyword offer across Instagram, X, and YouTube backed by my self-hosted Cloudflare Worker, holding activation for my explicit approval.",
+      "must_not_route_to": [
+        "social-dm",
+        "social-reply"
+      ]
+    },
+    {
+      "id": "connect-dm-offer-02",
+      "plugin": "content-studio",
+      "expected_skill": "set-up-dm-offer",
+      "prompt": "Attach our approved Comment-to-DM keyword offer to the newly published Reel and report how many viewers tapped the link.",
+      "must_not_route_to": [
+        "social-dm",
+        "publish-video",
+        "measure-video-performance"
+      ]
+    },
+    {
+      "id": "presenter-likeness-01",
+      "plugin": "content-studio",
+      "expected_skill": "evaluate-presenter-likeness",
+      "prompt": "Run a blind likeness review on these six newly generated presenter photos and update the likeness ledger before we allow any image in a thumbnail or avatar.",
+      "must_not_route_to": [
+        "review-video-thumbnails",
+        "manage-presenter-avatar",
+        "design-video-thumbnail"
+      ]
+    },
+    {
+      "id": "presenter-likeness-02",
+      "plugin": "content-studio",
+      "expected_skill": "evaluate-presenter-likeness",
+      "prompt": "Which generated portraits have an approved likeness ledger entry saying they genuinely look like me, and can I rate this new batch?",
+      "must_not_route_to": [
+        "make-avatar-video",
+        "manage-presenter-avatar",
+        "review-video-thumbnails"
+      ]
+    },
+    {
+      "id": "presenter-avatar-01",
+      "plugin": "content-studio",
+      "expected_skill": "make-avatar-video",
+      "prompt": "Render my synthetic talking-twin avatar speaking these three approved lines with my voice clone preset and lip-synced hard cuts, checking every spoken word.",
+      "must_not_route_to": [
+        "manage-presenter-avatar",
+        "edit-vertical-short",
+        "evaluate-presenter-likeness"
+      ]
+    },
+    {
+      "id": "presenter-avatar-02",
+      "plugin": "content-studio",
+      "expected_skill": "make-avatar-video",
+      "prompt": "Generate a short pickup presenter insert clip lip-synced to my recorded narration audio using the configured digital twin engine.",
+      "must_not_route_to": [
+        "manage-presenter-avatar",
+        "produce-video-assets",
+        "compose-editorial-short"
+      ]
+    },
+    {
+      "id": "presenter-manage-01",
+      "plugin": "content-studio",
+      "expected_skill": "manage-presenter-avatar",
+      "prompt": "Add a new avatar look and delivery preset to presenter-profile.yaml, run the HeyGen preflight credit check, and record consent before rendering anything.",
+      "must_not_route_to": [
+        "make-avatar-video",
+        "evaluate-presenter-likeness",
+        "studio-doctor"
+      ]
+    },
+    {
+      "id": "presenter-manage-02",
+      "plugin": "content-studio",
+      "expected_skill": "manage-presenter-avatar",
+      "prompt": "Retire an old voice preset, switch my presenter billing route between HEYGEN_API_KEY REST and local CLI, and update presenter-profile.yaml.",
+      "must_not_route_to": [
+        "make-avatar-video",
+        "setup-content-studio",
+        "studio-doctor"
+      ]
+    },
+    {
+      "id": "video-editor-01",
+      "plugin": "content-studio",
+      "expected_skill": "video-editor",
+      "prompt": "Publish this finished editorial Short rough cut into the Studio Make tab video editor so I can leave beat-level review notes and rerun only the noted beats.",
+      "must_not_route_to": [
+        "review-video-cut",
+        "compose-editorial-short",
+        "edit-vertical-short"
+      ]
+    },
+    {
+      "id": "video-editor-02",
+      "plugin": "content-studio",
+      "expected_skill": "video-editor",
+      "prompt": "I left three beat notes and a voice note inside the video editor review round \u2014 pull them back and re-render only those affected beats.",
+      "must_not_route_to": [
+        "review-video-cut",
+        "edit-vertical-short",
+        "review-video-script"
+      ]
+    }
+  ]
+}

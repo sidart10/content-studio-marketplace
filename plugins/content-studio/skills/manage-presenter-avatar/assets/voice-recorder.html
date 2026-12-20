@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice recording</title>
+<style>
+/* @kit */
+body { padding-bottom: 140px; }
+.rec-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.field-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.field-row select { background: var(--field); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-ctl); padding: 6px 8px; font: inherit; min-width: 0; max-width: 100%; }
+.meter { margin: 6px 0 10px; }
+.meter .lab { display: flex; justify-content: space-between; font-size: var(--t-sm); color: var(--quiet); }
+.meter .bar { position: relative; height: 14px; background: var(--field); border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--good); transition: width 60ms linear; }
+.meter .fill.hot { background: var(--warn); }
+.meter .fill.over { background: var(--bad); }
+.meter .hold { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); left: 0; }
+.meter .band { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line-strong); border-right: 1px dashed var(--line-strong); }
+.meter.sel .lab b { color: var(--accent); }
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; margin-top: 18px; }
+.sess { display: flex; flex-direction: column; gap: 6px; }
+.sess button { text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-item); padding: 10px 12px; font: inherit; cursor: pointer; }
+.sess button[aria-pressed="true"] { border-color: var(--accent); }
+.sess button small { display: block; color: var(--quiet); margin-top: 2px; }
+.script { font-size: var(--read-size, 22px); line-height: 1.5; }
+.script h3 { font-size: 1em; margin: 1.2em 0 .3em; color: var(--accent); }
+.script .line { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: .4em; padding: .28em 0; border-bottom: 1px solid var(--line); }
+.script .line .n { color: var(--quiet); }
+.script .hint { color: var(--quiet); font-size: .8em; }
+.script .reg { font-size: .62em; vertical-align: .2em; margin-right: .3em; }
+.script p { margin: .7em 0; }
+.script .bullet { padding: .2em 0; }
+.setup { font-size: var(--t-md); }
+.recbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line-strong); padding: 12px 16px; z-index: 5; }
+.recbar .inner { max-width: var(--w-page); margin: 0 auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.recbar .clock { font-size: var(--t-xl); font-weight: 800; min-width: 4.5em; }
+.recbar .who { font-weight: 700; }
+.cue { font-size: var(--t-lg); font-weight: 800; color: var(--accent); }
+.result { margin-top: 12px; }
+.result .flags div { color: var(--warn); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); margin-right: 6px; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+@media (max-width: 860px) { .rec-top, .layout { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="kit-head">
+    <div class="caps">Voice clone training</div>
+    <h1>Voice recording</h1>
+    <p class="lede">Read each session, one file per session. Takes save straight into <code id="outdir">…</code>; an earlier take of the same session is kept, never overwritten.</p>
+  </header>
+
+  <section class="rec-top">
+    <div class="card">
+      <div class="card-head"><b>Microphone</b></div>
+      <div class="field-row">
+        <button class="btn primary" id="allow">Allow microphone</button>
+        <select id="device" aria-label="Input device" hidden></select>
+        <select id="channel" aria-label="Channel" hidden>
+          <option value="0">Input 1 (mic)</option>
+          <option value="1">Input 2</option>
+        </select>
+      </div>
+      <div id="meters"></div>
+      <div class="status" id="micstate">Microphone off.</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><b>Level check</b></div>
+      <div class="list">
+        <div>Say the loudest hook line. Peaks should land in the dashed band (-18 to -6 dBFS) and never turn red (-3).</div>
+        <div>Set the Scarlett's gain knob once, then leave it alone. Air off. 48V on only if your mic needs it.</div>
+        <div>Browser echo cancellation, noise suppression and auto gain are off: this records what the mic hears.</div>
+      </div>
+      <div class="status" id="ctxinfo"></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="sess" id="sessions" aria-label="Sessions">
+      <button id="setupbtn" aria-pressed="false">Setup and registers<small>read once before you start</small></button>
+    </nav>
+    <article>
+      <div class="toolbar">
+        <button id="smaller" aria-label="Smaller text">A−</button>
+        <button id="bigger" aria-label="Bigger text">A+</button>
+      </div>
+      <div id="sessionhead"></div>
+      <div class="script" id="script"></div>
+      <div class="result" id="result"></div>
+    </article>
+  </div>
+</main>
+
+<div class="recbar">
+  <div class="inner">
+    <span class="who" id="who">Pick a session</span>
+    <span class="clock num" id="clock">0:00</span>
+    <button class="btn primary" id="rec" disabled>● Record</button>
+    <button class="btn" id="pause" disabled>Pause</button>
+    <button class="btn good" id="stop" disabled>Stop and save</button>
+    <span class="cue" id="cue"></span>
+    <span class="status" id="savestate"></span>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SR = 48000;
+let ctx, stream, node, sessions = [], current = null, takes = {};
+let chunks = [], recording = false, paused = false, recFrames = 0, lastBlob = null, lastName = null;
+const peaks = [0, 0], holds = [0, 0], holdAt = [0, 0];
+
+function fmt(s) { s = Math.floor(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function db(x) { return x > 0 ? 20 * Math.log10(x) : -120; }
+function pct(d) { return Math.max(0, Math.min(100, (d + 60) / 60 * 100)); }
+
+async function loadScript() {
+  const [s, t] = await Promise.all([fetch('/api/script').then(r => r.json()), fetch('/api/takes').then(r => r.json())]);
+  sessions = s.sessions; $('outdir').textContent = t.out;
+  takes = Object.fromEntries(t.takes.map(x => [x.file, x]));
+  const nav = $('sessions');
+  [...nav.querySelectorAll('button.s')].forEach(b => b.remove());
+  sessions.forEach((x, i) => {
+    const b = document.createElement('button'); b.className = 's'; b.dataset.i = i;
+    const tk = takes[x.file];
+    b.innerHTML = `${x.title}<small>${x.file}${tk ? ` · saved ${fmt(tk.duration_s || 0)}` : ' · not recorded'}</small>`;
+    b.onclick = () => pick(i); nav.appendChild(b);
+  });
+  $('setupbtn').onclick = () => showSetup(s.setup);
+  if (current === null) showSetup(s.setup); else pick(current);
+}
+
+function showSetup(h) {
+  if (recording) return;
+  current = null;
+  document.querySelectorAll('.sess button').forEach(b => b.setAttribute('aria-pressed', b.id === 'setupbtn'));
+  $('sessionhead').innerHTML = ''; $('script').innerHTML = `<div class="setup">${h}</div>`; $('result').innerHTML = '';
+  $('who').textContent = 'Pick a session'; $('rec').disabled = true;
+}
+
+function pick(i) {
+  if (recording) return;
+  current = i; const x = sessions[i];
+  document.querySelectorAll('.sess button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+  const tk = takes[x.file];
+  $('sessionhead').innerHTML = `<h2>${x.title}</h2><div class="meta">Saves as <code>${x.file}</code>${tk ? ` · a take is already saved (${fmt(tk.duration_s || 0)}); recording again keeps it as an earlier take` : ''}</div>`;
+  $('script').innerHTML = x.html; $('result').innerHTML = tk ? resultHtml(tk, 'Saved take') : '';
+  $('who').textContent = x.file; $('rec').disabled = !node;
+  window.scrollTo({ top: 0 });
+}
+
+function resultHtml(m, label) {
+  if (m.error) return `<div class="card"><b>${label}</b><div class="status">Saved, but measuring failed: ${m.error}</div></div>`;
+  const flags = (m.flags || []).filter(f => !f.startsWith('lossy'));
+  return `<div class="card"><div class="card-head"><b>${label}</b> <span class="tag ${flags.length ? 'warn' : 'good'}">${flags.length ? 'check' : 'clean'}</span></div>
+    <div class="list"><div>${fmt(m.duration_s || 0)} long · ${m.lufs} LUFS · true peak ${m.true_peak_db} dBFS · room tail ${m.tail_band} · hiss ${m.hiband}</div></div>
+    <div class="flags">${flags.map(f => `<div>${f}</div>`).join('') || '<div class="status">No problems measured. Listen back if you want; otherwise go on to the next session.</div>'}</div></div>`;
+}
+
+async function allow() {
+  try {
+    const first = await navigator.mediaDevices.getUserMedia({ audio: true }); first.getTracks().forEach(t => t.stop());
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+    const sel = $('device'); sel.innerHTML = devs.map(d => `<option value="${d.deviceId}">${d.label || 'Input'}</option>`).join('');
+    const sc = devs.find(d => /scarlett/i.test(d.label)); if (sc) sel.value = sc.deviceId;
+    sel.hidden = false; $('channel').hidden = false; $('allow').hidden = true;
+    await openDevice(sel.value);
+  } catch (e) { $('micstate').textContent = `Microphone not available: ${e.message}`; }
+}
+
+async function openDevice(id) {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (!ctx) {
+    ctx = new AudioContext({ sampleRate: SR });
+    const code = `class Rec extends AudioWorkletProcessor {
+      constructor(){ super(); this.buf=[[],[]]; this.n=0; }
+      process(inputs){ const i=inputs[0]; if(i&&i.length){ for(let c=0;c<2;c++){ this.buf[c].push(new Float32Array(i[Math.min(c,i.length-1)])); } this.n+=i[0].length;
+        if(this.n>=2048){ const out=this.buf.map(a=>{const r=new Float32Array(this.n);let o=0;for(const b of a){r.set(b,o);o+=b.length;}return r;}); this.port.postMessage({ch:out,real:i.length}); this.buf=[[],[]]; this.n=0; } }
+        return true; } }
+      registerProcessor('rec', Rec);`;
+    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'application/javascript' })));
+  }
+  stream = await navigator.mediaDevices.getUserMedia({ audio: {
+    deviceId: { exact: id }, channelCount: { ideal: 2 }, sampleRate: { ideal: SR },
+    echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  const src = ctx.createMediaStreamSource(stream);
+  if (node) node.disconnect();
+  node = new AudioWorkletNode(ctx, 'rec', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: 'explicit', channelInterpretation: 'discrete' });
+  const mute = ctx.createGain(); mute.gain.value = 0;
+  src.connect(node); node.connect(mute); mute.connect(ctx.destination);
+  node.port.onmessage = onAudio;
+  const st = stream.getAudioTracks()[0].getSettings();
+  $('ctxinfo').textContent = `Recording at ${ctx.sampleRate} Hz, 24-bit mono WAV · device channels: ${st.channelCount || '?'} · echo cancellation ${st.echoCancellation ? 'ON' : 'off'} · noise suppression ${st.noiseSuppression ? 'ON' : 'off'} · auto gain ${st.autoGainControl ? 'ON' : 'off'}`;
+  $('micstate').textContent = 'Listening. Speak to check the level.';
+  if (current !== null) $('rec').disabled = false;
+  if (ctx.state === 'suspended') await ctx.resume();
+}
+
+function onAudio(e) {
+  const { ch, real } = e.data; const sel = +$('channel').value;
+  for (let c = 0; c < 2; c++) { let p = 0; const a = ch[c]; for (let k = 0; k < a.length; k++) { const v = Math.abs(a[k]); if (v > p) p = v; } peaks[c] = Math.max(p, peaks[c] * 0.85); }
+  if (recording && !paused) { chunks.push(ch[Math.min(sel, real - 1)]); recFrames += ch[0].length; }
+  drawMeters(real);
+}
+
+function drawMeters(real) {
+  const sel = +$('channel').value, now = performance.now();
+  let h = '';
+  for (let c = 0; c < Math.max(1, Math.min(2, real)); c++) {
+    const d = db(peaks[c]);
+    if (d > holds[c] || now - holdAt[c] > 1500) { holds[c] = d; holdAt[c] = now; }
+    const cls = d > -3 ? 'over' : d > -6 ? 'hot' : '';
+    h += `<div class="meter ${c === sel ? 'sel' : ''}"><div class="lab"><b>Input ${c + 1}${c === sel ? ' · recording this one' : ''}</b><span class="num">${holds[c] > -100 ? holds[c].toFixed(1) : '−∞'} dBFS</span></div>
+      <div class="bar"><div class="band" style="left:${pct(-18)}%;width:${pct(-6) - pct(-18)}%"></div><div class="fill ${cls}" style="width:${pct(d)}%"></div><div class="hold" style="left:${pct(holds[c])}%"></div></div></div>`;
+  }
+  $('meters').innerHTML = h;
+  if (recording) $('clock').textContent = fmt(recFrames / SR);
+}
+
+function startRec() {
+  if (current === null || !node) return;
+  chunks = []; recFrames = 0; recording = true; paused = false; lastBlob = null;
+  $('rec').disabled = true; $('pause').disabled = false; $('stop').disabled = false; $('savestate').textContent = '';
+  $('who').innerHTML = `<span class="dot"></span>${sessions[current].file}`;
+  $('channel').disabled = $('device').disabled = true;
+  document.querySelectorAll('.sess button').forEach(b => b.disabled = true);
+  let n = 5; $('cue').textContent = `Room tone: stay silent ${n}`;
+  const t = setInterval(() => { n--; if (n > 0) $('cue').textContent = `Room tone: stay silent ${n}`; else { clearInterval(t); $('cue').textContent = 'Go'; setTimeout(() => { if ($('cue').textContent === 'Go') $('cue').textContent = ''; }, 2000); } }, 1000);
+}
+
+function togglePause() {
+  paused = !paused; $('pause').textContent = paused ? 'Resume' : 'Pause';
+  $('who').innerHTML = paused ? `Paused · ${sessions[current].file}` : `<span class="dot"></span>${sessions[current].file}`;
+}
+
+function wav24(frames) {
+  const n = frames.reduce((s, a) => s + a.length, 0), buf = new ArrayBuffer(44 + n * 3), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 3, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 3, true); v.setUint16(32, 3, true); v.setUint16(34, 24, true);
+  w(36, 'data'); v.setUint32(40, n * 3, true);
+  let o = 44;
+  for (const a of frames) for (let k = 0; k < a.length; k++) {
+    let s = Math.max(-1, Math.min(1, a[k])); let x = Math.round(s < 0 ? s * 8388608 : s * 8388607);
+    v.setUint8(o, x & 255); v.setUint8(o + 1, (x >> 8) & 255); v.setUint8(o + 2, (x >> 16) & 255); o += 3;
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+async function stopRec() {
+  recording = false; $('cue').textContent = '';
+  $('pause').disabled = true; $('stop').disabled = true; $('pause').textContent = 'Pause';
+  $('channel').disabled = $('device').disabled = false;
+  document.querySelectorAll('.sess button').forEach(b => b.disabled = false);
+  lastName = sessions[current].file; lastBlob = wav24(chunks); chunks = [];
+  $('who').textContent = lastName;
+  await save();
+}
+
+async function save() {
+  $('savestate').textContent = 'Saving…';
+  try {
+    const r = await fetch(`/api/save?name=${encodeURIComponent(lastName)}`, { method: 'POST', body: lastBlob });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+    $('savestate').textContent = `Saved ${j.file}${j.kept_previous ? ` (earlier take kept as ${j.kept_previous})` : ''}`;
+    lastBlob = null; $('rec').disabled = false;
+    $('result').innerHTML = resultHtml(j, 'This take');
+    await loadScript();
+  } catch (e) {
+    const url = URL.createObjectURL(lastBlob);
+    $('savestate').innerHTML = `Not saved: ${e.message} · <button class="btn" id="retry">Retry</button> <a class="btn" href="${url}" download="${lastName}">Download the WAV</a>`;
+    $('retry').onclick = save; $('rec').disabled = false;
+  }
+}
+
+$('allow').onclick = allow;
+$('device').onchange = (e) => openDevice(e.target.value);
+$('channel').onchange = () => drawMeters(2);
+$('rec').onclick = startRec;
+$('pause').onclick = togglePause;
+$('stop').onclick = stopRec;
+let size = 22;
+$('bigger').onclick = () => { size = Math.min(40, size + 2); document.documentElement.style.setProperty('--read-size', size + 'px'); };
+$('smaller').onclick = () => { size = Math.max(14, size - 2); document.documentElement.style.setProperty('--read-size', size + 'px'); };
+window.addEventListener('beforeunload', (e) => { if (recording || lastBlob) { e.preventDefault(); e.returnValue = ''; } });
+loadScript();
+</script>
+</body>
+</html>

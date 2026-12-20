@@ -1,0 +1,598 @@
+<meta charset="utf-8">
+<title>Crate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* @kit */
+[hidden] { display: none !important }
+/* Crate: the asset app beside Studio. One fixed shell (name, search, seven tabs) over a working column, a drawer for one
+   thing, and a player bar for sound. Layout only; every colour, font and component comes from the kit. */
+body { padding-bottom: 96px }
+.crate { max-width: var(--w-page); margin: 0 auto; padding-block: 0 40px; display: grid; gap: 22px; min-width: 0 }
+.shell { display: grid; gap: 12px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding-block: 16px 0; border-bottom: 1px solid var(--line) }
+.shell .row1 { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between }
+.brand { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap }
+.brand h1 { font: 800 22px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase }
+.brand .facts { font: 600 var(--t-xs) var(--f-body); color: var(--quiet); letter-spacing: .14em; text-transform: uppercase }
+.search { position: relative; flex: 0 1 360px; min-width: 220px }
+.search input { width: 100%; padding-right: 36px }
+.search kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--quiet) }
+.nav { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none }
+.nav button { font: 600 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--quiet); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 0 10px; cursor: pointer; white-space: nowrap }
+.nav button:hover { color: var(--ink) }
+.nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent) }
+.nav .count { margin-left: 6px }
+.view { display: grid; gap: 22px; min-width: 0 }
+.view-head { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: flex-end; justify-content: space-between }
+.view-head h2 { font: 800 var(--t-xl)/1.1 var(--f-title); letter-spacing: -.02em }
+.view-head p { margin: 6px 0 0; color: var(--quiet); max-width: 70ch }
+.sec { display: grid; gap: 14px; min-width: 0 }
+.sec > .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong) }
+.sec-h .caps b { color: var(--ink); font-weight: 600; margin-left: 6px }
+.sec-h .meta { margin: 0 }
+
+/* Sound: folder rail left, rows right */
+.split { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 28px; align-items: start }
+.rail { position: sticky; top: 132px; display: grid; gap: 18px; max-height: calc(100vh - 240px); overflow-y: auto; padding-right: 6px }
+.rail .group { display: grid; gap: 1px }
+.rail .group > .caps { padding: 0 0 8px; border-bottom: 1px solid var(--line-strong); margin-bottom: 4px }
+.rail button { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; border-left: 2px solid transparent; padding: 7px 8px 7px 10px; color: var(--quiet); font: 500 var(--t-base)/1.25 var(--f-body); cursor: pointer; border-radius: 0 }
+.rail button:hover { color: var(--ink); background: var(--card) }
+.rail button[aria-pressed="true"] { color: var(--ink); border-left-color: var(--accent); background: var(--card) }
+.rail .num { font-size: var(--t-sm); color: var(--quiet) }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.filters .gap { flex: 1 }
+.rows { display: grid; border-top: 1px solid var(--line) }
+.srow { display: grid; grid-template-columns: 40px minmax(0, 1fr) 150px 60px 56px 54px 128px 40px; gap: 12px; align-items: center; padding: 8px 6px 8px 4px; border-bottom: 1px solid var(--line); border-left: 2px solid transparent; cursor: pointer; min-width: 0 }
+.srow:hover { background: var(--card) }
+.srow.on { background: var(--card); border-left-color: var(--accent) }
+.srow .t { min-width: 0 }
+.srow .t b { display: block; font: 600 var(--t-base)/1.3 var(--f-title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.srow .t span { display: block; font-size: var(--t-sm); color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.srow .c { font-size: var(--t-sm); color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.srow .n { font-size: var(--t-sm); text-align: right; font-variant-numeric: tabular-nums }
+.srow.head { cursor: default; padding-block: 0 8px; border-left-color: transparent; background: none }
+.srow.head span { font: 600 var(--t-xs) var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--quiet) }
+.play { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: transparent; color: var(--ink); cursor: pointer; padding: 0 }
+.play:hover { border-color: var(--ink) }
+.play:disabled { opacity: .3; cursor: not-allowed }
+.play svg { width: 12px; height: 12px; fill: currentColor }
+.srow.on .play { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.copy { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--quiet); cursor: pointer; padding: 0 }
+.copy:hover { color: var(--ink); border-color: var(--line-strong) }
+.copy svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7 }
+.energy { display: inline-grid; grid-auto-flow: column; gap: 2px; align-items: end; height: 12px }
+.energy i { width: 5px; background: var(--line-strong) }
+.energy i:nth-child(1) { height: 5px } .energy i:nth-child(2) { height: 8px } .energy i:nth-child(3) { height: 12px }
+.energy i.on { background: var(--ink) }
+.uselater { color: var(--quiet) }
+@media (max-width: 1020px) { .srow { grid-template-columns: 40px minmax(0, 1fr) 56px 120px 40px } .srow .hide-m { display: none } }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr } .rail { position: static; max-height: none; grid-auto-flow: row } .rail .group { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) } .rail .group > .caps { grid-column: 1 / -1 } }
+
+/* Trending: rank in the catalogue slot */
+.trow { display: grid; grid-template-columns: 96px minmax(0, 1fr) 56px 150px 96px 132px 72px; gap: 14px; align-items: center; padding: 12px 6px; border-bottom: 1px solid var(--line) }
+.trow .catno { font-size: var(--t-lg) }
+.trow .t b { display: block; font: 600 var(--t-base)/1.3 var(--f-title) }
+.trow .t span { font-size: var(--t-sm); color: var(--quiet) }
+.sq { display: inline-flex; gap: 3px }
+.sq i { width: 10px; height: 10px; background: var(--c) }
+@media (max-width: 900px) { .trow { grid-template-columns: 48px minmax(0, 1fr) auto } .trow .hide-m { display: none } }
+
+/* Player bar: fixed under everything while a sound is loaded */
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--card); border-top: 1px solid var(--line-strong); padding: 10px max(16px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) }
+.player .in { max-width: var(--w-page); margin: 0 auto; display: grid; grid-template-columns: 260px auto minmax(0, 1fr) auto; gap: 18px; align-items: center }
+.player .now b { display: block; font: 700 var(--t-base)/1.25 var(--f-title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.player .now span { display: block; font-size: var(--t-sm); color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.player .ctl { display: flex; gap: 6px }
+.player .ctl .play { width: 38px; height: 38px }
+.wave { position: relative; height: 44px; display: flex; align-items: center; gap: 1px; cursor: pointer; min-width: 0 }
+.wave i { flex: 1 1 0; min-width: 1px; background: var(--line-strong) }
+.wave i.p { background: var(--ink) }
+.wave .head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none }
+.wave .bar { position: absolute; bottom: -6px; width: 1px; height: 4px; background: var(--quiet); pointer-events: none }
+.player .time { font: 600 var(--t-sm) var(--f-body); color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap }
+@media (max-width: 760px) { .player .in { grid-template-columns: minmax(0, 1fr) auto; } .player .wave { grid-column: 1 / -1; order: 3 } .player .time { display: none } }
+
+/* Tiles: graphics, B-roll, thumbnails, logos, icons */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--tw, 230px), 100%), 1fr)); gap: 14px }
+.tile { display: grid; gap: 8px; align-content: start; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--ink); font: inherit; min-width: 0 }
+.tile .pic { aspect-ratio: var(--ar, 16 / 9); background: var(--field); border: 1px solid var(--line); border-radius: var(--r-item); overflow: hidden; display: grid; place-items: center; color: var(--quiet); font: 600 var(--t-xs) var(--f-body); letter-spacing: .14em; text-transform: uppercase; transition: border-color .15s }
+.tile:hover .pic { border-color: var(--quiet) }
+.tile .pic img { width: 100%; height: 100%; object-fit: cover; display: block }
+.tile .pic.fit img { object-fit: contain; padding: 14%; }
+.tile .pic.ink { background: var(--ink) }
+.tile .tt { font: 600 var(--t-base)/1.3 var(--f-title); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
+.tile .sub { font-size: var(--t-sm); color: var(--quiet); line-height: 1.4 }
+.tile .line { display: flex; justify-content: space-between; gap: 8px; align-items: center; min-width: 0 }
+.tile .catno { font-size: var(--t-lg) }
+.tpl { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; text-align: left; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 14px 0 4px; color: var(--ink); cursor: pointer; font: inherit; min-width: 0 }
+.tpl:hover h4 { color: var(--accent) }
+.tpl h4 { margin: 0 0 4px; font: 600 var(--t-md)/1.3 var(--f-title) }
+.tpl .pic { margin-top: 10px; aspect-ratio: 16 / 9; background: var(--field); border: 1px solid var(--line); border-radius: var(--r-item); overflow: hidden }
+.tpl .pic { display: grid; place-items: center; color: var(--quiet); font-size: var(--t-sm) }
+.tpl .pic img { width: 100%; height: 100%; object-fit: cover; display: block }
+.tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 6px 28px }
+
+/* Thumbnails: one catalogue row per video */
+.vrow { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start }
+.vrow h3 { margin: 6px 0 0; font: 700 var(--t-md)/1.3 var(--f-title) }
+.vrow .imgs { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start }
+.vrow .imgs .tile { width: 250px }
+.vrow .imgs .tile.v { width: 120px }
+@media (max-width: 760px) { .vrow { grid-template-columns: 1fr } .vrow .imgs .tile { width: calc(50% - 6px) } .vrow .imgs .tile.v { width: calc(33% - 8px) } }
+
+/* Drawer: one thing at a time */
+.backdrop { position: fixed; inset: 0; background: var(--scrim); z-index: 20; opacity: .6 }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 21; width: min(560px, 100%); background: var(--bg); border-left: 1px solid var(--line); box-shadow: var(--shadow); overflow-y: auto; padding: 20px 20px 120px; display: grid; grid-auto-rows: max-content; gap: 18px }
+.drawer .dh { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px }
+.drawer h2 { font: 800 var(--t-lg)/1.2 var(--f-title) }
+.drawer .media { background: var(--screen); border: 1px solid var(--line); border-radius: var(--r-item); overflow: hidden; display: grid; place-items: center }
+.drawer .media img, .drawer .media video { width: 100%; max-height: 70vh; object-fit: contain; display: block }
+.drawer .media.tall { max-height: 70vh; overflow-y: auto; place-items: start }
+.drawer .media.tall img { max-height: none }
+.facts-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 }
+.facts-list dt { color: var(--quiet); font-size: var(--t-sm) }
+.facts-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere }
+.path { font-size: var(--t-sm); color: var(--quiet); overflow-wrap: anywhere }
+.variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px }
+.variant { display: grid; gap: 6px; background: none; border: 0; padding: 0; color: var(--quiet); font: 600 var(--t-xs) var(--f-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; text-align: left }
+.variant .pic { aspect-ratio: 1; background: var(--field); border: 1px solid var(--line); border-radius: var(--r-item); display: grid; place-items: center; padding: 14% }
+.variant .pic.ink { background: var(--ink) }
+.variant .pic img { max-width: 100%; max-height: 100%; display: block }
+.variant:hover { color: var(--ink) }
+.more-row { display: flex; justify-content: center; padding-top: 6px }
+</style>
+
+<div class="crate">
+  <header class="shell">
+    <div class="row1">
+      <div class="brand"><h1>Crate</h1><span class="facts" id="facts">Loading…</span></div>
+      <label class="search"><input type="search" id="q" placeholder="Search everything" aria-label="Search every asset" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+    <nav class="nav" role="tablist" id="nav"></nav>
+  </header>
+  <main id="view" class="view"><p class="status">Reading the banks…</p></main>
+</div>
+
+<div class="player" id="player" hidden>
+  <div class="in">
+    <div class="now"><b id="pTitle"></b><span id="pSub"></span></div>
+    <div class="ctl">
+      <button class="play" id="pPrev" aria-label="Previous sound" title="Previous (↑)"><svg viewBox="0 0 12 12"><path d="M2 1h2v10H2zM11 1v10L4.5 6z"/></svg></button>
+      <button class="play" id="pPlay" aria-label="Play or pause" title="Play or pause (space)"></button>
+      <button class="play" id="pNext" aria-label="Next sound" title="Next (↓)"><svg viewBox="0 0 12 12"><path d="M8 1h2v10H8zM1 1v10l6.5-5z"/></svg></button>
+    </div>
+    <div class="wave" id="wave" aria-label="Seek"></div>
+    <div class="row"><span class="time" id="pTime">0:00</span><button class="copy" id="pCopy" aria-label="Copy file path" title="Copy file path (C)"></button></div>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICON = {
+  play: '<svg viewBox="0 0 12 12"><path d="M2 1v10l9-5z"/></svg>',
+  pause: '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>',
+  copy: '<svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>',
+};
+const PLAT = { tiktok: "--p-tiktok", instagram: "--p-instagram", shorts: "--p-shorts", youtube: "--p-youtube" };
+const RIGHTS = {
+  cleared: ["good", "Cleared"], unverified: ["warn", "Unverified"], "in-app-only": ["", "In-app only"], original: ["", "Original sound"],
+  "needs-context": ["warn", "Needs comment"], "needs-approval": ["warn", "Needs approval"], "reference-only": ["bad", "Reference only"],
+};
+const STATUS = { "in-edit": ["good", "In the edit"], approved: ["good", "Approved"], made: ["", "Made"], cut: ["", "Cut"], rejected: ["bad", "Rejected"] };
+const TABS = [["sound", "Sound"], ["trending", "Trending sounds"], ["graphics", "Graphics"], ["thumbnails", "Thumbnails"], ["broll", "B-roll"], ["logos", "Logos & icons"], ["looks", "Looks"]];
+
+let D = null, Q = "", state = { tab: "sound", folder: "all", rights: "all", sort: "name", gvideo: "all", gstatus: "all", platform: "all", lane: "all" };
+let queue = [], current = null, shown = {};
+
+const tag = (k, map) => { const [c, w] = map[k] || ["", k || "—"]; return `<span class="tag ${c}">${esc(w)}</span>`; };
+const mmss = s => s == null || isNaN(s) ? "—" : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const len = s => s == null ? "—" : s < 0.1 ? "<0.1 s" : s < 10 ? `${s.toFixed(1)} s` : mmss(s);
+/* Two homes: on this Mac the local server streams every file; on claude.ai the page reads the artifact database and
+   shows the small copies uploaded with it (D.urls), so anything not uploaded says it lives on the Mac. */
+let ONLINE = false;
+const url = k => (D && D.urls && D.urls[k]) || "about:invalid";
+const thumb = (p, w = 480) => ONLINE ? url(p) : `/thumb?p=${encodeURIComponent(p)}&w=${w}`;
+const file = p => ONLINE ? url(p) : `/file?p=${encodeURIComponent(p)}`;
+const posterSrc = k => ONLINE ? url("poster:" + k) : `/poster?k=${encodeURIComponent(k)}`;
+const playable = s => !!s.file && (!ONLINE || !!(D.urls && D.urls[s.file]));
+const hit = (...parts) => !Q || Q.split(/\s+/).every(w => parts.join(" ").toLowerCase().includes(w));
+const LABEL = { "anime-jrock": "Anime J-rock", "lo-fi-chill": "Lo-fi chill", "hip-hop-trap": "Hip-hop & trap", "electronic-edm": "Electronic & EDM", "pop-upbeat": "Pop & upbeat", "pets-cute": "Pets & cute", "suspense-dark": "Suspense & dark", "comedy-quirky": "Comedy & quirky", "cinematic-epic": "Cinematic & epic", "action-hype": "Action & hype", "uplifting-motivational": "Uplifting", "anime-game": "Anime & game", "tech-intro": "Tech intro", "whoosh-transition": "Whooshes", "ui-pop": "UI pops", "fail-wrong": "Fails & wrong", "success-win": "Success & win", "gasp-wow": "Gasps & wow", "crowd-reaction": "Crowd reactions", "cartoon-funny": "Cartoon & funny", "meme-reactions": "Meme reactions", "record-scratch": "Record scratch", "magic-sparkle": "Magic & sparkle", "dog": "Dog", "laugh": "Laughs", "impact": "Impacts", "scream": "Screams", "suspense": "Suspense hits", "glitch": "Glitches", "typing": "Typing", "countdown": "Countdowns" };
+const fname = k => LABEL[k] || nice(k);
+const nice = s => String(s || "").replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
+const compact = n => !n ? "—" : n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, "")}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n);
+const day = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const short = v => String(v || "").replace(/^VID-\d{4}-\d{2}-/, "").replace(/-/g, " ");
+addEventListener("error", e => {
+  const t = e.target;
+  if (t.tagName !== "IMG" || t.dataset.gone) return;
+  const n = document.createElement("span"); n.textContent = ONLINE ? "On your Mac" : "No picture"; n.dataset.gone = 1; t.replaceWith(n);
+}, true);
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1600); };
+async function copyPath(p) {
+  try { await navigator.clipboard.writeText(p); } catch { const a = document.createElement("textarea"); a.value = p; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast("Path copied");
+}
+
+/* ---------- Matching per tab, so the tab counts follow the search ---------- */
+const lib = () => D.sound.sounds.filter(s => s.file);
+const trend = () => D.sound.sounds.filter(s => !s.file);
+function soundMatches() {
+  return lib().filter(s => (state.folder === "all" || s.folder === state.folder || (state.folder === "music" && s.folder.startsWith("music/")) || (state.folder === "sfx" && s.folder.startsWith("sfx/")))
+    && (state.rights === "all" || s.rights === state.rights)
+    && hit(s.title, s.artist, s.folder, s.mood, s.use, s.license, s.credit, s.id));
+}
+const dogNiche = s => /-search:/.test(s.source || "");
+const trendMatches = () => trend().filter(s => (state.platform === "all" || s.platforms.includes(state.platform)) && (state.lane === "all" || (state.lane === "dog") === dogNiche(s)) && hit(s.title, s.artist, s.use, s.mood, s.platforms.join(" "), s.kind));
+const gMatches = () => D.graphics.items.filter(i => (state.gvideo === "all" || i.video === state.gvideo) && (state.gstatus === "all" || i.status === state.gstatus) && hit(i.item, i.beat, i.kind, i.video, i.tags.join(" "), i.sid_said));
+const tplMatches = () => D.graphics.templates.filter(t => hit(t.id, t.name, t.use_for, t.props.join(" ")));
+const vMatches = () => D.thumbnails.videos.filter(v => hit(v.video, v.title, v.images.map(i => i.name).join(" ")));
+const bMatches = () => D.broll.filter(b => hit(b.id, b.video, b.publisher, b.kind, b.url, b.rights));
+const logoMatches = () => D.logos.filter(l => hit(l.slug, l.name));
+const iconMatches = () => D.icons.filter(p => hit(p.split("/").pop()));
+const LK = () => D.looks || { looks: [], trees: [] };
+const lookMatches = () => LK().looks.filter(l => hit(l.name, l.title, Object.keys(l.files).join(" "), "look lut"));
+const treeMatches = () => LK().trees.filter(t => hit(t.name, t.apply_to, t.nodes.map(n => n.label).join(" "), "node tree powergrade"));
+const COUNT = {
+  sound: () => lib().filter(s => hit(s.title, s.artist, s.folder, s.mood, s.use, s.license, s.credit, s.id)).length,
+  trending: () => trend().filter(s => hit(s.title, s.artist, s.use, s.mood, s.platforms.join(" "), s.kind)).length,
+  graphics: () => D.graphics.items.filter(i => hit(i.item, i.beat, i.kind, i.video, i.tags.join(" "), i.sid_said)).length + tplMatches().length,
+  thumbnails: () => vMatches().reduce((n, v) => n + v.images.length, 0),
+  broll: () => bMatches().length,
+  logos: () => logoMatches().length + iconMatches().length,
+  looks: () => lookMatches().length + treeMatches().length,
+};
+
+function nav() {
+  $("#nav").innerHTML = TABS.map(([k, w]) => `<button role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${w}<span class="count">${COUNT[k]().toLocaleString()}</span></button>`).join("");
+}
+
+/* ---------- Sound ---------- */
+function folderLabel(k) {
+  if (k === "all") return "All sound";
+  if (k === "music") return "All music";
+  if (k === "sfx") return "All sound effects";
+  return fname(k.split("/")[1]);
+}
+function viewSound() {
+  const all = lib(), folders = D.sound.folders;
+  const n = k => all.filter(s => k === "all" || s.folder === k || s.folder.startsWith(k + "/")).length;
+  const rail = ["music", "sfx"].map(t => `<div class="group"><span class="caps">${t === "music" ? "Music" : "Sound effects"}</span>
+      <button data-folder="${t}" aria-pressed="${state.folder === t}">All ${t === "music" ? "music" : "effects"}<span class="num">${n(t)}</span></button>
+      ${folders.filter(f => f.type === t).map(f => `<button data-folder="${f.key}" aria-pressed="${state.folder === f.key}">${esc(fname(f.name))}<span class="num">${n(f.key)}</span></button>`).join("")}</div>`).join("");
+  const f = folders.find(x => x.key === state.folder);
+  let rows = soundMatches();
+  const by = { name: (a, b) => a.title.localeCompare(b.title), bpm: (a, b) => (a.bpm ?? 1e9) - (b.bpm ?? 1e9), dur: (a, b) => (a.dur ?? 1e9) - (b.dur ?? 1e9), "dur-long": (a, b) => (b.dur ?? 0) - (a.dur ?? 0) }[state.sort];
+  rows.sort(by);
+  queue = rows.filter(playable);
+  const lim = shown.sound || 300;
+  const lede = f ? `${esc(f.use_for || f.about)}` : state.folder === "all" ? "Every licensed music track and sound effect on this Mac. Only Cleared sounds go into a master; copy their credit line into the description." : esc(folderLabel(state.folder));
+  return `<div class="split"><aside class="rail" aria-label="Folders"><div class="group"><button data-folder="all" aria-pressed="${state.folder === "all"}">All sound<span class="num">${all.length}</span></button></div>${rail}</aside>
+    <section class="sec">
+      <div class="view-head"><div><h2>${esc(folderLabel(state.folder))}</h2><p>${f ? "<b>Use it for:</b> " : ""}${lede}</p>${ONLINE ? `<p>Sounds play in Crate on your Mac; here you can browse them, their rights and BPM, and copy a path.${queue.length ? ` ${queue.length} play here as a test.` : ""}</p>` : ""}</div></div>
+      <div class="filters">
+        <button class="pick" data-rights="all" aria-pressed="${state.rights === "all"}">All rights</button>
+        <button class="pick" data-rights="cleared" aria-pressed="${state.rights === "cleared"}">Cleared</button>
+        <button class="pick" data-rights="unverified" aria-pressed="${state.rights === "unverified"}">Unverified</button>
+        <span class="gap"></span>
+        <select id="sort" aria-label="Sort"><option value="name">Name</option><option value="bpm">Slowest first</option><option value="dur">Shortest first</option><option value="dur-long">Longest first</option></select>
+        <span class="meta">${rows.length.toLocaleString()} sounds</span>
+      </div>
+      <div class="rows">
+        <div class="srow head"><span></span><span>Title</span><span class="hide-m">Folder</span><span class="n hide-m">BPM</span><span class="n">Length</span><span class="hide-m">Energy</span><span>Rights</span><span></span></div>
+        ${rows.slice(0, lim).map(s => soundRow(s)).join("") || `<div class="empty">No sounds match.</div>`}
+      </div>
+      ${rows.length > lim ? `<div class="more-row"><button class="btn" data-more="sound">Show ${Math.min(300, rows.length - lim)} more</button></div>` : ""}
+    </section></div>`;
+}
+function soundRow(s) {
+  const lv = { low: 1, medium: 2, high: 3 }[s.energy] || 0;
+  const sub = [s.artist, s.use].filter(Boolean).join(" · ");
+  const qi = queue.findIndex(x => x.id === s.id);
+  return `<div class="srow${current && current.id === s.id ? " on" : ""}" data-i="${qi}" data-sound="${esc(s.id)}">
+    <button class="play" data-play="${qi}" aria-label="Play ${esc(s.title)}"${playable(s) ? "" : ` disabled title="Plays in Crate on your Mac"`}>${current && current.id === s.id && !$("#audio").paused ? ICON.pause : ICON.play}</button>
+    <div class="t"><b>${esc(s.title)}</b><span>${esc(sub || s.license || "")}</span></div>
+    <span class="c hide-m">${esc(fname((s.folder || "").split("/")[1]))}</span>
+    <span class="n hide-m">${s.bpm ? Math.round(s.bpm) : "—"}</span>
+    <span class="n">${len(s.dur)}</span>
+    <span class="hide-m">${lv ? `<span class="energy" title="${esc(s.energy)} energy">${[1, 2, 3].map(k => `<i class="${k <= lv ? "on" : ""}"></i>`).join("")}</span>` : `<span class="uselater">—</span>`}</span>
+    <span>${tag(s.rights, RIGHTS)}</span>
+    <button class="copy" data-copy="${esc(s.file)}" aria-label="Copy path" title="Copy path">${ICON.copy}</button></div>`;
+}
+
+/* Player */
+const audio = $("#audio");
+async function load(s, play = true) {
+  current = s;
+  audio.src = file(s.file);
+  $("#player").hidden = false;
+  $("#pTitle").textContent = s.title;
+  $("#pSub").textContent = [fname((s.folder || "").split("/")[1]), s.bpm ? `${Math.round(s.bpm)} BPM` : "", RIGHTS[s.rights]?.[1]].filter(Boolean).join(" · ");
+  drawWave([]);
+  if (play) audio.play().catch(() => {});
+  markRows();
+  if (ONLINE) return drawWave(s.peaks || []);
+  const [pk, bt] = await Promise.all([fetch(`/peaks?p=${encodeURIComponent(s.file)}`).then(r => r.ok ? r.json() : []).catch(() => []),
+                                      s.bpm ? fetch(`/beats?id=${encodeURIComponent(s.id)}`).then(r => r.json()).catch(() => ({})) : {}]);
+  if (current !== s) return;
+  drawWave(pk, bt);
+}
+function drawWave(pk, bt = {}) {
+  const w = $("#wave");
+  const vals = pk.length ? pk : Array(120).fill(.04);
+  w.innerHTML = vals.map(v => `<i style="height:${Math.max(2, Math.round(v * 44))}px"></i>`).join("") + `<span class="head" id="phead" style="left:0"></span>` +
+    ((bt.downbeats || []).length && bt.duration && bt.downbeats.length < 400 ? bt.downbeats.map(t => `<span class="bar" style="left:${(t / bt.duration * 100).toFixed(2)}%"></span>`).join("") : "");
+  w.title = bt.bpm ? `${Math.round(bt.bpm)} BPM; ticks mark bars from the first beat` : "";
+  tick();
+}
+function tick() {
+  const d = audio.duration || current?.dur || 0, t = audio.currentTime || 0, f = d ? t / d : 0;
+  const bars = $("#wave").querySelectorAll("i"), cut = Math.round(f * bars.length);
+  bars.forEach((b, i) => b.classList.toggle("p", i < cut));
+  const h = $("#phead"); if (h) h.style.left = `${(f * 100).toFixed(2)}%`;
+  $("#pTime").textContent = `${mmss(t)} / ${mmss(d)}`;
+}
+function markRows() {
+  document.querySelectorAll(".srow[data-sound]").forEach(r => {
+    const on = current && r.dataset.sound === current.id;
+    r.classList.toggle("on", !!on);
+    const b = r.querySelector(".play"); if (b) b.innerHTML = on && !audio.paused ? ICON.pause : ICON.play;
+  });
+  $("#pPlay").innerHTML = audio.paused ? ICON.play : ICON.pause;
+}
+function step(dir) {
+  if (!queue.length) return;
+  const i = current ? queue.findIndex(s => s.id === current.id) : -1;
+  const s = queue[Math.max(0, Math.min(queue.length - 1, i + dir))];
+  if (s) { load(s); document.querySelector(`.srow[data-sound="${CSS.escape(s.id)}"]`)?.scrollIntoView({ block: "nearest" }); }
+}
+const toggle = () => { if (!current) return queue[0] && load(queue[0]); audio.paused ? audio.play() : audio.pause(); };
+audio.addEventListener("timeupdate", tick);
+["play", "pause", "ended"].forEach(e => audio.addEventListener(e, markRows));
+audio.addEventListener("error", () => current && toast(ONLINE ? "This sound doesn't play here yet; it plays in Crate on your Mac" : "Couldn't play this file"));
+$("#pPlay").onclick = toggle; $("#pPrev").onclick = () => step(-1); $("#pNext").onclick = () => step(1);
+$("#pCopy").innerHTML = ICON.copy; $("#pCopy").onclick = () => current && copyPath(current.file);
+$("#wave").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
+
+/* ---------- Trending ---------- */
+function viewTrending() {
+  const rows = trendMatches().sort((a, b) => (b.uses_on_platform ?? -1) - (a.uses_on_platform ?? -1) || (a.rank ?? 1e9) - (b.rank ?? 1e9));
+  const lim = shown.trending || 150;
+  const plats = ["tiktok", "instagram"];
+  return `<div class="view-head"><div><h2>Trending sounds</h2><p>Sounds seen on TikTok and Instagram Reels, most used first: the charts and roundups, and saved niche searches. These live in the apps: pick them in the app's music picker. They are never downloaded or burned into a master.</p></div></div>
+    <div class="filters">
+      <button class="pick" data-platform="all" aria-pressed="${state.platform === "all"}">Every app</button>
+      ${plats.map(p => `<button class="pick" data-platform="${p}" aria-pressed="${state.platform === p}">${p === "tiktok" ? "TikTok" : "Instagram"}</button>`).join("")}
+      <span class="gap"></span>
+      ${[["all", "Charts & niche"], ["charts", "Charts & roundups"], ["dog", "Niche"]].map(([k, w]) => `<button class="pick" data-lane="${k}" aria-pressed="${state.lane === k}">${w}</button>`).join("")}
+      <span class="meta">${rows.length.toLocaleString()} sounds · bank read ${esc((D.sound.generated || "").slice(0, 10))}</span>
+    </div>
+    <div class="rows">${rows.slice(0, lim).map((s, i) => `<div class="trow">
+      <span class="catno">${compact(s.uses_on_platform)}<small>${s.uses_on_platform ? "uses" : "uses unknown"}</small></span>
+      <div class="t"><b>${esc(s.title)}</b><span>${esc([s.artist, s.use].filter(Boolean).join(" · ") || s.mood || "")}</span></div>
+      <span class="sq" title="${esc(s.platforms.join(", "))}">${s.platforms.map(p => `<i style="--c:var(${PLAT[p] || "--quiet"})"></i>`).join("")}</span>
+      <span class="meta hide-m">${s.rank ? `#${s.rank} ${dogNiche(s) ? "in dog search" : "on the chart"}` : ""}</span>
+      <span class="meta hide-m">${s.last_seen ? `Seen ${esc(day(s.last_seen))}` : ""}</span>
+      <span class="hide-m">${tag(s.rights, RIGHTS)}</span>
+      <span>${s.link ? `<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">Open</a>` : ""}</span></div>`).join("") || `<div class="empty">No sounds match.</div>`}</div>
+    ${rows.length > lim ? `<div class="more-row"><button class="btn" data-more="trending">Show ${Math.min(150, rows.length - lim)} more</button></div>` : ""}`;
+}
+
+/* ---------- Graphics ---------- */
+function viewGraphics() {
+  const g = D.graphics, tpls = tplMatches(), items = gMatches();
+  const vids = [...new Set(g.items.map(i => i.video))];
+  const lim = shown.graphics || 60;
+  const waiting = g.pitches_waiting.length ? `<div class="signal"><span class="caps">Waiting on you</span><b>${g.pitches_waiting.length} graphic idea${g.pitches_waiting.length > 1 ? "s" : ""} to approve or pass</b>
+      <span class="meta">${esc(g.pitches_waiting.map(p => `${p.id} ${p.name}`).join(" · "))}. Decide on the graphics library page: <kbd>library_page.py serve</kbd></span></div>` : "";
+  return `<div class="view-head"><div><h2>Graphics</h2><p>Library templates every video can reuse, then every motion piece made so far, by video. Open one to watch its latest render.</p></div></div>
+    ${waiting}
+    <section class="sec"><div class="sec-h"><span class="caps">Library templates<b>${tpls.length}</b></span></div>
+      <div class="tpls">${tpls.map(t => `<button class="tpl" data-tpl="${esc(t.id)}"><span class="catno">${esc(t.id)}<small>${t.uses ? `${t.uses} uses` : "unused"}</small></span>
+        <div><h4>${esc(t.name)}</h4><div class="sub clamp2 meta">${esc(t.use_for)}</div><div class="pic"><img loading="lazy" alt="" src="${posterSrc(t.poster)}"></div></div></button>`).join("") || `<div class="empty">No templates match.</div>`}</div></section>
+    <section class="sec"><div class="sec-h"><span class="caps">Every graphic<b>${items.length}</b></span>
+        <div class="filters"><select id="gvideo" aria-label="Video"><option value="all">Every video</option>${vids.map(v => `<option value="${esc(v)}" ${state.gvideo === v ? "selected" : ""}>${esc(short(v))}</option>`).join("")}</select>
+        <select id="gstatus" aria-label="Status"><option value="all">Any status</option>${Object.entries(STATUS).map(([k, [, w]]) => `<option value="${k}" ${state.gstatus === k ? "selected" : ""}>${w}</option>`).join("")}</select></div></div>
+      <div class="tiles">${items.slice(0, lim).map(i => `<button class="tile" data-item="${esc(i.key)}">
+        <div class="pic"><img loading="lazy" alt="" src="${posterSrc(i.poster)}"></div>
+        <div class="line"><span class="tt">${esc(nice(i.item.replace(/^[a-z]?\d+[a-z]?-/, "")))}</span>${tag(i.status, STATUS)}</div>
+        <div class="sub clamp2">${esc(i.beat || "")}</div>
+        <div class="sub">${esc(short(i.video))} · ${esc(i.kind || "")}${i.versions > 1 ? ` · ${i.versions} versions` : ""}</div></button>`).join("") || `<div class="empty">No graphics match.</div>`}</div>
+      ${items.length > lim ? `<div class="more-row"><button class="btn" data-more="graphics">Show ${Math.min(60, items.length - lim)} more</button></div>` : ""}</section>
+    ${g.library.length ? `<section class="sec"><div class="sec-h"><span class="caps">Shared media library<b>${g.library.length}</b></span><span class="meta">Approved masters for channel-wide reuse</span></div>
+      <div class="tiles">${g.library.map(m => `<button class="tile" data-master="${esc(m.id)}"><div class="pic">${m.file ? `<img loading="lazy" alt="" src="${thumb(m.file)}">` : "No file here"}</div>
+        <div class="line"><span class="tt">${esc(m.title)}</span>${tag(m.status === "approved" ? "approved" : m.status, STATUS)}</div><div class="sub clamp2">${esc(m.about)}</div></button>`).join("")}</div></section>` : ""}`;
+}
+
+/* ---------- Thumbnails ---------- */
+const thumbLabel = i => {
+  const pre = i.name.split("--")[0], kind = i.role === "thumbnail" ? "Thumbnail" : "Cover";
+  const who = { longform: "", "longform-native": "Native", short: "", vlog: "", explainer: "" }[pre] ?? nice(pre.replace(/^s(\d+)-/, "Short $1 · "));
+  return `${who ? who + " · " : ""}${kind} ${i.variant.toUpperCase()}`;
+};
+function viewThumbs() {
+  const t = D.thumbnails, vids = vMatches();
+  const photos = (t.creator_photos || []).filter(p => hit(p, "creator photo likeness"));
+  const props = t.props.filter(p => hit(p, "prop")), refs = t.style_refs.filter(p => hit(p, "style reference outlier"));
+  const imgTile = (p, cls = "", ar = "16 / 9", label = "") => `<button class="tile ${cls}" data-img="${esc(p)}" style="--ar:${ar}"><div class="pic"><img loading="lazy" alt="" src="${thumb(p, 520)}"></div>${label}</button>`;
+  return `<div class="view-head"><div><h2>Thumbnails & covers</h2><p>The finished thumbnails and Short covers for every video (from each video's master folder), then the ingredients: approved creator photos, props and style references.</p></div></div>
+    <section class="sec"><div class="sec-h"><span class="caps">By video<b>${vids.length}</b></span></div>
+      <div>${vids.map(v => {
+        const tall = !v.images.some(i => i.aspect === "16x9");
+        return `<div class="vrow"><div><span class="catno">${tall ? "SHT" : "VID"}<small>${esc(v.video.slice(4, 11))}</small></span><h3>${esc(v.title)}</h3></div>
+          <div class="imgs">${v.images.map(i => imgTile(i.file, i.aspect === "9x16" ? "v" : "", i.aspect === "9x16" ? "9 / 16" : "16 / 9",
+            `<div class="line"><span class="sub">${esc(thumbLabel(i))}</span>${i.where !== "master" ? `<span class="tag">Studio final</span>` : ""}</div>`)).join("")}</div></div>`;
+      }).join("") || `<div class="empty">No thumbnails match.</div>`}</div></section>
+    <section class="sec"><div class="sec-h"><span class="caps">Creator photos<b>${photos.length}</b></span><span class="meta">Likeness ledger “yes” only — approved photos for thumbnails</span></div>
+      ${ONLINE ? `<div class="empty">Kept locally on your machine. Open Crate locally to view them.</div>` : `<div class="tiles" style="--tw:130px">${photos.map(p => imgTile(p, "", "1")).join("")}</div>`}</section>
+    <section class="sec"><div class="sec-h"><span class="caps">Props<b>${props.length}</b></span></div>
+      <div class="tiles" style="--tw:150px">${props.map(p => imgTile(p, "", "1", `<span class="sub">${esc(nice(p.split("/").pop().replace(/\.\w+$/, "").replace(/-\d+$/, "")))}</span>`)).join("")}</div></section>
+    <section class="sec"><div class="sec-h"><span class="caps">Style references<b>${refs.length}</b></span><span class="meta">Other channels' thumbnails we study; never reused</span></div>
+      <div class="tiles" style="--tw:260px">${refs.map(p => imgTile(p, "", "16 / 9", `<span class="sub">${esc(p.split("/").pop())}</span>`)).join("")}</div></section>`;
+}
+
+/* ---------- B-roll ---------- */
+function viewBroll() {
+  const rows = bMatches();
+  return `<div class="view-head"><div><h2>B-roll</h2><p>Official clips, screenshots and screen recordings captured for past videos. Reuse one before capturing again; the tag says whether a new video may.</p></div></div>
+    <div class="legend">${["cleared", "needs-context", "needs-approval", "reference-only"].map(k => `<span>${tag(k, RIGHTS)} ${{ cleared: "own capture or open licence", "needs-context": "the new video must comment on it", "needs-approval": "creator approval was for one video", "reference-only": "never in a cut" }[k]}</span>`).join("")}</div>
+    <div class="tiles">${rows.map(b => `<button class="tile" data-broll="${esc(b.key)}"><div class="pic">${b.file ? `<img loading="lazy" alt="" src="${thumb(b.file)}">` : "Not on this machine"}</div>
+      <div class="line"><span class="tt">${esc(nice(b.id.replace(/^(cap|clip|rec)-/, "")))}</span>${tag(b.rights, RIGHTS)}</div>
+      <div class="sub">${esc(b.publisher || "")} · ${esc(b.kind || "")}${b.dur ? ` · ${mmss(b.dur)}` : ""} · ${esc(short(b.video))}</div></button>`).join("") || `<div class="empty">No B-roll matches.</div>`}</div>`;
+}
+
+/* ---------- Logos and icons ---------- */
+function viewLogos() {
+  const ls = logoMatches(), ic = iconMatches();
+  return `<div class="view-head"><div><h2>Logos & icons</h2><p>Real logos for thumbnails and graphics (editorial use only: never alter a mark or imply endorsement), and the Mochi sticker icons for sketchnote pages.</p></div></div>
+    <section class="sec"><div class="sec-h"><span class="caps">Logos<b>${ls.length}</b></span></div>
+      <div class="tiles" style="--tw:120px">${ls.map(l => `<button class="tile" data-logo="${esc(l.slug)}"><div class="pic fit" style="--ar:1"><img loading="lazy" alt="" src="${file(l.files.tile || l.files.color || Object.values(l.files)[0])}"></div><span class="sub">${esc(l.name)}</span></button>`).join("") || `<div class="empty">No logos match.</div>`}</div></section>
+    <section class="sec"><div class="sec-h"><span class="caps">Mochi icons<b>${ic.length}</b></span><span class="meta">Click to copy the path</span></div>
+      <div class="tiles" style="--tw:100px">${ic.map(p => `<button class="tile" data-copyimg="${esc(p)}"><div class="pic fit" style="--ar:1"><img loading="lazy" alt="" src="${file(p)}"></div><span class="sub">${esc(nice(p.split("/").pop().replace(/\.png$/, "")))}</span></button>`).join("")}</div></section>`;
+}
+
+/* ---------- Looks and node trees (metadata only: .cube and .drx files are never served) ---------- */
+const SPACE = { di: "DWG / DI", rec709: "Rec.709" };
+function viewLooks() {
+  const ls = lookMatches(), ts = treeMatches(), lk = LK();
+  const fileCell = f => f ? `<button class="btn" data-copy="${esc(f.path)}" title="Copy path">${esc(SPACE[f.space] || f.space)}${f.size ? ` · ${f.size}pt` : ""}</button>` : `<span class="meta">—</span>`;
+  return `<div class="view-head"><div><h2>Looks & node trees</h2><p>The look LUTs grade-video puts on the <b>look</b> node (DaVinci Intermediate in and out, mid grey held at 0.336) with their Rec.709 versions for ffmpeg-only cuts, and labelled node trees (idt, bal, adj, look, tex, odt). Metadata only; click a file to copy its path.</p></div></div>
+    <section class="sec"><div class="sec-h"><span class="caps">Node trees<b>${ts.length}</b></span><span class="meta">Built in Resolve, exported by tree.py</span></div>
+      ${ts.length ? `<div>${ts.map(t => `<div class="vrow"><div><span class="catno">TREE<small>${esc(t.exported_at || "")}</small></span><h3>${esc(t.name)}</h3><div class="sub">on ${esc(t.apply_to || "clip")} graph${t.project ? ` · from ${esc(t.project)}` : ""}${t.setup_ok === false ? ` ${tag("warn", { warn: ["warn", "Setup differed"] })}` : ""}</div></div>
+          <div>${facts(t.nodes.map((n, i) => [`${i + 1} ${n.label}`, `${esc(n.job || "")}${n.space ? ` <span class="meta">${esc(n.space)}</span>` : ""}${n.scriptable.length ? ` <span class="tag">${esc(n.scriptable.join(", "))}</span>` : ""}`]))}
+          ${pathRow(t.sidecar)}${t.drx ? pathRow(t.drx) : ""}</div></div>`).join("")}</div>`
+        : `<div class="empty">No node tree yet. Build a base node tree in DaVinci Resolve (grade-video), then <kbd>tree.py export</kbd> saves it here.</div>`}</section>
+    <section class="sec"><div class="sec-h"><span class="caps">Looks<b>${ls.length}</b></span><span class="meta">${lk.made ? `DI versions built ${esc(day(lk.made))}` : ""}</span></div>
+      <table><thead><tr><th>Look</th><th>Look node</th><th>ffmpeg</th><th>Grey held</th><th>Colour kept</th><th>Recipe</th></tr></thead><tbody>
+      ${ls.map(l => `<tr><td>${esc(l.title || l.name)}<div class="meta">${esc(l.name)}</div></td><td>${fileCell(l.files.di)}</td><td>${fileCell(l.files.rec709)}</td>
+        <td>${l.measured ? `${l.measured.grey_di} ${l.measured.ramp_monotonic ? "" : tag("bad", { bad: ["bad", "Ramp folds"] })}` : "—"}</td>
+        <td>${l.measured && l.measured.chroma_ratio_mean != null ? `${Math.round(l.measured.chroma_ratio_mean * 100)}%` : "—"}</td>
+        <td>${l.recipe ? `<button class="btn" data-copy="${esc(l.recipe)}">Copy path</button>` : "—"}</td></tr>`).join("") || `<tr><td colspan="6"><div class="empty">No looks match.</div></td></tr>`}
+      </tbody></table></section>`;
+}
+
+/* ---------- Drawer ---------- */
+function drawer(html) {
+  closeDrawer();
+  const b = document.createElement("div"); b.className = "backdrop"; b.onclick = closeDrawer;
+  const d = document.createElement("aside"); d.className = "drawer"; d.setAttribute("role", "dialog");
+  d.innerHTML = html; document.body.append(b, d);
+  d.querySelector("[data-close]")?.focus();
+}
+function closeDrawer() { document.querySelectorAll(".backdrop,.drawer").forEach(e => { e.querySelectorAll("video").forEach(v => v.pause()); e.remove(); }); }
+const dhead = (title, sub = "") => `<div class="dh"><div><h2>${esc(title)}</h2>${sub ? `<div class="meta">${sub}</div>` : ""}</div><button class="btn" data-close>Close</button></div>`;
+const facts = rows => `<dl class="facts-list">${rows.filter(r => r[1] != null && r[1] !== "").map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
+const pathRow = p => p ? `<div class="row"><span class="path">${esc(p)}</span><button class="btn" data-copy="${esc(p)}">Copy path</button></div>` : "";
+const media = p => !p ? "" : ONLINE ? `<div class="media"><img alt="" src="${url(p)}"></div>` : /\.(mp4|mov|webm|m4v)$/i.test(p) ? `<div class="media"><video src="${file(p)}" controls autoplay muted loop playsinline></video></div>` : `<div class="media"><img alt="" src="${file(p)}"></div>`;
+
+function openItem(key) {
+  const i = D.graphics.items.find(x => x.key === key); if (!i) return;
+  drawer(dhead(nice(i.item.replace(/^[a-z]?\d+[a-z]?-/, "")), `${esc(short(i.video))} · ${esc(i.kind || "")}`) +
+    (i.render && !ONLINE ? media(i.render) : `<div class="media"><img alt="" src="${posterSrc(i.poster)}"></div>`) +
+    facts([["Says", esc(i.beat)], ["Status", tag(i.status, STATUS)], ["Versions", i.versions], ["Placed in edits", i.placed], ["Creator note", (i.creator_note || i.sid_said) ? `<q>${esc(i.creator_note || i.sid_said)}</q>` : ""], ["Tags", i.tags.map(t => `<span class="tag">${esc(t)}</span>`).join(" ")]]) + pathRow(i.render));
+}
+function openTpl(id) {
+  const t = D.graphics.templates.find(x => x.id === id); if (!t) return;
+  drawer(dhead(`${t.id} ${t.name}`, t.uses ? `${t.uses} uses` : "Not used yet") + `<div class="media"><img alt="" src="${posterSrc(t.poster)}"></div>` +
+    facts([["Use it for", esc(t.use_for)], ["Fill in", t.props.map(p => `<span class="tag">${esc(p)}</span>`).join(" ")], ["Made from", t.from.map(k => `<button class="btn" data-item="${esc(k)}">${esc(nice(k.split("/")[1]))}</button>`).join(" ")], ["Creator note", (t.creator_note || t.sid_said) ? `<q>${esc(t.creator_note || t.sid_said)}</q>` : ""]]));
+}
+function openBroll(key) {
+  const b = D.broll.find(x => x.key === key); if (!b) return;
+  const tall = b.h && b.w && b.h > b.w * 2;
+  drawer(dhead(nice(b.id), `${esc(b.publisher || "")} · ${esc(b.kind || "")}`) +
+    (b.file ? (ONLINE || /\.(mp4|mov|webm|m4v)$/i.test(b.file) ? media(b.file) : `<div class="media${tall ? " tall" : ""}"><img alt="" src="${file(b.file)}"></div>`) : "") +
+    facts([["Rights", tag(b.rights, RIGHTS)], ["Source", b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url)}</a>` : ""], ["Credit line", esc(b.attribution)], ["Captured", esc(b.captured)], ["For", esc(short(b.video))], ["Size", b.w ? `${b.w} × ${b.h}` : ""]]) + pathRow(b.file));
+}
+function openImg(p) { drawer(dhead(p.split("/").pop()) + media(p) + pathRow(p)); }
+function openLogo(slug) {
+  const l = D.logos.find(x => x.slug === slug); if (!l) return;
+  drawer(dhead(l.name, "Editorial use only. Never recolour, distort or crop a mark.") +
+    `<div class="variants">${Object.entries(l.files).filter(([k, p]) => !ONLINE || (D.urls && D.urls[p])).map(([k, p]) => `<button class="variant" data-copy="${esc(p)}" title="Copy path"><div class="pic${/black/.test(k) ? " ink" : ""}"><img alt="" src="${file(p)}"></div>${esc(k.replace("-", " "))}</button>`).join("")}</div>
+    <p class="meta">${ONLINE ? `Every version (${Object.keys(l.files).join(", ")}) is on your Mac; click to copy a path.` : "Click a version to copy its path."} SVG masters sit beside them in third-party-logos/${esc(slug)}/.</p>`);
+}
+function openMaster(id) {
+  const m = D.graphics.library.find(x => x.id === id); if (!m) return;
+  drawer(dhead(m.title, esc(m.id)) + media(m.file) + facts([["About", esc(m.about)], ["Type", esc(m.type)], ["Rights", esc(m.rights)]]) + pathRow(m.file));
+}
+
+/* ---------- Render and events ---------- */
+const VIEWS = { sound: viewSound, trending: viewTrending, graphics: viewGraphics, thumbnails: viewThumbs, broll: viewBroll, logos: viewLogos, looks: viewLooks };
+function render() {
+  nav();
+  $("#view").innerHTML = VIEWS[state.tab]();
+  const so = $("#sort"); if (so) so.value = state.sort;
+  if (state.tab === "sound") markRows();
+  const h = `#${state.tab}${state.tab === "sound" && state.folder !== "all" ? "/" + state.folder : ""}`;
+  if (location.hash !== h) history.replaceState(null, "", h);
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-tab],[data-folder],[data-rights],[data-platform],[data-lane],[data-play],[data-copy],[data-copyimg],[data-more],[data-item],[data-tpl],[data-broll],[data-img],[data-logo],[data-master],[data-close],.srow[data-i]");
+  if (!el) return;
+  const ds = el.dataset;
+  if (ds.close !== undefined) return closeDrawer();
+  if (ds.copy !== undefined) { e.stopPropagation(); return copyPath(ds.copy); }
+  if (ds.copyimg) return copyPath(ds.copyimg);
+  if (ds.tab) { state.tab = ds.tab; shown = {}; render(); return scrollTo(0, 0); }
+  if (ds.folder) { state.folder = ds.folder; shown = {}; render(); return scrollTo(0, 0); }
+  if (ds.rights) { state.rights = ds.rights; return render(); }
+  if (ds.platform) { state.platform = ds.platform; return render(); }
+  if (ds.lane) { state.lane = ds.lane; return render(); }
+  if (ds.more) { shown[ds.more] = (shown[ds.more] || { sound: 300, trending: 150, graphics: 60 }[ds.more]) * 2; return render(); }
+  if (ds.item) return openItem(ds.item);
+  if (ds.tpl) return openTpl(ds.tpl);
+  if (ds.broll) return openBroll(ds.broll);
+  if (ds.img) return openImg(ds.img);
+  if (ds.logo) return openLogo(ds.logo);
+  if (ds.master) return openMaster(ds.master);
+  const i = ds.play ?? ds.i;
+  if (i !== undefined) { const s = queue[+i]; if (!s) return ONLINE && toast("This one plays in Crate on your Mac"); current && current.id === s.id ? toggle() : load(s); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "sort") { state.sort = e.target.value; render(); }
+  if (e.target.id === "gvideo") { state.gvideo = e.target.value; render(); }
+  if (e.target.id === "gstatus") { state.gstatus = e.target.value; render(); }
+});
+let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { Q = e.target.value.trim().toLowerCase(); shown = {}; render(); }, 120); });
+document.addEventListener("keydown", e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+  if (e.key === "Escape") { if (document.querySelector(".drawer")) return closeDrawer(); if (typing) return document.activeElement.blur(); }
+  if (typing) return;
+  if (e.key === "/") { e.preventDefault(); return $("#q").focus(); }
+  if (state.tab !== "sound" && !current) return;
+  if (e.key === " ") { e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowDown" && state.tab === "sound") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowUp" && state.tab === "sound") { e.preventDefault(); step(-1); }
+  else if (e.key.toLowerCase() === "c" && current) copyPath(current.file);
+});
+
+(async () => {
+  const [tab, ...rest] = location.hash.slice(1).split("/");
+  if (VIEWS[tab]) state.tab = tab;
+  if (tab === "sound" && rest.length) state.folder = rest.join("/");
+  const db = location.hostname === "127.0.0.1" || location.hostname === "localhost" ? null : await window.claude?.use?.("db") ?? null;
+  const facts = () => { const c = D.counts; $("#facts").textContent = `${c.sound.toLocaleString()} sounds · ${c.graphics} graphics · ${c.thumbnails} thumbnails · ${c.broll} B-roll · ${c.logos} logos${ONLINE && D.as_of ? " · updated " + day(D.as_of.slice(0, 10)) : ""}`; };
+  if (db) {
+    ONLINE = true;
+    db.collection("crate").onSnapshot(snap => {
+      const doc = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+      const m = doc.meta;
+      if (!m) { $("#view").innerHTML = `<div class="empty">Crate has no data yet.</div>`; return; }
+      const sounds = Array.from({ length: m.chunks || 0 }, (_, n) => (doc[`sounds-${n + 1}`] || {}).items || []).flat();
+      D = { as_of: m.as_of, counts: m.counts, urls: (doc.media || {}).urls || {},
+            sound: { generated: m.generated, folders: m.folders || [], sounds },
+            graphics: doc.graphics || { items: [], templates: [], pitches_waiting: [], library: [] },
+            thumbnails: doc.thumbnails || { videos: [], creator_photos: [], props: [], style_refs: [] },
+            broll: (doc.broll || {}).items || [], logos: (doc.logos || {}).items || [], icons: (doc.icons || {}).items || [],
+            looks: doc.looks || { looks: [], trees: [] } };
+      facts(); render();
+    });
+    return;
+  }
+  if (location.protocol !== "http:") { $("#view").innerHTML = `<div class="empty">Open this page signed in to claude.ai to see Crate.</div>`; return; }
+  try { D = await fetch("/data").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  catch (err) { $("#view").innerHTML = `<div class="empty">Couldn't read the banks (${esc(err.message)}). Is <kbd>crate/app.py serve</kbd> running?</div>`; return; }
+  facts(); render();
+})();
+</script>

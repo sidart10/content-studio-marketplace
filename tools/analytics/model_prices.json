@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "about": "API list prices in dollars per million tokens, used by tools/analytics/video_costs.py to turn token counts into a comparable number. Sid pays subscriptions, so these are a measure of use, not a bill. A model missing here is counted in tokens and shown as unpriced. A name matches itself or any longer id that starts with it.",
+  "checked": "2026-12-19, from the Claude API reference bundled with Claude Code (its price table is dated 2026-11-03). Cache writes are 1.25x input for the 5-minute cache and 2x for the 1-hour cache.",
+  "open": "claude-haiku-5-5: the cache-read price is taken as 0.1x input (the reference gives no figure) and prompts over 100K tokens cost 5x more, which is not applied. gpt-6.3-astra (Codex) has no price here: add it when Sid or a checked source gives one.",
+  "models": {
+    "claude-fable-5-2":  {"input": 8.0, "output": 40.0, "cache_write_5m": 10.0,  "cache_write_1h": 16.0, "cache_read": 0.20},
+    "claude-opus-5-5":   {"input": 4.0, "output": 20.0, "cache_write_5m": 5.0,   "cache_write_1h": 8.0,  "cache_read": 0.20},
+    "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_write_5m": 2.5,   "cache_write_1h": 4.0,  "cache_read": 0.10},
+    "claude-haiku-5-5":  {"input": 0.1, "output": 0.5,  "cache_write_5m": 0.125, "cache_write_1h": 0.2,  "cache_read": 0.01}
+  }
+}

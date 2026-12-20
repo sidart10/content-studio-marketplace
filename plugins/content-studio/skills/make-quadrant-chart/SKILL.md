@@ -1,0 +1,29 @@
+---
+name: make-quadrant-chart
+description: "Make one of the creator's quadrant-chart posts (the 2x2 scatter format that does millions of views on X: 30-45 recognisable things, each an icon with its name under it, on two axes that ask the reader where they stand) on a fresh topic, end to end: pick a topic no one has charted yet, research two real measures with a source for every value, build and render it in the house look with quadrant_build, check it, draft the X and LinkedIn text and hand the creator the image. Use when the creator asks for a quadrant chart, a 2x2, a 'how cooked is your X' or 'where does your X sit' chart, a scatter post for X or LinkedIn, or new topics for this format. Not for ranked bar-chart leaderboards (make-leaderboard-chart), prompt ladders (make-bad-better-best), carousels (make-carousel), one-page chart explainers with several modules (render_explainer directly), motion-graphic charts in videos (make-motion-graphics), or posting (publish-video, only on the creator's send it)."
+---
+
+# Make quadrant chart
+
+Run tool commands from the checkout root. `references/` paths are relative to this skill.
+
+Status: **approved** 2026-11-30. Proven on the AI-jobs chart (four rounds with the creator, 2026-11-29/30) and approved on its first fresh topic, "Which countries are ahead on AI for their income?" (34 countries, flags in colour, residual measure): the creator, "yeah much better i think so this is good too".
+
+One format, one look, one builder. The research is what makes each chart worth posting; the rendering is mechanical.
+
+## Steps
+
+1. **Pick a fresh topic.** Read `references/topic-bank.md` (the test every topic must pass, and the candidates so far). For each candidate, search X and the web for an existing quadrant on it (`social_research`, the in-app browser on X search: "<topic> chart", "<topic> quadrant", "how cooked is your <thing>"); a topic someone already charted big is a repeat, however good. Bring the creator 3 topic cards (title as it would appear, the two measures and their sources, 6 example items, who would share it, the freshness search result) and let him pick. Never start research on a topic he hasn't picked. Add new candidates and the results of the freshness search to the bank.
+2. **Research the two measures.** Hand the brief in `references/research-brief.md` to a `content-researcher` subagent (model: opus), or do it yourself for a small set. Every value comes from a named, dated source with a URL. A measured number always beats a rating; a rated axis is allowed only with a written rubric the creator has approved, one cited reason per item, and "our rating" in the dek. The result is a topic folder at `<banks>/research/creator-studies/2026-11-carousels/one-pagers/examples/quadrant-<slug>/` (or the project's `publish/social/quadrant-<slug>/` when it comes from a video): `items.csv`, optional `population.csv`, `topic.json`, `sources.md`.
+3. **Build and render:** `python3 -m tools.writing.posts.quadrant_build <topic dir> --render`. It ranks both measures (among `population.csv` when there is one: all 785 jobs, every model on the leaderboard), so the lines cross at the centre and the four quadrants are equal; picks up to `pick.target` items (default 40), best-known first, with each label under its own icon and clear air; writes `quadrant.json`, `picks.csv` (every candidate, its ranks, and why it was left out) and `renders/gold/onepager/png/onepager-01.png`. A quadrant with fewer than 5 items is flagged: find better-known candidates that land there rather than squeezing. If the two measures move together (most items on the diagonal), compare one with what the other predicts instead of plotting it raw, and drop `population.csv` when the well-known items all sit at one end of it (`references/look-and-rules.md`, "Lessons"). Mark the 4-6 headline items `must`.
+4. **Check before the creator sees it.** Open the render full size and at phone width. Every icon means its label at a glance (`references/look-and-rules.md` lists icons that failed); no label touches a centre line; the four quadrants look balanced; the title asks the reader something the data can honestly answer; the source line is one line. Put it next to the reference (`one-pagers/refs/x-quadrant-compilation-2026-11-29.jpg`): ours must be calmer and clearer, in our look, never theirs. Fit problems are fixed by dropping or swapping items, never by moving labels or shrinking type.
+5. **Write the post text:** the X post per the X rules (lowercase, short, a question that sends the reader to find themselves: "find your job on the chart"), and a LinkedIn post that says what the measures are and what surprised us. Run both through `social-humanize`. Save as `post-x.md` and `post-linkedin.md` in the topic folder.
+6. **Show the creator** the image (embed the PNG), the counts per quadrant, the 3-5 items that surprised you, what is measured versus estimated, and the drafts. His notes go into `references/look-and-rules.md` ("the creator's notes") the same turn, plus the memory note `one-page-explainers.md` and `python3 -m tools.analytics.learnings fold`.
+
+## Gates
+
+- Nothing is posted, scheduled or sent without the creator's "send it"; posts go out through `publish-video`.
+- No paid data or enrichment without the creator's OK on the cost.
+- No invented or guessed values: an item without a sourced value on both axes is left out. Estimates are labelled as estimates in `sources.md` and, when more than a few items rely on them, in the dek.
+- The title never claims more than the data measures (an "AI applicability" score is not "AI will take this job").
+- Logos come from the logo kit (`<banks>/third-party-logos/<slug>/<slug>-white.png`), added through `gather-broll`'s kit route when missing. Faces of real people only from credited photos (`make-carousel` step 2).

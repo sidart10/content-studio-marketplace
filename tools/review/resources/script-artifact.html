@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Script · __TITLE__</title>
+<style>
+/* @kit */
+  body { font-size:17px; line-height:1.6; }
+  main { padding-bottom:80px; }
+  .how { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:14px; color:var(--quiet); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:var(--r-card); padding:14px 16px 8px; }
+  h2 { font:600 13px/1.4 var(--f-body); letter-spacing:.03em; color:var(--quiet); margin:0 0 6px; text-transform:uppercase; }
+  .visual { color:var(--quiet); font-size:14px; font-style:italic; margin:0 0 6px; }
+  .spoken { margin:0 0 10px; font-size:19px; line-height:1.7; }
+  mark { color:inherit; border-radius:4px; padding:1px 0; }
+  mark.open { background:var(--highlight); } mark.proposed { background:var(--accent-soft); } mark.accepted { background:var(--good-soft); }
+  mark.done, mark.answered, mark.declined { background:var(--line); }
+  .note { border-left:3px solid var(--line); padding:4px 0 4px 10px; margin:6px 0 10px; font-size:14px; }
+  .note.proposed { border-color:var(--accent); } .note .st { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--quiet); }
+  .note del { color:var(--bad); } .note ins { color:var(--good); text-decoration:none; }
+  .wc { color:var(--quiet); font-size:12px; text-align:right; margin:-4px 0 6px; }
+</style>
+</head>
+<body>
+<main class="page read">
+  <header class="kit-head"><span class="eyebrow">Script review</span><h1 id="title"></h1>
+  <div class="meta" id="meta"></div></header>
+  <div class="how">Select any words and comment on them, then <b>Send to Claude</b> (or write <b>@claude</b>). Claude replies in the thread with a before → after; the script only changes after you say yes. Highlights are notes already in progress.</div>
+  <div class="stack" id="beats"></div>
+</main>
+<script>
+const D = window.__SCRIPT__;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('title').textContent = D.title;
+const words = D.sections.reduce((n, s) => n + s.spoken.split(/\s+/).filter(Boolean).length, 0);
+document.getElementById('meta').textContent = `${D.status === 'locked' ? 'Locked' : D.status}${D.version ? ' ' + D.version : ''} · ${D.sections.length} beats · ${words} spoken words · as of ${D.as_of}`;
+function marked(s) {
+  const text = s.spoken, spans = [];
+  D.notes.filter(n => n.beat === s.id && n.quote).forEach(n => { const i = text.indexOf(n.quote);
+    if (i >= 0 && !spans.some(p => i < p.e && i + n.quote.length > p.s)) spans.push({s: i, e: i + n.quote.length, n}); });
+  spans.sort((a, b) => a.s - b.s);
+  let out = '', at = 0;
+  spans.forEach(p => { out += esc(text.slice(at, p.s)) + `<mark class="${p.n.status}" title="${esc(p.n.id + ': ' + p.n.sid_said)}">${esc(text.slice(p.s, p.e))}</mark>`; at = p.e; });
+  return out + esc(text.slice(at));
+}
+document.getElementById('beats').innerHTML = D.sections.map(s => {
+  const notes = D.notes.filter(n => n.beat === s.id && !['done', 'declined'].includes(n.status));
+  return `<section id="${esc(s.id)}"><h2>${esc(s.heading)}</h2>${s.visuals.map(v => `<p class="visual">${esc(v)}</p>`).join('')}
+    <p class="spoken">${marked(s)}</p><div class="wc">${s.spoken.split(/\s+/).filter(Boolean).length} words</div>
+    ${notes.map(n => `<div class="note ${n.status}"><span class="st">${n.id} · ${n.status}</span><br>${esc(n.sid_said)}
+      ${n.before != null ? `<br><del>${esc(n.before)}</del><br><ins>${esc(n.after)}</ins>` : ''}</div>`).join('')}</section>`;
+}).join('');
+</script>
+</body>
+</html>
